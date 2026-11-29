@@ -420,6 +420,8 @@ def _v6_schema(canopy_cover_threshold_m: float) -> FeatureSchema:
 
 # Fixed v5 order — the published model input interface. Never reorder
 # without bumping FEATURE_SCHEMA_VERSION and publishing under a new URI.
+# Kept (not pruned): model/channels, model/contracts and model/run_identity still read
+# this roster and the 28-channel training policy hash; the v6 data steps never use it.
 FEATURE_CHANNELS: tuple[FeatureChannel, ...] = tuple(
     [
         *_s2_channels(),

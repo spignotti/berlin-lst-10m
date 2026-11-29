@@ -117,3 +117,55 @@ __all__ = [
     "smoke_grid",
     "grid_from_cog",
 ]
+
+
+# ── analysis grid and tile windows (feature and training steps) ─────────────
+
+_TILE = 2560  # 10 m tile size (512 x 5, 10 x 256)
+_GRID_CRS = "EPSG:25833"
+
+
+def analysis_grid_10m(bbox_wgs84: tuple[float, float, float, float] | None) -> GeoBox:
+    """Return the 10 m analysis grid, optionally a canonical-aligned subset.
+
+    ``None`` returns the full canonical Berlin grid. A bbox is snapped to
+    the canonical **100 m lattice** (a multiple of both 10 m and 100 m) so
+    that ``zoom_out(10)`` yields a 100 m analysis grid whose origin maps
+    pixel-exactly onto the published 100 m Landsat COGs as well as the
+    10 m layers.
+    """
+    import math
+
+    if bbox_wgs84 is None:
+        return canon_grid_10m()
+    origin = canon_grid_10m().transform
+    ox, oy = origin.xoff, origin.yoff
+    minx, miny, maxx, maxy = transform_bounds("EPSG:4326", _GRID_CRS, *bbox_wgs84)
+    step = 100.0
+    # Snap outward on every edge so the subset fully contains the bbox
+    # and stays on the canonical 100 m lattice (x grows east, y grows
+    # south, so top/north uses floor, bottom/south uses ceil).
+    x0 = ox + step * math.floor((minx - ox) / step)
+    x1 = ox + step * math.ceil((maxx - ox) / step)
+    y1 = oy - step * math.floor((oy - maxy) / step)
+    y0 = oy - step * math.ceil((oy - miny) / step)
+    return GeoBox.from_bbox((x0, y0, x1, y1), crs=_GRID_CRS, resolution=10)
+
+
+def window_offset(src, analysis: GeoBox, res: float) -> tuple[int, int]:
+    """Return (col_off, row_off) mapping analysis-grid indices onto *src* pixels."""
+    col_off = round((analysis.transform.xoff - src.transform.xoff) / res)
+    row_off = round((src.transform.yoff - analysis.transform.yoff) / res)
+    return col_off, row_off
+
+
+def tile_windows(analysis: GeoBox, tile: int = _TILE):
+    """Yield ((r0, c0, r1, c1), Window) over the analysis grid, in tile steps."""
+    from rasterio.windows import Window
+
+    h, w = analysis.shape.y, analysis.shape.x
+    for r0 in range(0, h, tile):
+        r1 = min(r0 + tile, h)
+        for c0 in range(0, w, tile):
+            c1 = min(c0 + tile, w)
+            yield (r0, c0, r1, c1), Window(c0, r0, c1 - c0, r1 - r0)  # type: ignore[call-arg]

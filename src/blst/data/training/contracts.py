@@ -175,6 +175,8 @@ def split_for_year(year: int) -> str:
 _PUBLISHED_TRAINING_FEATURE_SCHEMA_VERSION = 3
 
 
+# The 28-channel branch below is kept (not pruned): model/run_identity still calls
+# ``training_policy_hash()``; the v6 data steps use ``v6_training_policy_hash``.
 def training_policy_hash(
     *,
     v3_config_hash: str = EXPECTED_V3_CONFIG_HASH,
