@@ -1,0 +1,133 @@
+{
+  "note": "Final model of the thesis and how it was produced. Bucket paths are relative to the project's data bucket.",
+  "final_model": {
+    "run_label": "v6m-070b33c-l4-seed2-ep40-cos",
+    "arm": "L4",
+    "seed": 2,
+    "config_name": "v6_l4_locked",
+    "best_epoch_1based": 35,
+    "checkpoint_epoch_0based": 34,
+    "selection_metric": "validation/mae_100m",
+    "best_val_mae_100m_K": 0.3767046332359314,
+    "validation_valid_cells": 265832.0,
+    "train_patches": 5523,
+    "validation_patches": 1047,
+    "train_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "validation_years": [
+      2024
+    ],
+    "max_epochs": 40,
+    "lr_schedule": {
+      "eta_min": 0.0,
+      "interval": "epoch",
+      "name": "cosine",
+      "t_max": 40,
+      "warmup_epochs": 2
+    },
+    "model": {
+      "base_width": 32,
+      "depth": 4
+    },
+    "trainer": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "max_epochs": 40,
+      "precision": "16-mixed",
+      "accelerator": "gpu"
+    },
+    "batch_size": 4,
+    "active_channel_names": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "ndvi",
+      "ndwi_mcfeeters",
+      "ndbi",
+      "s2_broadband_albedo",
+      "building_height_mean",
+      "building_coverage_ratio",
+      "vegetation_height_mean",
+      "canopy_cover_fraction",
+      "imperviousness",
+      "svf",
+      "t2m_scene",
+      "ssrd_scene",
+      "wind_speed_10m_scene",
+      "tp_0_72h",
+      "shadow_building",
+      "shadow_vegetation"
+    ],
+    "data_release_id": "training/v3",
+    "features_root": "features/v6",
+    "training_root": "training/v3",
+    "patch_index_root": "training/patch-index/v3",
+    "ard_root": "ard/full/2017-2026-s2-mosaic-v10"
+  },
+  "checkpoints": {
+    "v6m-070b33c-l4-seed2-ep40-cos": {
+      "bytes": 377042214,
+      "sha256_measured": "e187f3f42b83db175b5219510be7189cd43eee8290c9ade0a863a9fe571a5e2c",
+      "sha256_recorded_in_evidence": "e187f3f42b83db175b5219510be7189cd43eee8290c9ade0a863a9fe571a5e2c",
+      "archive_path": "qa/modeling/vertex-smoke/v6m-070b33c-l4-seed2-ep40-cos/best.ckpt"
+    },
+    "v6m-070b33c-l1-seed0-ep40-cos": {
+      "bytes": 377000742,
+      "sha256_measured": "0ae668336a0dafd478b2ecba62e1e32921e67e656f9740de35344630beb1646c",
+      "sha256_recorded_in_evidence": "0ae668336a0dafd478b2ecba62e1e32921e67e656f9740de35344630beb1646c",
+      "archive_path": "qa/modeling/vertex-smoke/v6m-070b33c-l1-seed0-ep40-cos/best.ckpt"
+    }
+  },
+  "scaler_sha256": "843ce452b6f8595d64f96ed1b56f40617279acdb8d3e89c99ed99ab387ed2ca2",
+  "patch_cache": {
+    "key": "7c2a942710258ac6",
+    "prefix": "patch-cache/v1/7c2a942710258ac6",
+    "built_at_commit": "6ce14828cb8398470b8bdf32490a26b1e02d2fae",
+    "bytes": 15484961924,
+    "shards": 33
+  },
+  "ssim_data_range": {
+    "version": "v1",
+    "artifact_sha256": "9d27386d4f44d33d11d1c9662389609473a2e173396bc36c3d4edc81cd00c8dd",
+    "data_range_k": 30.622039794921875,
+    "low_k": 291.39129638671875,
+    "high_k": 322.0133361816406,
+    "p_low": 0.5,
+    "p_high": 99.5,
+    "clamp_range_k": [
+      150.0,
+      400.0
+    ],
+    "index_policy_hash": "79add7e6a0736fb9",
+    "source_policy_hash": "193fa9b23943a839"
+  },
+  "container_image_digest": "sha256:69bdbae7421efcd3ac1e57ed9fa5d02cd594698490b737a9d1faab0233eed131",
+  "commits": {
+    "patch_cache_build": "6ce14828cb8398470b8bdf32490a26b1e02d2fae",
+    "matrix_training_27_runs": "070b33ce4323834b7813db4609b5052702c4505f",
+    "spatial_holdout_25_runs": "3dd308cf567f2b6125a4743949b74fe69e261a6c",
+    "spatial_holdout_l1_l4_seed0": "99a71cf01bf16adb9c8db3eaf25a56a3e0033a95",
+    "cv5_and_tessera": "dd6805dcc94ab555af2e614ce3d6f81d23b8333c",
+    "products_block1000_masked": "e474265381e826b3ba772ab1e80c5c2a761fb59c",
+    "old_repo_head_at_freeze": "215c1a696d9dc97d1339ca1dda21d7b640517a11"
+  },
+  "products": {
+    "form": "block1000-masked",
+    "prior_mode": "block1000",
+    "tile_px": 160,
+    "stride_px": 160,
+    "mask_native_invalid": true,
+    "archive_prefix": "products/berlin-lst-10m/block1000-masked/",
+    "file_list_2026": "products_2026.tsv"
+  }
+}

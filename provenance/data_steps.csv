@@ -1,0 +1,11 @@
+step,name,old_config,release_path,run_id,started_or_published_at,finished_at,code_commit,commit_source
+1,selection v4,configs/selection/full_2017_2026_v4.yaml,manifests/v4/2017-2026-cutoff-20260717T235959Z,bundle-bd114edd95cd5bb8-20261023T211027,2026-10-23T21:10:27.418915+00:00,,08795a6e3129b8a6b2c42c9a2fafbddb8f532c2e,inferred: last commit on old main before the run started
+2,ARD v10 (S2 mosaic + Landsat/ECOSTRESS gaps),configs/ard/sentinel2_mosaic_v10.yaml; configs/ard/landsat_ecostress_v10.yaml,ard/full/2017-2026-s2-mosaic-v10,ard-v10-20261024T040705Z-83AB242C,2026-10-24 04:10:03.303641+00:00,2026-10-24 06:47:52.637596+00:00,72fbe411cc8b75d337eb0f040b5b16795ef33103,inferred: last commit on old main before the run started
+3,static sources v6,configs/static_sources/v6.yaml,static/sources/lod2-area-exact-v2,rerun after static-sources-v6-20261024T084409Z-DC2E5B3B,,,,not recorded locally (provenance.json in the bucket)
+4,static derived v6,configs/static_derived/v6.yaml,static/derived/lod2-area-exact-v2,,,,,not recorded locally (provenance.json in the bucket)
+4b,historical LoD vintages v6,configs/lod_vintages/v6.yaml,static/sources|derived/lod2-area-exact-v2,,,,,not recorded locally (provenance.json in the bucket)
+5,dynamic v6,configs/dynamic/v6.yaml,dynamic/lod2-area-exact-v2,803f2271,2026-10-24 22:04:00.173576+00:00,2026-10-25 00:41:57.163778+00:00,131237aecfb4b0b4b16430746714bb4452aa1859,inferred: last commit on old main before the run started
+6,features v6,configs/features/v6.yaml,features/v6,one run id per scene,2026-10-25 01:16:13.884525+00:00,2026-10-25 12:33:25.380927+00:00,131237aecfb4b0b4b16430746714bb4452aa1859,inferred: last commit on old main before the run started
+7,training data v3,configs/training/v3.yaml,training/v3,,,,,not recorded locally (provenance.json in the bucket)
+8,patch index v3,configs/training/patch_index_v3.yaml,training/patch-index/v3,4c896c29,2026-10-25T21:16:47.094608+00:00,,edc20e9c1b4db92eec071a61eb705cf8d3921514,inferred: last commit on old main before the run started
+9,"EDA v3 (descriptive, not ported)",configs/eda/v3.yaml,evaluation/eda/v3,,,,edc20e9c1b4db92eec071a61eb705cf8d3921514,recorded in eda-v3 summary.json

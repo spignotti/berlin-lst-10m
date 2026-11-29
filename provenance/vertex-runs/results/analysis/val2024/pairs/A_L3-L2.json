@@ -1,0 +1,404 @@
+{
+  "schema_version": 2,
+  "split": "validation",
+  "metric": "mae_100m",
+  "direction": "lower_is_better",
+  "arm_a": {
+    "arm": "L3",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "run_ids": [
+      "v6m-070b33c-l3-seed0-ep40-cos",
+      "v6m-070b33c-l3-seed1-ep40-cos",
+      "v6m-070b33c-l3-seed2-ep40-cos"
+    ],
+    "checkpoints": [
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l3-seed0-ep40-cos/best.ckpt",
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l3-seed1-ep40-cos/best.ckpt",
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l3-seed2-ep40-cos/best.ckpt"
+    ],
+    "replicated": false
+  },
+  "arm_b": {
+    "arm": "L2",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "run_ids": [
+      "v6m-070b33c-l2-seed0-ep40-cos",
+      "v6m-070b33c-l2-seed1-ep40-cos",
+      "v6m-070b33c-l2-seed2-ep40-cos"
+    ],
+    "checkpoints": [
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l2-seed0-ep40-cos/best.ckpt",
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l2-seed1-ep40-cos/best.ckpt",
+      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l2-seed2-ep40-cos/best.ckpt"
+    ],
+    "replicated": false
+  },
+  "retained_scenes": 27,
+  "scenes": [
+    {
+      "scene_id": "LC08_L2SP_192023_20240513_02_T1",
+      "date": null,
+      "metric_a": 0.3090621729758818,
+      "metric_b": 0.3156339857064809,
+      "diff": -0.0065718127305990914,
+      "n_patches": 134,
+      "n_cells": 34105
+    },
+    {
+      "scene_id": "LC08_L2SP_192023_20240801_02_T1",
+      "date": null,
+      "metric_a": 0.3213052310271638,
+      "metric_b": 0.2881004106061569,
+      "diff": 0.03320482042100692,
+      "n_patches": 1,
+      "n_cells": 246
+    },
+    {
+      "scene_id": "LC08_L2SP_192023_20240902_02_T1",
+      "date": null,
+      "metric_a": 0.4556133201361094,
+      "metric_b": 0.45747219643177855,
+      "diff": -0.0018588762956691651,
+      "n_patches": 4,
+      "n_cells": 1015
+    },
+    {
+      "scene_id": "LC08_L2SP_192024_20240513_02_T1",
+      "date": null,
+      "metric_a": 0.3240388326633168,
+      "metric_b": 0.325353588148654,
+      "diff": -0.0013147554853372156,
+      "n_patches": 106,
+      "n_cells": 26831
+    },
+    {
+      "scene_id": "LC08_L2SP_192024_20240801_02_T1",
+      "date": null,
+      "metric_a": 0.3370994377007268,
+      "metric_b": 0.3094970826928562,
+      "diff": 0.027602355007870616,
+      "n_patches": 2,
+      "n_cells": 493
+    },
+    {
+      "scene_id": "LC08_L2SP_193023_20240520_02_T1",
+      "date": null,
+      "metric_a": 0.4613629769587862,
+      "metric_b": 0.479679102640064,
+      "diff": -0.01831612568127783,
+      "n_patches": 4,
+      "n_cells": 1012
+    },
+    {
+      "scene_id": "LC08_L2SP_193023_20240707_02_T1",
+      "date": null,
+      "metric_a": 0.5338035314709837,
+      "metric_b": 0.5530587586607068,
+      "diff": -0.019255227189723056,
+      "n_patches": 2,
+      "n_cells": 492
+    },
+    {
+      "scene_id": "LC08_L2SP_193023_20240723_02_T1",
+      "date": null,
+      "metric_a": 0.38428215076036065,
+      "metric_b": 0.38564616253252604,
+      "diff": -0.0013640117721653855,
+      "n_patches": 172,
+      "n_cells": 43695
+    },
+    {
+      "scene_id": "LC08_L2SP_193023_20240824_02_T1",
+      "date": null,
+      "metric_a": 0.32111336354300013,
+      "metric_b": 0.3281965223403356,
+      "diff": -0.007083158797335454,
+      "n_patches": 57,
+      "n_cells": 14354
+    },
+    {
+      "scene_id": "LC08_L2SP_193024_20240520_02_T1",
+      "date": null,
+      "metric_a": 0.49395178556049996,
+      "metric_b": 0.5077699320455177,
+      "diff": -0.013818146485017724,
+      "n_patches": 4,
+      "n_cells": 1013
+    },
+    {
+      "scene_id": "LC08_L2SP_193024_20240707_02_T1",
+      "date": null,
+      "metric_a": 0.5291184216010861,
+      "metric_b": 0.5471206706390794,
+      "diff": -0.0180022490379933,
+      "n_patches": 2,
+      "n_cells": 492
+    },
+    {
+      "scene_id": "LC08_L2SP_193024_20240723_02_T1",
+      "date": null,
+      "metric_a": 0.3596461501323465,
+      "metric_b": 0.3617063706424662,
+      "diff": -0.0020602205101196702,
+      "n_patches": 23,
+      "n_cells": 5785
+    },
+    {
+      "scene_id": "LC08_L2SP_193024_20240824_02_T1",
+      "date": null,
+      "metric_a": 0.8277564100039904,
+      "metric_b": 0.7933624021468625,
+      "diff": 0.03439400785712787,
+      "n_patches": 2,
+      "n_cells": 496
+    },
+    {
+      "scene_id": "LC09_L2SP_192023_20240606_02_T1",
+      "date": null,
+      "metric_a": 0.5632941705350806,
+      "metric_b": 0.5652675182722215,
+      "diff": -0.0019733477371409736,
+      "n_patches": 2,
+      "n_cells": 499
+    },
+    {
+      "scene_id": "LC09_L2SP_192023_20240708_02_T1",
+      "date": null,
+      "metric_a": 0.5210570295651754,
+      "metric_b": 0.5006284117698669,
+      "diff": 0.020428617795308468,
+      "n_patches": 2,
+      "n_cells": 512
+    },
+    {
+      "scene_id": "LC09_L2SP_192023_20240724_02_T1",
+      "date": null,
+      "metric_a": 0.6758689606648524,
+      "metric_b": 0.6594071658856715,
+      "diff": 0.01646179477918086,
+      "n_patches": 2,
+      "n_cells": 511
+    },
+    {
+      "scene_id": "LC09_L2SP_192024_20240606_02_T1",
+      "date": null,
+      "metric_a": 0.41209039162463096,
+      "metric_b": 0.4013611000041011,
+      "diff": 0.01072929162052988,
+      "n_patches": 1,
+      "n_cells": 254
+    },
+    {
+      "scene_id": "LC09_L2SP_192024_20240708_02_T1",
+      "date": null,
+      "metric_a": 0.48332579790788427,
+      "metric_b": 0.4726545794385386,
+      "diff": 0.010671218469345656,
+      "n_patches": 4,
+      "n_cells": 1023
+    },
+    {
+      "scene_id": "LC09_L2SP_192024_20240724_02_T1",
+      "date": null,
+      "metric_a": 0.47355461036618296,
+      "metric_b": 0.4650966656045313,
+      "diff": 0.008457944761651681,
+      "n_patches": 6,
+      "n_cells": 1514
+    },
+    {
+      "scene_id": "LC09_L2SP_193023_20240512_02_T1",
+      "date": null,
+      "metric_a": 0.29693315565038414,
+      "metric_b": 0.2995455798852908,
+      "diff": -0.0026124242349066518,
+      "n_patches": 102,
+      "n_cells": 25902
+    },
+    {
+      "scene_id": "LC09_L2SP_193023_20240629_02_T1",
+      "date": null,
+      "metric_a": 0.5104697446820111,
+      "metric_b": 0.5106116498006027,
+      "diff": -0.00014190511859157873,
+      "n_patches": 228,
+      "n_cells": 58095
+    },
+    {
+      "scene_id": "LC09_L2SP_193023_20240715_02_T1",
+      "date": null,
+      "metric_a": 0.5221538854302975,
+      "metric_b": 0.5261902484278934,
+      "diff": -0.00403636299759591,
+      "n_patches": 4,
+      "n_cells": 1003
+    },
+    {
+      "scene_id": "LC09_L2SP_193023_20240816_02_T1",
+      "date": null,
+      "metric_a": 0.40198149677205103,
+      "metric_b": 0.4025821514798065,
+      "diff": -0.0006006547077554991,
+      "n_patches": 13,
+      "n_cells": 3272
+    },
+    {
+      "scene_id": "LC09_L2SP_193023_20240901_02_T1",
+      "date": null,
+      "metric_a": 0.3469892691639151,
+      "metric_b": 0.3580426317532268,
+      "diff": -0.011053362589311722,
+      "n_patches": 49,
+      "n_cells": 12417
+    },
+    {
+      "scene_id": "LC09_L2SP_193024_20240629_02_T1",
+      "date": null,
+      "metric_a": 0.4671618451774114,
+      "metric_b": 0.47428763413288993,
+      "diff": -0.007125788955478551,
+      "n_patches": 117,
+      "n_cells": 29802
+    },
+    {
+      "scene_id": "LC09_L2SP_193024_20240715_02_T1",
+      "date": null,
+      "metric_a": 0.5255590067193395,
+      "metric_b": 0.5288378380692063,
+      "diff": -0.0032788313498667288,
+      "n_patches": 3,
+      "n_cells": 751
+    },
+    {
+      "scene_id": "LC09_L2SP_193024_20240901_02_T1",
+      "date": null,
+      "metric_a": 0.5515884071268061,
+      "metric_b": 0.5064043434717321,
+      "diff": 0.04518406365507399,
+      "n_patches": 1,
+      "n_cells": 248
+    }
+  ],
+  "dropped_scenes": [],
+  "allow_scene_mismatch": false,
+  "replicated_reference": false,
+  "replication_note": null,
+  "bootstrap": {
+    "n_bootstrap": 10000,
+    "rng_seed": 0,
+    "method": "percentile",
+    "unit": "scene"
+  },
+  "point_estimate": 0.003209883433007794,
+  "ci_95": [
+    -0.0025952151955419864,
+    0.009636047260489245
+  ],
+  "fractions": {
+    "a_better": 0.6666666666666666,
+    "tie": 0.0,
+    "b_better": 0.3333333333333333
+  },
+  "appendix_ssim_100m_L250": null,
+  "seed_diagnostics": {
+    "kind": "pooled_overall_metrics",
+    "metric_a": [
+      0.3951059628603471,
+      0.39559334740565116,
+      0.3996988771953994
+    ],
+    "metric_b": [
+      0.39514876888605427,
+      0.40139330168521464,
+      0.40316621211617704
+    ],
+    "mean_a": 0.39679939582046586,
+    "mean_b": 0.3999027608958153,
+    "sd_a_ddof1": 0.0025228218538850757,
+    "sd_b_ddof1": 0.004211428839563566,
+    "diffs_a_minus_b": [
+      -4.280602570716496e-05,
+      -0.0057999542795634795,
+      -0.0034673349207776094
+    ],
+    "n_positive": 0,
+    "n_negative": 3,
+    "n_zero": 0,
+    "sign_consistency": "3/3 same sign (0 tied)"
+  },
+  "overpass_sensitivity": {
+    "note": "Sensitivity, not the frozen rule: scenes of one platform, path and date (adjacent rows of one overpass) are resampled together as one unit. The frozen rule resamples scenes.",
+    "unit": "overpass",
+    "n_scenes": 27,
+    "n_overpasses": 15,
+    "overpasses_with_several_scenes": {
+      "LC08_192_20240513": [
+        "LC08_L2SP_192023_20240513_02_T1",
+        "LC08_L2SP_192024_20240513_02_T1"
+      ],
+      "LC08_192_20240801": [
+        "LC08_L2SP_192023_20240801_02_T1",
+        "LC08_L2SP_192024_20240801_02_T1"
+      ],
+      "LC08_193_20240520": [
+        "LC08_L2SP_193023_20240520_02_T1",
+        "LC08_L2SP_193024_20240520_02_T1"
+      ],
+      "LC08_193_20240707": [
+        "LC08_L2SP_193023_20240707_02_T1",
+        "LC08_L2SP_193024_20240707_02_T1"
+      ],
+      "LC08_193_20240723": [
+        "LC08_L2SP_193023_20240723_02_T1",
+        "LC08_L2SP_193024_20240723_02_T1"
+      ],
+      "LC08_193_20240824": [
+        "LC08_L2SP_193023_20240824_02_T1",
+        "LC08_L2SP_193024_20240824_02_T1"
+      ],
+      "LC09_192_20240606": [
+        "LC09_L2SP_192023_20240606_02_T1",
+        "LC09_L2SP_192024_20240606_02_T1"
+      ],
+      "LC09_192_20240708": [
+        "LC09_L2SP_192023_20240708_02_T1",
+        "LC09_L2SP_192024_20240708_02_T1"
+      ],
+      "LC09_192_20240724": [
+        "LC09_L2SP_192023_20240724_02_T1",
+        "LC09_L2SP_192024_20240724_02_T1"
+      ],
+      "LC09_193_20240629": [
+        "LC09_L2SP_193023_20240629_02_T1",
+        "LC09_L2SP_193024_20240629_02_T1"
+      ],
+      "LC09_193_20240715": [
+        "LC09_L2SP_193023_20240715_02_T1",
+        "LC09_L2SP_193024_20240715_02_T1"
+      ],
+      "LC09_193_20240901": [
+        "LC09_L2SP_193023_20240901_02_T1",
+        "LC09_L2SP_193024_20240901_02_T1"
+      ]
+    },
+    "available": true,
+    "point_estimate": 0.003209883433007794,
+    "ci": [
+      -0.003570042061543138,
+      0.010200048000826868
+    ],
+    "level": 0.95,
+    "n_units": 15,
+    "n_bootstrap": 10000,
+    "rng_seed": 0,
+    "method": "percentile"
+  }
+}

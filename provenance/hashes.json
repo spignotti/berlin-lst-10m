@@ -1,0 +1,85 @@
+{
+  "selection_v4": {
+    "bundle_id": "bundle-bd114edd95cd5bb8-20261023T211027",
+    "policy_hash": "bd114edd95cd5bb8",
+    "schema_version": 4,
+    "manifest_hash": "d2471699aa21d15c27148f3f6ca9bf0deafd2f81b5f6cb165a59b9e2588c25d3",
+    "pairings_hash": "27b80feaa3b1f9a06b4029a3bb8b7e63e633e814c1424b9e59b82c361946eae6",
+    "cutoff_utc": "2026-07-17T23:59:59Z",
+    "counts": {
+      "anchors_total": 638,
+      "coupled": 290,
+      "dropped": 348,
+      "ecostress": 6,
+      "manifest_rows": 427,
+      "pairing_rows": 290,
+      "unique_landsat": 290,
+      "unique_s2": 131,
+      "unique_ecostress": 6
+    }
+  },
+  "ard_v10": {
+    "ecostress": {
+      "rows": 6,
+      "status": {
+        "done": 6
+      },
+      "schema_version": [
+        "7"
+      ],
+      "schema_hash_kinds": [
+        "7"
+      ]
+    },
+    "landsat-c2-l2": {
+      "rows": 290,
+      "status": {
+        "done": 290
+      },
+      "schema_version": [
+        "7"
+      ],
+      "schema_hash_kinds": [
+        "7|st=average|qa=native_bit_or"
+      ]
+    },
+    "sentinel-2-l2a": {
+      "rows": 131,
+      "status": {
+        "done": 129,
+        "failed": 2
+      },
+      "schema_version": [
+        "10"
+      ],
+      "schema_hash_kinds": [
+        "s2-mosaic-v10"
+      ]
+    }
+  },
+  "dynamic_v6_config_hash_by_source": {
+    "era5_land": [
+      "c062d5d455ca908b"
+    ],
+    "shadow_building": [
+      "8fb49bd0457980a2"
+    ],
+    "shadow_vegetation": [
+      "2f4e73172cce4ab3"
+    ]
+  },
+  "features_v6_config_hash": [
+    "278427dea6ea41f0"
+  ],
+  "training_v3_policy_hash": "193fa9b23943a839",
+  "patch_index_v3": {
+    "published_at": "2026-10-25T21:16:47.094608+00:00",
+    "run_id": "4c896c29",
+    "index_policy_hash": "79add7e6a0736fb9",
+    "source_policy_hash": "193fa9b23943a839",
+    "patches_total": 8078
+  },
+  "patch_cache_key": "7c2a942710258ac6",
+  "scaler_sha256": "843ce452b6f8595d64f96ed1b56f40617279acdb8d3e89c99ed99ab387ed2ca2",
+  "ssim_data_range_artifact_sha256": "9d27386d4f44d33d11d1c9662389609473a2e173396bc36c3d4edc81cd00c8dd"
+}
