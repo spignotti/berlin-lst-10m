@@ -10,14 +10,14 @@ case "$MODE" in
   block1000-masked) FLAGS=(--prior-mode block1000 --mask-native-invalid) ;;
   *) echo "unknown mode $MODE" >&2; exit 2 ;;
 esac
-REPO=~/code/berlin-lst-downscaling
-CK=~/vertex-runs/final/checkpoints
-OUT=~/vertex-runs/final/products/$MODE
+REPO=<old-repo>
+CK=<archive-root>/final/checkpoints
+OUT=<archive-root>/final/products/$MODE
 # local copies of gs://<data-bucket>/features/{v6,v6-inference-2026} (stacks + ledger), read once
-F25=$HOME/vertex-runs/final/features-mirror/v6
-F26=$HOME/vertex-runs/final/features-mirror/v6-inference-2026
+F25=<archive-root>/final/features-mirror/v6
+F26=<archive-root>/final/features-mirror/v6-inference-2026
 A26=gs://<data-bucket>/ard/inference/2026-s2-mosaic-v10
-export GOOGLE_APPLICATION_CREDENTIALS=$HOME/.config/gcloud/application_default_credentials.json PROJ_NETWORK=OFF WANDB_MODE=offline
+export GOOGLE_APPLICATION_CREDENTIALS=<adc-credentials-file> PROJ_NETWORK=OFF WANDB_MODE=offline
 cd "$REPO"
 
 todo() {  # <features_root> <year> <out_dir>: done feature scenes of the year without a product yet

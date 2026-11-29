@@ -3,8 +3,8 @@
 # every 15 min. Stops when all 6 succeeded, on a non-capacity failure, after 40 attempts,
 # or when the file STOP-TESSERA exists next to this script.
 set -uo pipefail
-D=~/vertex-runs/cv-tessera-dd6805d
-cd ~/code/.worktrees/berlin-lst-downscaling-run-dd6805d || exit 1
+D=<archive-root>/cv-tessera-dd6805d
+cd <worktree-run-dd6805d> || exit 1
 source "$D/env.sh"
 export V6M_TIMEOUT_SECONDS=10200 V6M_MAX_WAIT_SECONDS=1500 V6M_RESUBMIT_CANCELLED=1 V6M_RESUBMIT_FAILED=1
 for attempt in $(seq 1 40); do

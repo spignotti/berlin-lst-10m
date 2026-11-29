@@ -3,8 +3,8 @@
 # Stops when all 25 runs succeeded, on any failure that is not a capacity stockout (code 14),
 # after 40 attempts, or when the file STOP exists next to this script.
 set -uo pipefail
-D=~/vertex-runs/holdout-v1-3dd308c
-cd ~/code/.worktrees/berlin-lst-downscaling-run-3dd308c || exit 1
+D=<archive-root>/holdout-v1-3dd308c
+cd <worktree-run-3dd308c> || exit 1
 source "$D/env.sh"
 export V6M_TIMEOUT_SECONDS=10200 V6M_MAX_WAIT_SECONDS=1500 V6M_RESUBMIT_CANCELLED=1 V6M_RESUBMIT_FAILED=1
 for attempt in $(seq 1 40); do

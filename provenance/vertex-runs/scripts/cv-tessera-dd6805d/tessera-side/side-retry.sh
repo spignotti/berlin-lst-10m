@@ -3,8 +3,8 @@
 # At most 3 jobs (+1 of the main loop = 4). Stops when the 3 succeeded, on a non-capacity failure,
 # after 30 attempts, or when STOP-SIDE exists in this folder.
 set -uo pipefail
-D=~/vertex-runs/cv-tessera-dd6805d; P=$D/tessera-side
-cd ~/code/.worktrees/berlin-lst-downscaling-run-dd6805d || exit 1
+D=<archive-root>/cv-tessera-dd6805d; P=$D/tessera-side
+cd <worktree-run-dd6805d> || exit 1
 source "$D/env.sh"
 export V6M_RUN_DIR=$P V6M_TIMEOUT_SECONDS=10200 V6M_MAX_WAIT_SECONDS=1500 V6M_RESUBMIT_CANCELLED=1 V6M_RESUBMIT_FAILED=1
 for attempt in $(seq 2 30); do

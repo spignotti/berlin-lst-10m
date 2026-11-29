@@ -9,8 +9,9 @@ observation.
 
 This repository holds only the final process ("v6"): data chain, training of
 the ablation matrix, validation, spatial holdout and cross-validation, and the
-Berlin-wide 10 m product. It is a faithful port of the archived working
-repository: same numerics, dead branches removed. The final model is arm L4,
+Berlin-wide 10 m product. It is a rewrite of the code that produced the
+thesis results (dead branches removed); the reported numbers were produced by
+the original code, not by this repository. The final model is arm L4,
 seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 
 ## Layout
@@ -63,9 +64,26 @@ listed in `provenance/final_model.json` (training at `070b33c`, spatial
 holdout at `3dd308c`/`99a71cf`, cross-validation at `dd6805d`, products at
 `e474265`). `provenance/runs.csv` lists every run with its checkpoint hash and
 validation score; `provenance/data_steps.csv` lists the data steps with their
-configs and commits (some commits are inferred and marked as such). The golden
-tests show that this code loads the archived checkpoints, takes the same
-training step and rebuilds the stored validation, holdout and CV tables.
+configs and commits (some commits are inferred and marked as such).
+
+What the golden tests show against the original:
+
+- One CPU float32 training step for the L4 and L5 configurations matches
+  (loss, gradient norms, updated weights).
+- The forward pass of two archived checkpoints matches.
+- The evaluation tables rebuild from the archived validation exports.
+
+Not compared: mixed-precision training and multi-epoch training on real data.
+
+What a fresh public checkout cannot verify, because the archived data is not
+public: most config-hash checks (they skip unless `BLST_ARCHIVE_DATA_ROOT`
+is set to the archived `gs://<bucket>`), the SSIM artifact hash and the
+spatial-holdout assignment hashes (also behind that variable), and the
+full-scene product parity (skipped unless `BLST_FULLSCENE=1`, with the archive
+in `BLST_ARCHIVE` and the inputs named in `tests/golden/test_product_archive.py`,
+e.g. `BLST_SCALER_JSON`). Three hashes (patch cache key, dynamic v6 configs,
+features v6 config) cannot be recomputed locally even with the archive root.
+`BLST_OLD_REPO` points to the old repository for the checks that read it.
 
 ## License
 

@@ -3,11 +3,11 @@
 # capacity misses every 15 min. Stops when all 10 succeeded, on a non-capacity failure,
 # after 40 attempts, or when the file STOP exists next to this script.
 set -uo pipefail
-D=~/vertex-runs/cv-tessera-dd6805d
+D=<archive-root>/cv-tessera-dd6805d
 while pgrep -f "retry-v2.s[h]" >/dev/null; do sleep 60; done
-echo "$(date '+%F %T') holdout loop ended: $(tail -1 ~/vertex-runs/holdout-v1-3dd308c/retry.log)"
-grep -q "all 25 succeeded" ~/vertex-runs/holdout-v1-3dd308c/retry.log || { echo "holdout not complete, CV not started"; exit 1; }
-cd ~/code/.worktrees/berlin-lst-downscaling-run-dd6805d || exit 1
+echo "$(date '+%F %T') holdout loop ended: $(tail -1 <archive-root>/holdout-v1-3dd308c/retry.log)"
+grep -q "all 25 succeeded" <archive-root>/holdout-v1-3dd308c/retry.log || { echo "holdout not complete, CV not started"; exit 1; }
+cd <worktree-run-dd6805d> || exit 1
 source "$D/env.sh"
 export V6M_RESUBMIT_CANCELLED=1 V6M_RESUBMIT_FAILED=1
 for attempt in $(seq 1 40); do
