@@ -287,6 +287,7 @@ testpaths = ["tests"]
 addopts = "-ra"
 markers = [
     "archive: needs local copies of archived run inputs; skips with a message otherwise",
+    "e2e: synthetic end-to-end run on a CPU (offline, runs by default)",
 ]
 
 [tool.ruff]
