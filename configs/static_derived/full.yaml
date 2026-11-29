@@ -1,0 +1,7 @@
+defaults:
+  - _base
+  - _self_
+
+# Full run — consumes finalized Pipeline-A output from GCS.
+source_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/sources/full"
+derived_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/derived/full"

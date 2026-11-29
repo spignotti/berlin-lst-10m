@@ -1,0 +1,61 @@
+# @package _global_
+# Shared base config for all ARD pipelines.
+# Each source-specific config extends this via Hydra defaults.
+
+mode: full
+
+# Acquisition
+scene_date: null                    # ISO date string (smoke overrides with specific date)
+bbox: [13.08, 52.34, 13.76, 52.68] # WGS84 Berlin bbox
+target_crs: "EPSG:25833"
+target_resolution_low: 100          # Landsat LST native
+target_resolution_high: 10          # S2 and other bands
+
+# Landsat 30 m -> 100 m. lwir11 is an area mean. qa_pixel is a bitmask and
+# is aggregated with a native-resolution OR, not a mean. odc-stac 0.5.2
+# defaults to nearest when resampling is omitted; these names are stored
+# in the Landsat ledger schema hash. nearest/nearest keeps the old path.
+landsat_st_resampling: average
+landsat_qa_aggregation: native_bit_or
+
+# Cloud masking
+cloud_dilation_px: 2              # morphological dilation radius for cloud buffer
+
+# Cloud-shadow projection (S2 directional offset)
+cloud_base_height_m: 1000          # assumed cloud base height for shadow offset
+
+# Attempt ceiling — scenes exceeding this many attempts become exhausted
+max_scene_attempts: 3
+
+# ECOSTRESS (disabled in default; enabled per ecostress source config)
+ecostress:
+  raw_dir: "data/ecostress/raw"    # full-mode: AppEEARS-exported L2T COGs
+  stage_base: "data/smoke/ecostress_stage"  # manifest-driven staging root (local), overridden to gs:// for cloud
+
+# Output
+manifest_uri: null                  # explicit manifest path (or resolved from output_root)
+output_root: "data/ard"            # source-specific subdirectory set per source config
+
+# Logging
+logging_level: INFO                 # DEBUG, INFO, WARNING, ERROR
+
+# AOI (Berlin boundary)
+aoi:
+  mask_base: "data/boundaries"     # base path for aoi_10m.tif and aoi_100m.tif
+  min_overlap_px: 50               # warn if COG∩AOI < this many pixels (catches off-target swaths)
+
+# Hydra overrides (suppress run dir and cwd changes)
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false
+  # Disable Hydra's job file handler; logs persist only via RunLogSession
+  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # content form is used because a base included via a relative path
+  # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
+  job_logging:
+    version: 1
+    root: null
+    disable_existing_loggers: false

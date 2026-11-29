@@ -1,0 +1,14 @@
+defaults:
+  - _base
+  - _self_
+
+# Full retrospective run — all 2017–2025 Landsat anchors.
+# Invoke on the VM with the canonical manifest bundle.
+#   manifest_uri=<data-root>/manifests/v3/...-r2/manifest.parquet
+years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+dataset_role: anchor
+expected_scene_count: 324
+source_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/sources/full"
+derived_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/derived/full"
+output_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/dynamic/full"
+geometry_mapping_uri: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/geometry_vintages/v1/geometry_mapping.json"

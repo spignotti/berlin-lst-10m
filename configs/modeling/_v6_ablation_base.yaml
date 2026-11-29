@@ -1,0 +1,70 @@
+# @package _global_
+# Shared base of the v6 ablation lock (feature schema 5, training/v3). It is
+# not runnable on its own: its name is not in the allowed config set, so
+# guard_modeling_config rejects it. The arm files (v6_*_locked.yaml) add the
+# arm id, channels, loss, cache budget, and output root.
+#
+# Everything below is pinned by assert_ablation_lock except ``seed``,
+# ``trainer.max_epochs`` and ``trainer.lr_schedule.name``, which are parameters
+# with defaults: override them per run (``seed=1 trainer.max_epochs=40
+# trainer.lr_schedule.name=cosine``). All are recorded in the run.
+#
+# ``data.cache_build_workers`` is operational, not a scientific pin: it bounds
+# the reader threads filling the job-local patch cache (1-4; 1 is the serial
+# reference path) and never changes the cached tensors or their order.
+defaults:
+  - _base
+  - _self_
+
+ablation_lock: true
+ablation_release: "v6"
+ablation_arm: null            # set by each arm file
+stage1_residual_prior: true
+
+seed: 0                       # parameter (default 0); overridable, recorded
+
+contract:
+  feature_order: "v6_named_subset"   # arm files set the final label
+
+data_release_id: "training/v3"
+features_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/features/v6"
+training_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/training/v3"
+patch_index_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/training/patch-index/v3"
+ard_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/ard/full/2017-2026-s2-mosaic-v10"
+aggregation: arithmetic
+
+data:
+  kind: real
+  feature_schema_version: 5
+  mode: stream
+  max_patches_per_split: null
+  shuffle_train: true
+  batch_size: 4
+  num_workers: 0
+  pin_memory: false
+  scene_ids: []
+  splits: ["train", "validation"]
+  cache_root: null
+  cache_build_workers: 4
+
+model:
+  depth: 4
+  base_width: 32
+
+trainer:
+  max_epochs: 20              # parameter (default 20); overridable, recorded
+  learning_rate: 1.0e-3
+  weight_decay: 0.0
+  precision: "16-mixed"
+  accelerator: "gpu"
+  devices: 1
+  # The one shared LR-schedule switch: ``trainer.lr_schedule.name`` is a run
+  # parameter (constant|cosine). warmup_epochs and eta_min are pinned by
+  # assert_ablation_lock. Arm files must not set this block.
+  lr_schedule:
+    name: "constant"
+    warmup_epochs: 2
+    eta_min: 0.0
+
+wandb:
+  mode: "online"

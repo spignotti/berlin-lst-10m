@@ -1,0 +1,48 @@
+# @package _global_
+# Pipeline B: derived geometry products — base config.
+
+mode: full
+
+# Source products root — finalized Pipeline A output (local or GCS).
+# Overridden in leaf configs.
+source_root: "data/static/sources/smoke"
+
+# Derived product root — overridden in leaf configs.
+derived_root: "data/static/derived/smoke"
+
+# Frozen geometry ID for downstream lineage.
+geometry_id: "dgm1-2021__lod2-2024__vh-2020"
+
+# Required upstream sources (source/revision pairs).
+upstream:
+  terrain_height: "2021"
+  vegetation_height: "2020"
+  lod2_morphology: "2024"
+
+# SVF / horizon parameters
+svf_max_radius: 3
+svf_n_directions: 16
+horizon_max_radius_m: 200
+
+# Optional forced re-publication of Base-DSM products (metadata repair).
+# Values must be a subset of building_dsm, vegetation_dsm, combined_dsm.
+force_dsm_products: []
+
+# Logging
+logging_level: INFO                 # DEBUG, INFO, WARNING, ERROR
+
+# Hydra overrides
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false
+  # Disable Hydra's job file handler; logs persist only via RunLogSession
+  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # content form is used because a base included via a relative path
+  # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
+  job_logging:
+    version: 1
+    root: null
+    disable_existing_loggers: false

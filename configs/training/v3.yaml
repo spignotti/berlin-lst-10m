@@ -1,0 +1,28 @@
+# @package _global_
+# Training release v3. Reads feature release v6 (22-channel roster,
+# canopy_cover_fraction, tp_0_72h log1p then z-score scaler) and the
+# area-mean Landsat ARD rows seeded into the v10 ledger. training/v1 and
+# training/v2 stay unchanged.
+# Step 7 of docs/republish-v6.md: from configs/features/v6.yaml.
+defaults:
+  - _base
+  - _self_
+
+manifest_uri: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/manifests/v4/2017-2026-cutoff-20260717T235959Z/manifest.parquet"
+ard_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/ard/full/2017-2026-s2-mosaic-v10"
+static_sources_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/sources/lod2-area-exact-v2"
+static_derived_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/derived/lod2-area-exact-v2"
+dynamic_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/dynamic/lod2-area-exact-v2"
+geometry_mapping_uri: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/static/geometry_vintages/v1/geometry_mapping.json"
+features_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/features/v6"
+output_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/training/v3"
+# The v4 bundle is the universe: selection v4's AOI-overlap gate drops edge
+# anchors versus the v2 324-scene universe, so no fixed count is valid.
+# Null skips the pipeline count gates (features-ledger row count and
+# inventory assessable count); the post-run validator derives the expected
+# count from the bundle instead (--expected-scenes-from-manifest, same as
+# configs/dynamic/v6.yaml). Fail-closed-ness is unchanged: every
+# features-ledger row must still be done with one shared config hash, the
+# inventory must still resolve ok, and per-scene provenance is still
+# verified.
+expected_scene_count: null

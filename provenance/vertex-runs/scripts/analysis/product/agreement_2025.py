@@ -67,7 +67,7 @@ if "--recheck" in sys.argv:
         full = np.isfinite(blk).all(axis=(1, 3))
         mean100 = np.nanmean(blk, axis=(1, 3))
         cog = str(led.loc[sid, "path_cog"]); flag = str(led.loc[sid, "path_flag"])
-        cog = cog.replace("gs://berlin-lst-data/", "gs://<data-bucket>/"); flag = flag.replace("gs://berlin-lst-data/", "gs://<data-bucket>/")
+        cog = cog.replace("gs://<retired-bucket>/", "gs://<data-bucket>/"); flag = flag.replace("gs://<retired-bucket>/", "gs://<data-bucket>/")
         with rasterio.open(cog) as L, rasterio.open(flag) as F:
             win = from_bounds(tr.c, tr.f + tr.e * h, tr.c + tr.a * w, tr.f, L.transform)
             st = L.read(1, window=win, boundless=True, fill_value=np.nan).astype("float64")

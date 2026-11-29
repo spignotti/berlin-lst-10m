@@ -1,0 +1,44 @@
+# @package _global_
+# Base config for dynamic scene pipeline.
+
+# Manifest URI — REQUIRED. Published v3 manifest bundle.
+# Override on command line: manifest_uri=<data-root>/manifests/v3/...
+manifest_uri: null
+
+# Static product roots (source + derived geometry)
+source_root: "data/static/sources/smoke"
+derived_root: "data/static/derived/smoke"
+output_root: "data/dynamic"
+
+# Geometry mapping — REQUIRED. Published carry-forward mapping JSON.
+# Maps scene year to LoD vintage and geometry_id.
+geometry_mapping_uri: null
+
+# Optional: restrict to specific scene IDs (empty = all anchors)
+scene_ids: []
+
+# Dataset role — full retrospective run emits `anchor`, the 2026 inference
+# run overrides this to `inference`.
+dataset_role: anchor
+
+# Logging
+logging_level: INFO
+
+# Hydra overrides
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false
+  # Disable Hydra's job file handler; logs persist only via RunLogSession
+  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # content form is used because a base included via a relative path
+  # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
+  job_logging:
+    version: 1
+    root: null
+    disable_existing_loggers: false
+
+# Skip GCS run guard (for isolated subprocess use)
+no_run_guard: false

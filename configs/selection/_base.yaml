@@ -1,0 +1,80 @@
+# @package _global_
+# Base config for Szenen-Selektion & Kopplung.
+# Extends nothing — self-contained parameters for the selection pipeline.
+
+# ── Spatial / Temporal ───────────────────────────────────────────────────────
+bbox: [13.08, 52.34, 13.76, 52.68]   # WGS84 Berlin bbox (minx, miny, maxx, maxy)
+years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+months: [5, 6, 7, 8, 9]               # May – September (1-indexed)
+cutoff_utc: null                       # required for current-year runs; e.g. "2026-07-17T23:59:59Z"
+
+# ── Pipeline mode ─────────────────────────────────────────────────────────────
+mode: couple
+
+# ── Platform filter ──────────────────────────────────────────────────────────
+platforms: ["landsat-8", "landsat-9"]  # exclude Landsat-7 (SLC-off, different bands)
+
+# ── Landsat anchor ────────────────────────────────────────────────────────────
+landsat:
+  collection: "landsat-c2-l2"
+  anchor:
+    # Min fraction of clear pixels (QA_PIXEL) inside Berlin AOI.
+    # Very permissive — just skips completely clouded-out scenes cheaply.
+    # Decision: all Landsat overpasses over Berlin loaded; fitness via
+    # pixel-wise QA_PIXEL ∩ AOI (not scene-level cloud_cover).
+    min_clear_frac: 0.05
+
+# ── Sentinel-2 matching ────────────────────────────────────────────────────────
+sentinel2:
+  collection: "sentinel-2-l2a"
+  window_days: 3                # search ±N days around anchor acquisition
+  score:
+    lambda: 0.1                # weight for temporal delta in score
+  min_clear_frac: 0.05         # drop anchor if no S2 candidate ≥ this threshold; permissive (even 5% clear = usable training data)
+
+# ── ECOSTRESS subset ──────────────────────────────────────────────────────────
+ecostress:
+  version: "002"               # ECO_L2T_LSTE.002
+  short_name: "ECO_L2T_LSTE"
+  window_hours: 2              # ±N hours around anchor acquisition (local Berlin time)
+  local_tz: "Europe/Berlin"   # IANA tz name for UTC offset conversion
+  overlap_min: 0.10            # minimum footprint overlap with Berlin bbox
+  clear_frac_min: 0.50         # min fraction of cloud==0 pixels inside Berlin-AOI
+  # Fixed validation allowlist (2018-08-25 only)
+  validation_ids:
+    - "ECOv002_L2T_LSTE_00770_009_32UQD_20180825T082058_0712_01"
+    - "ECOv002_L2T_LSTE_00770_009_33UUU_20180825T082058_0712_01"
+    - "ECOv002_L2T_LSTE_00770_009_33UVU_20180825T082058_0712_01"
+    - "ECOv002_L2T_LSTE_00771_005_32UQD_20180825T095710_0712_01"
+    - "ECOv002_L2T_LSTE_00771_005_33UUU_20180825T095710_0712_01"
+    - "ECOv002_L2T_LSTE_00771_005_33UVU_20180825T095710_0712_01"
+  # AppEEARS credentials are picked up via EARTHDATA_TOKEN env var automatically
+
+# ── AOI (for clear_frac computation) ─────────────────────────────────────────
+aoi:
+  mask_base: "data/boundaries"   # base path for aoi_10m.tif
+
+# ── Output ───────────────────────────────────────────────────────────────────
+# Required output root. Production runs MUST override this so immutable
+# published bundle prefixes are never overwritten.
+output_root: null
+checkpoint_dir: null              # override per config; defaults to {output_root}/checkpoints
+
+# Logging
+logging_level: INFO                 # DEBUG, INFO, WARNING, ERROR
+
+# ── Hydra (suppress run dir) ──────────────────────────────────────────────────
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false
+  # Disable Hydra's job file handler; logs persist only via RunLogSession
+  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # content form is used because a base included via a relative path
+  # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
+  job_logging:
+    version: 1
+    root: null
+    disable_existing_loggers: false

@@ -1,0 +1,134 @@
+# @package _global_
+# Shared base config for the WB3 modeling scaffold. ``data.kind`` selects the
+# lifecycle: ``synthetic`` (the deterministic all-valid MSE fixture),
+# ``synthetic_contract`` (the GCS-free contract-shaped fixture), or ``real``
+# (the contract-conforming path reading the published WB3 patch index). The
+# base defaults to ``synthetic``; the other configs override it.
+defaults:
+  - _self_
+
+# ── frozen Stage-1 contract invariants ────────────────────────────────
+# Declared here so every resolved config shows the geometry, split, loss, and
+# feature order it is bound to. These are NOT free parameters: ``run.py``
+# asserts them against the contract constants and fails closed on drift.
+contract:
+  split: "temporal"            # 2017-2023 train / 2024 val / 2025 test (frozen)
+  patch_px: 160                # 10 m prediction extent (frozen)
+  patch_cells: 16              # 100 m supervision extent (frozen)
+  loss: "masked_l1"            # Stage-1 loss (frozen)
+  feature_order: "v3_first_c"  # first-C of the fixed V3 28-channel order
+
+# Canonical data-release identifier this scaffold is wired to consume
+# (immutable WB2c-4 training-data release; features on the V3 28-channel
+# interface). No real data is read by the synthetic path.
+data_release_id: "training/v1"
+features_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/features/v3"
+
+# Kelvin aggregation for priors and 10 m → 100 m pooling (issue #80).
+aggregation: arithmetic
+
+# Optional expectation lock for Vertex reruns (issue #80).
+# With no non-null ``expect`` fields, identity is recorded only. When any
+# expectation is set, mismatches abort by default; use ``mode: warn`` to log
+# instead. ``mode: off`` applies only when ``expect`` is entirely unset.
+run_lock:
+  mode: off
+  expect:
+    git_commit: null
+    vertex_source_sha: null
+    image_digest: null
+    data_release_id: null
+    training_policy_hash: null
+    index_policy_hash: null
+    source_policy_hash: null
+    aggregation: null
+
+# ── published roots for the real path (data.kind=real) ────────────────
+# Required only by the real lifecycle; the synthetic path never reads them.
+patch_index_root: null
+training_root: null
+ard_root: null
+
+# Determinism: fixed seed + deterministic kernels. Recorded at run level;
+# byte identity is still environment/hardware/library dependent.
+seed: 0
+early_stopping:          # optional; admitted only on the v6 ablation configs
+  enabled: false
+  patience: 10
+  min_delta: 0.0
+# Changed from the archived working repository (which defaulted to true so that a full
+# run scored 2025 test once): the test year stays closed unless a run opts in with
+# ``evaluate_test=true`` on the command line. The 27 matrix runs were launched with true.
+evaluate_test: false
+stage1_efficiency_cache_max_bytes: 0
+
+# ── data ──────────────────────────────────────────────────────────────
+data:
+  kind: synthetic         # synthetic | synthetic_contract | real
+  n_active_channels: 28   # first-C of the fixed V3 28-channel order
+  # Optional named subset of FEATURE_CHANNEL_NAMES. null/[] = first-C
+  # (v3_first_c). A non-prefix list (Tag-11 stage 3) selects by name after
+  # the full train-only scaler is applied; n_active_channels must match.
+  active_channel_names: null
+  batch_size: 8
+  patch_size: 32          # synthetic only; H == W, divisible by 2 ** model.depth
+  n_train: 128            # synthetic only
+  n_val: 32               # synthetic only
+  n_test: 32              # synthetic only
+  max_patches_per_split: null  # real only; null = unbounded (full run)
+  scene_ids: []           # real only; empty = all published scenes
+  mode: eager             # real only; eager (preload) | stream (lazy per-patch reads)
+  num_workers: 0          # real only; stream loader workers (0 = load in-process)
+  shuffle_train: false    # real only; stream mode only; seeded deterministic train order
+  pin_memory: false       # real only; measured on the Vertex GPU path before enabling
+  cache_root: null        # real only; opt-in job-local cache (full run: composed from output_root)
+  cache_max_bytes: 0      # real only; job-local cache budget in bytes (0 = no cache)
+
+# ── model (fixed deterministic 2D U-Net) ──────────────────────────────
+model:
+  base_width: 32
+  depth: 3
+
+# ── training ──────────────────────────────────────────────────────────
+trainer:
+  max_epochs: 5
+  learning_rate: 1.0e-3
+  weight_decay: 0.0
+  precision: "32-true"
+  accelerator: "auto"     # cpu | gpu | mps | auto
+  devices: "auto"         # auto, an int, or a device list
+  lr_schedule:
+    name: "constant"        # "constant" (default, = today's behaviour) | "cosine"
+    warmup_epochs: 2         # used only when name == "cosine"
+    eta_min: 0.0             # final LR floor, absolute value
+
+# ── output ────────────────────────────────────────────────────────────
+# Local output root (smoke: data/smoke/modeling). GCS output is out of
+# scope for this scaffold; the VM/Vertex execution path is a later task.
+output_root: "data/runs/modeling"
+
+# ── W&B ───────────────────────────────────────────────────────────────
+# mode "offline" writes local run records (no credentials, no network);
+# mode "online" requires a valid W&B login and syncs to the project.
+wandb:
+  project: "berlin-lst-downscaling"
+  mode: "online"
+
+logging_level: INFO
+
+# Hydra overrides (suppress run dir and cwd changes) — mirrors the other
+# pipeline runners.
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+  job:
+    chdir: false
+  # Disable Hydra's job file handler; logs persist only via RunLogSession
+  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # content form is used because a base included via a relative path
+  # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
+  job_logging:
+    version: 1
+    root: null
+    disable_existing_loggers: false
