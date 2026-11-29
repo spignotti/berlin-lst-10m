@@ -49,6 +49,10 @@ dev = [
     "pytest==9.1.1",
     "ruff==0.15.20",
 ]
+# Only for cloud/launch.py --submit (operator machine); not part of the pipeline or the image.
+cloud = [
+    "google-cloud-aiplatform==2.2.0",
+]
 
 [build-system]
 requires = ["hatchling"]
