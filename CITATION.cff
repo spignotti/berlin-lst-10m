@@ -1,0 +1,31 @@
+# Draft. Fill every <PLACEHOLDER> before the first release. Schema: CFF 1.2.0.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "blst: Berlin land surface temperature at 10 m"
+abstract: "Residual U-Net that sharpens Landsat land surface temperature over Berlin from a 1 km prior to 10 m, with the data chain, training, evaluation and product code."
+authors:
+  - family-names: "<FAMILY NAME>"
+    given-names: "<GIVEN NAMES>"
+    orcid: "https://orcid.org/<ORCID>"
+    affiliation: "<AFFILIATION>"
+repository-code: "https://github.com/<USER>/<REPO>"
+license: MIT
+version: 1.0.0
+date-released: "<YYYY-MM-DD>"
+keywords:
+  - land surface temperature
+  - downscaling
+  - Landsat
+  - Berlin
+  - U-Net
+preferred-citation:
+  type: thesis
+  title: "<THESIS TITLE>"
+  thesis-type: "Master's thesis"
+  year: 2026
+  authors:
+    - family-names: "<FAMILY NAME>"
+      given-names: "<GIVEN NAMES>"
+  institution:
+    name: "<UNIVERSITY>"

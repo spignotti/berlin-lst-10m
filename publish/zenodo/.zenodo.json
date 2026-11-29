@@ -1,0 +1,16 @@
+{
+  "title": "Berlin land surface temperature at 10 m, summer 2026 (L4 seed 2)",
+  "upload_type": "dataset",
+  "description": "<p>10 m land surface temperature maps of Berlin (EPSG:25833, Kelvin, float32 GeoTIFF) for Landsat 8/9 overpasses from May to September 2026, produced by a residual U-Net that refines a 1 km Landsat prior. Validated at 100 m only; there is no 10 m ground truth. Data product of a master's thesis.</p><p>Landsat Collection 2 Level-2 image courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026. Contains modified Copernicus Climate Change Service information 2026. Berlin geodata: Geoportal Berlin (Datenlizenz Deutschland Zero 2.0).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "keywords": ["land surface temperature", "downscaling", "Landsat", "Berlin", "urban heat", "U-Net"],
+  "creators": [
+    {"name": "<FAMILY NAME>, <GIVEN NAMES>", "affiliation": "<AFFILIATION>", "orcid": "<ORCID>"}
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/<USER>/<REPO>", "relation": "isSupplementedBy", "resource_type": "software"},
+    {"identifier": "https://huggingface.co/<USER>/<MODEL REPO>", "relation": "isSupplementedBy", "resource_type": "software"}
+  ]
+}
