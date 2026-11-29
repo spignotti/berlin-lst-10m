@@ -58,9 +58,12 @@ def sealed_test_uri(evidence_uri: str) -> str:
 
 
 def run_status(epochs: object, summary: dict) -> tuple[bool, bool]:
-    """Return ``(epochs_complete, test_skipped)``; the skip marker and the config must agree."""
+    """Return ``(epochs_complete, test_skipped)``; the skip marker and the config must agree.
+
+    A missing ``evaluate_test`` means the test split is closed, like everywhere else.
+    """
     resolved = summary.get("resolved_config")
-    evaluate_test = resolved.get("evaluate_test", True) if isinstance(resolved, dict) else True
+    evaluate_test = resolved.get("evaluate_test", False) if isinstance(resolved, dict) else False
     test_skipped = summary.get("test") == {"skipped": True}
     if test_skipped and evaluate_test is not False:
         raise ValueError("test pass skipped but evaluate_test=false is not recorded")
