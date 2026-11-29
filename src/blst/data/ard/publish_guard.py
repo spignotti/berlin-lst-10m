@@ -50,9 +50,7 @@ EDA_V3_ROOT = f"{DATA_ROOT}/evaluation/eda/v3"
 
 # Inference-2026 chain. Not frozen: the chain publishes into these prefixes.
 # They are not the training release. features/v6 stays training-only.
-INFERENCE_2026_MANIFEST_ROOT = (
-    f"{DATA_ROOT}/manifests/v4-inference/2026-cutoff-20260930T235959Z"
-)
+INFERENCE_2026_MANIFEST_ROOT = f"{DATA_ROOT}/manifests/v4-inference/2026-cutoff-20260930T235959Z"
 INFERENCE_2026_ARD_ROOT = f"{DATA_ROOT}/ard/inference/2026-s2-mosaic-v10"
 INFERENCE_2026_DYNAMIC_ROOT = f"{DATA_ROOT}/dynamic/inference/2026-v6"
 INFERENCE_2026_FEATURES_ROOT = f"{DATA_ROOT}/features/v6-inference-2026"
