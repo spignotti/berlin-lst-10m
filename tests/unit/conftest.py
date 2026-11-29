@@ -62,3 +62,19 @@ def _filled_ssim_artifact(tmp_path_factory, monkeypatch):  # noqa: ANN001, ANN20
 def write_ssim_artifact():  # noqa: ANN201
     """Return the writer for a synthetic filled artifact (``path, fingerprints=None``)."""
     return write_filled_ssim_artifact
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):  # noqa: ANN001, ANN202
+    """Fail any test that opens a non-loopback socket (STAC, Earthdata, cloud storage)."""
+    import socket
+
+    real_connect = socket.socket.connect
+
+    def guarded(self, address):  # noqa: ANN001, ANN202
+        host = address[0] if isinstance(address, tuple) else None
+        if host is not None and host not in ("127.0.0.1", "::1", "localhost"):
+            raise RuntimeError(f"network access from a unit test: {host}")
+        return real_connect(self, address)
+
+    monkeypatch.setattr(socket.socket, "connect", guarded)

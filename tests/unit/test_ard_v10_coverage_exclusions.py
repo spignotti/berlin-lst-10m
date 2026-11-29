@@ -1,0 +1,310 @@
+"""ARD v10 coverage-gate exclusions + validator gs:// auth (offline, small)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+GATE_ERROR_1 = (
+    "Sentinel-2 mosaic AOI coverage failed: missing 560178/8922403 pixels "
+    "(0.06277345) > max_missing_aoi_fraction=0.005; "
+    "item_ids=['S2A_MSIL2A_20210814T102031_R065_T32UQD_20210814T215405']"
+)
+GATE_ERROR_2 = (
+    "Sentinel-2 mosaic AOI coverage failed: missing 1629098/8922403 pixels "
+    "(0.18257300) > max_missing_aoi_fraction=0.005; item_ids=['S2B_X']"
+)
+
+
+# ── GDAL GCS auth helper ─────────────────────────────────────────────
+
+
+def test_gdal_gcs_patch_points_at_adc_only_when_needed(tmp_path, monkeypatch) -> None:
+    from blst.io import gdal_gcs
+
+    adc = tmp_path / "adc.json"
+    adc.write_text("{}")
+
+    # Already-authenticated env stays untouched.
+    assert gdal_gcs.gdal_gcs_env_patch({"GOOGLE_APPLICATION_CREDENTIALS": "/x"}, None) == {}
+    assert (
+        gdal_gcs.gdal_gcs_env_patch(
+            {"GS_SECRET_ACCESS_KEY": "a", "GS_ACCESS_KEY_ID": "b"}, str(adc)
+        )
+        == {}
+    )
+    assert gdal_gcs.gdal_gcs_env_patch({"GS_OAUTH2_REFRESH_TOKEN": "t"}, str(adc)) == {}
+
+    # No credentials + existing ADC file -> point GDAL at the file path only.
+    patch = gdal_gcs.gdal_gcs_env_patch({}, str(adc))
+    assert patch == {"GOOGLE_APPLICATION_CREDENTIALS": str(adc)}
+
+    # No ADC file -> no change (validator still runs; COG opens fail loudly).
+    assert gdal_gcs.gdal_gcs_env_patch({}, str(tmp_path / "missing.json")) == {}
+
+    # ensure_gdal_gcs_auth mutates only the env var, never secret content.
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+    monkeypatch.delenv("GS_OAUTH2_REFRESH_TOKEN", raising=False)
+    monkeypatch.delenv("GS_SECRET_ACCESS_KEY", raising=False)
+    monkeypatch.delenv("GS_ACCESS_KEY_ID", raising=False)
+    monkeypatch.setattr(gdal_gcs, "default_adc_candidate", lambda: str(adc))
+    assert gdal_gcs.ensure_gdal_gcs_auth() == str(adc)
+    import os
+
+    assert os.environ["GOOGLE_APPLICATION_CREDENTIALS"] == str(adc)
+
+
+# ── coverage-gate classifier ─────────────────────────────────────────
+
+
+def test_parse_coverage_gate_error_with_task_numbers() -> None:
+    from blst.data.ard.coverage_gate import parse_coverage_gate_error
+
+    parsed = parse_coverage_gate_error(GATE_ERROR_1)
+    assert parsed is not None
+    assert parsed["aoi_missing_px"] == 560178
+    assert parsed["aoi_total_px"] == 8922403
+    assert parsed["missing_aoi_fraction"] == 0.06277345
+    assert parsed["max_missing_aoi_fraction"] == 0.005
+
+    assert parse_coverage_gate_error("Stage download failed: boom") is None
+    assert parse_coverage_gate_error(None) is None
+
+
+def test_collect_gate_exclusions_splits_s2_gate_from_real_failures() -> None:
+    from blst.data.ard.coverage_gate import collect_gate_exclusions
+
+    rows = [
+        {
+            "scene_id": "S1",
+            "source": "sentinel-2-l2a",
+            "status": "failed",
+            "last_error": GATE_ERROR_1,
+        },
+        {"scene_id": "S2", "source": "sentinel-2-l2a", "status": "failed", "last_error": "boom"},
+        {
+            "scene_id": "L1",
+            "source": "landsat-c2-l2",
+            "status": "failed",
+            "last_error": GATE_ERROR_1,
+        },
+        {"scene_id": "L2", "source": "landsat-c2-l2", "status": "done", "last_error": None},
+    ]
+    exclusions, real = collect_gate_exclusions(rows)
+    assert [r["scene_id"] for r in exclusions] == ["S1"]
+    assert sorted(r["scene_id"] for r in real) == ["L1", "S2"]
+
+
+def test_excluded_pairings_drop_out_without_replacement() -> None:
+    import pyarrow as pa
+
+    from blst.data.ard.coverage_gate import excluded_pairings
+
+    pairings = pa.table(
+        {
+            "landsat_scene_id": ["A1", "A2", "A3"],
+            "sentinel2_scene_id": ["S1", "S2", "S1"],
+        }
+    )
+    out = excluded_pairings(pairings, {"S1"})
+    assert out == [
+        {"landsat_scene_id": "A1", "sentinel2_scene_id": "S1"},
+        {"landsat_scene_id": "A3", "sentinel2_scene_id": "S1"},
+    ]
+
+
+# ── validate_ard gate behavior ───────────────────────────────────────
+
+
+def _write_manifest_ledger(tmp_path, ledger_rows):
+    manifest = pa.table(
+        {
+            "scene_id": ["L1", "S1", "E1"],
+            "source": ["landsat-c2-l2", "sentinel-2-l2a", "ecostress"],
+        }
+    )
+    manifest_path = tmp_path / "manifest.parquet"
+    pq.write_table(manifest, manifest_path)
+    ledger = pa.table(
+        {
+            "scene_id": [r[0] for r in ledger_rows],
+            "source": [r[1] for r in ledger_rows],
+            "status": [r[2] for r in ledger_rows],
+            "path_cog": [r[3] for r in ledger_rows],
+            "path_flag": [None, None, None],
+            "path_stac": ["s", "s", "s"],
+            "schema_version": [7, 10, 7],
+            "last_error": [r[4] for r in ledger_rows],
+        }
+    )
+    ledger_path = tmp_path / "ledger.parquet"
+    pq.write_table(ledger, ledger_path)
+    return manifest_path, ledger_path
+
+
+def _run_validate_ard(monkeypatch, capsys, manifest_path, ledger_path):
+    from blst.data.ard import check
+
+    # All artifacts exist; per-scene content checks are out of scope here.
+    monkeypatch.setattr(check, "exists", lambda uri: True)
+    monkeypatch.setattr(check, "_validate_s2_six_bands", lambda cog, res: None)
+    monkeypatch.setattr(check, "_validate_stac", lambda *a: None)
+    monkeypatch.setattr(check, "_validate_provenance", lambda *a: None)
+    monkeypatch.setattr(check, "_validate_completion", lambda *a: None)
+    rc = check.validate_release(str(ledger_path), str(manifest_path))
+    out = capsys.readouterr().out
+    return rc, out
+
+
+def test_validate_ard_gate_exclusion_passes(tmp_path, monkeypatch, capsys) -> None:
+    manifest_path, ledger_path = _write_manifest_ledger(
+        tmp_path,
+        [
+            ("L1", "landsat-c2-l2", "done", "cog", None),
+            ("S1", "sentinel-2-l2a", "failed", None, GATE_ERROR_1),
+            ("E1", "ecostress", "done", "cog", None),
+        ],
+    )
+    rc, out = _run_validate_ard(monkeypatch, capsys, manifest_path, ledger_path)
+    assert rc == 0
+    assert "gate exclusions" in out
+    assert "S1" in out
+
+
+def test_validate_ard_real_s2_failure_still_fails(tmp_path, monkeypatch, capsys) -> None:
+    manifest_path, ledger_path = _write_manifest_ledger(
+        tmp_path,
+        [
+            ("L1", "landsat-c2-l2", "done", "cog", None),
+            ("S1", "sentinel-2-l2a", "failed", None, "Stage download failed: boom"),
+            ("E1", "ecostress", "done", "cog", None),
+        ],
+    )
+    rc, _ = _run_validate_ard(monkeypatch, capsys, manifest_path, ledger_path)
+    assert rc == 1
+
+
+def test_validate_ard_landsat_nondone_still_fails(tmp_path, monkeypatch, capsys) -> None:
+    manifest_path, ledger_path = _write_manifest_ledger(
+        tmp_path,
+        [
+            ("L1", "landsat-c2-l2", "failed", None, "boom"),
+            ("S1", "sentinel-2-l2a", "failed", None, GATE_ERROR_2),
+            ("E1", "ecostress", "done", "cog", None),
+        ],
+    )
+    rc, out = _run_validate_ard(monkeypatch, capsys, manifest_path, ledger_path)
+    assert rc == 1
+    assert "landsat-c2-l2: 0/1 done" in out
+
+
+# ── selection footprint estimate (future selections) ─────────────────
+
+
+def test_selection_footprint_missing_fraction() -> None:
+    from blst.data.select.s2_coverage import footprint_missing_fraction
+
+    aoi = np.ones((4, 4), dtype=bool)
+    footprint = np.ones((4, 4), dtype=bool)
+    footprint[0, 0] = False
+    result = footprint_missing_fraction(footprint, aoi)
+    assert result["aoi_total_px"] == 16
+    assert result["aoi_missing_px"] == 1
+    assert result["missing_aoi_fraction"] == 1 / 16
+
+
+def test_selection_gate_is_opt_in_and_legacy_unchanged() -> None:
+    from omegaconf import OmegaConf
+
+    from blst.data.select.couple import couple_one_anchor
+    from blst.data.select.s2_coverage import DROP_REASON
+    from blst.data.select.schema import policy_fingerprint
+
+    anchor = {"scene_id": "A1"}
+    candidates = [
+        {
+            "scene_id": "S-good",
+            "dt_days": 1.0,
+            "clear_frac": 0.9,
+            "landsat_clear_px": 10,
+            "joint_clear_px": 9,
+            "s2_aoi_missing_frac": 0.001,
+        },
+        {
+            "scene_id": "S-hole",
+            "dt_days": 0.1,
+            "clear_frac": 0.95,
+            "landsat_clear_px": 10,
+            "joint_clear_px": 9,
+            "s2_aoi_missing_frac": 0.18,
+        },
+    ]
+    legacy_cfg = OmegaConf.create(
+        {
+            "sentinel2": {
+                "min_clear_frac": 0.05,
+                "score": {"lambda": 0.1},
+                "mosaic": {"enabled": True},
+            }
+        }
+    )
+    gated_cfg = OmegaConf.create(
+        {
+            "sentinel2": {
+                "min_clear_frac": 0.05,
+                "score": {"lambda": 0.1},
+                "mosaic": {"enabled": True, "max_missing_aoi_fraction": 0.005},
+            }
+        }
+    )
+    # Legacy default: annotation only — the hole candidate still wins on score.
+    legacy = couple_one_anchor(anchor, [dict(c) for c in candidates], legacy_cfg)
+    assert legacy["status"] == "coupled"
+    assert legacy["s2"]["scene_id"] == "S-hole"
+
+    # Opt-in gate: the hole candidate never reaches scoring.
+    gated = couple_one_anchor(anchor, [dict(c) for c in candidates], gated_cfg)
+    assert gated["status"] == "coupled"
+    assert gated["s2"]["scene_id"] == "S-good"
+
+    # Gate drops the anchor when every candidate misses the footprint.
+    only_hole = couple_one_anchor(anchor, [dict(candidates[1])], gated_cfg)
+    assert only_hole["status"] == "dropped"
+    assert only_hole["reason"] == DROP_REASON
+
+    # Policy fingerprint: absent key preserves the legacy hash.
+    base = OmegaConf.create(
+        {
+            "years": [2024],
+            "months": [6],
+            "bbox": [0, 0, 1, 1],
+            "landsat": {"anchor": {"min_clear_frac": 0.05}},
+            "sentinel2": {
+                "min_clear_frac": 0.05,
+                "window_days": 3,
+                "score": {"lambda": 0.1},
+                "mosaic": {"enabled": True},
+            },
+        }
+    )
+    assert policy_fingerprint(base) == policy_fingerprint(
+        OmegaConf.create(
+            {
+                "years": [2024],
+                "months": [6],
+                "bbox": [0, 0, 1, 1],
+                "landsat": {"anchor": {"min_clear_frac": 0.05}},
+                "sentinel2": {
+                    "min_clear_frac": 0.05,
+                    "window_days": 3,
+                    "score": {"lambda": 0.1},
+                    "mosaic": {"enabled": True},
+                },
+            }
+        )
+    )
+    with_threshold = OmegaConf.merge(
+        base, {"sentinel2": {"mosaic": {"max_missing_aoi_fraction": 0.005}}}
+    )
+    assert policy_fingerprint(with_threshold) != policy_fingerprint(base)

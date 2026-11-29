@@ -34,6 +34,8 @@ dependencies = [
 ]
 
 [project.scripts]
+blst-select = "blst.data.select.cli:main"
+blst-ard = "blst.data.ard.cli:main"
 blst-train = "blst.train:main"
 blst-product = "blst.product.cli:main"
 blst-evaluate = "blst.evaluate.cli:main"
