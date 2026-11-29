@@ -13,10 +13,10 @@ esac
 REPO=~/code/berlin-lst-downscaling
 CK=~/vertex-runs/final/checkpoints
 OUT=~/vertex-runs/final/products/$MODE
-# local copies of gs://berlin-lst-training-data/features/{v6,v6-inference-2026} (stacks + ledger), read once
+# local copies of gs://<data-bucket>/features/{v6,v6-inference-2026} (stacks + ledger), read once
 F25=$HOME/vertex-runs/final/features-mirror/v6
 F26=$HOME/vertex-runs/final/features-mirror/v6-inference-2026
-A26=gs://berlin-lst-training-data/ard/inference/2026-s2-mosaic-v10
+A26=gs://<data-bucket>/ard/inference/2026-s2-mosaic-v10
 export GOOGLE_APPLICATION_CREDENTIALS=$HOME/.config/gcloud/application_default_credentials.json PROJ_NETWORK=OFF WANDB_MODE=offline
 cd "$REPO"
 

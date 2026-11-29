@@ -24,8 +24,8 @@ led = led[led.source == "landsat-c2-l2"].set_index("scene_id")
 rows = []
 for sid, g in t.groupby("scene_id"):
     with rasterio.open(PROD / sid / f"{sid}.lst10m.tif") as P:
-        cog = str(led.loc[sid, "path_cog"]).replace("gs://berlin-lst-data/", "gs://berlin-lst-training-data/")
-        flg = str(led.loc[sid, "path_flag"]).replace("gs://berlin-lst-data/", "gs://berlin-lst-training-data/")
+        cog = str(led.loc[sid, "path_cog"]).replace("gs://berlin-lst-data/", "gs://<data-bucket>/")
+        flg = str(led.loc[sid, "path_flag"]).replace("gs://berlin-lst-data/", "gs://<data-bucket>/")
         with rasterio.open(cog) as L, rasterio.open(flg) as F:
             st_all = L.read(1).astype("float64"); fl_all = F.read(1); LT = L.transform
         for _, r in g.iterrows():

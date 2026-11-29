@@ -26,7 +26,7 @@ CACHE_BASE = ROOT / "test2025" / "matrix-test"
 PRED_DIR = OUT / "predictions"
 HOLDOUT_EXPORTS = ROOT / "exports" / "holdout"
 MATRIX_VAL_EXPORTS = ROOT / "exports" / "matrix"
-GCS_PREFIX = "gs://berlin-lst-training-data/qa/modeling/vertex-smoke"
+GCS_PREFIX = "gs://<data-bucket>/qa/modeling/vertex-smoke"
 
 ARM_SLUG = {
     "L1": "l1", "L2": "l2", "L3": "l3", "L4": "l4", "L5": "l5",

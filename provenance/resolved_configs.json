@@ -1,0 +1,6983 @@
+{
+ "v6cv-dd6805d-l1-cv5-fold0-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6cv-dd6805d-l1-cv5-fold0-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold0",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l1-cv5-fold1-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6cv-dd6805d-l1-cv5-fold1-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l1-cv5-fold2-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6cv-dd6805d-l1-cv5-fold2-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold2",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l1-cv5-fold3-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6cv-dd6805d-l1-cv5-fold3-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold3",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l1-cv5-fold4-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6cv-dd6805d-l1-cv5-fold4-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold4",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l4-cv5-fold0-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6cv-dd6805d-l4-cv5-fold0-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold0",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l4-cv5-fold1-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6cv-dd6805d-l4-cv5-fold1-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l4-cv5-fold2-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6cv-dd6805d-l4-cv5-fold2-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold2",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l4-cv5-fold3-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6cv-dd6805d-l4-cv5-fold3-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold3",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6cv-dd6805d-l4-cv5-fold4-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6cv-dd6805d-l4-cv5-fold4-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "cv5-fold4",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l1-seed0-ep40-cos": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1/v6m-070b33c-l1-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l1-seed1-ep40-cos": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1/v6m-070b33c-l1-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l1-seed2-ep40-cos": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1/v6m-070b33c-l1-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l2-seed0-ep40-cos": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2/v6m-070b33c-l2-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l2-seed1-ep40-cos": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2/v6m-070b33c-l2-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l2-seed2-ep40-cos": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2/v6m-070b33c-l2-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l3-seed0-ep40-cos": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3/v6m-070b33c-l3-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l3-seed1-ep40-cos": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3/v6m-070b33c-l3-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l3-seed2-ep40-cos": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3/v6m-070b33c-l3-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l4-seed0-ep40-cos": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4/v6m-070b33c-l4-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l4-seed1-ep40-cos": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4/v6m-070b33c-l4-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l4-seed2-ep40-cos": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4/v6m-070b33c-l4-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l5-seed0-ep40-cos": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5/v6m-070b33c-l5-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l5-seed1-ep40-cos": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5/v6m-070b33c-l5-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-l5-seed2-ep40-cos": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5/v6m-070b33c-l5-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-m-seed0-ep40-cos": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph/v6m-070b33c-loo-m-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-m-seed1-ep40-cos": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph/v6m-070b33c-loo-m-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-m-seed2-ep40-cos": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph/v6m-070b33c-loo-m-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-s-seed0-ep40-cos": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow/v6m-070b33c-loo-s-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-s-seed1-ep40-cos": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow/v6m-070b33c-loo-s-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-loo-s-seed2-ep40-cos": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow/v6m-070b33c-loo-s-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-ndvi-ndwi-seed0-ep40-cos": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi/v6m-070b33c-no-ndvi-ndwi-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-ndvi-ndwi-seed1-ep40-cos": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi/v6m-070b33c-no-ndvi-ndwi-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-ndvi-ndwi-seed2-ep40-cos": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi/v6m-070b33c-no-ndvi-ndwi-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-red-nir-idx-seed0-ep40-cos": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index/v6m-070b33c-no-red-nir-idx-seed0-ep40-cos/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-red-nir-idx-seed1-ep40-cos": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index/v6m-070b33c-no-red-nir-idx-seed1-ep40-cos/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6m-070b33c-no-red-nir-idx-seed2-ep40-cos": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_cache": {
+    "source": "prebuilt"
+   },
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": true,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index/v6m-070b33c-no-red-nir-idx-seed2-ep40-cos/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l1-seed1-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6sh-3dd308c-l1-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l1-seed2-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6sh-3dd308c-l1-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l2-seed0-ep40-cos-notest": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2-spatial-holdout/v6sh-3dd308c-l2-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l2-seed1-ep40-cos-notest": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2-spatial-holdout/v6sh-3dd308c-l2-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l2-seed2-ep40-cos-notest": {
+  "ablation_arm": "L2",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l2-spatial-holdout/v6sh-3dd308c-l2-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l3-seed0-ep40-cos-notest": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3-spatial-holdout/v6sh-3dd308c-l3-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l3-seed1-ep40-cos-notest": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3-spatial-holdout/v6sh-3dd308c-l3-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l3-seed2-ep40-cos-notest": {
+  "ablation_arm": "L3",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 23192823399,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 18,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l3-spatial-holdout/v6sh-3dd308c-l3-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l4-seed1-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6sh-3dd308c-l4-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l4-seed2-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6sh-3dd308c-l4-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l5-seed0-ep40-cos-notest": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5-spatial-holdout/v6sh-3dd308c-l5-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l5-seed1-ep40-cos-notest": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5-spatial-holdout/v6sh-3dd308c-l5-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-l5-seed2-ep40-cos-notest": {
+  "ablation_arm": "L5",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "thermal_aware",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l5-spatial-holdout/v6sh-3dd308c-l5-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-m-seed0-ep40-cos-notest": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph-spatial-holdout/v6sh-3dd308c-loo-m-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-m-seed1-ep40-cos-notest": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph-spatial-holdout/v6sh-3dd308c-loo-m-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-m-seed2-ep40-cos-notest": {
+  "ablation_arm": "LOO-M",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-morph-spatial-holdout/v6sh-3dd308c-loo-m-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-s-seed0-ep40-cos-notest": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow-spatial-holdout/v6sh-3dd308c-loo-s-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-s-seed1-ep40-cos-notest": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow-spatial-holdout/v6sh-3dd308c-loo-s-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-loo-s-seed2-ep40-cos-notest": {
+  "ablation_arm": "LOO-S",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-loo-shadow-spatial-holdout/v6sh-3dd308c-loo-s-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-ndvi-ndwi-seed0-ep40-cos-notest": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi-spatial-holdout/v6sh-3dd308c-no-ndvi-ndwi-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-ndvi-ndwi-seed1-ep40-cos-notest": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi-spatial-holdout/v6sh-3dd308c-no-ndvi-ndwi-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-ndvi-ndwi-seed2-ep40-cos-notest": {
+  "ablation_arm": "NO-NDVI-NDWI",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 25769803776,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 20,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-ndvi-ndwi-spatial-holdout/v6sh-3dd308c-no-ndvi-ndwi-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-red-nir-idx-seed0-ep40-cos-notest": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index-spatial-holdout/v6sh-3dd308c-no-red-nir-idx-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-red-nir-idx-seed1-ep40-cos-notest": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index-spatial-holdout/v6sh-3dd308c-no-red-nir-idx-seed1-ep40-cos-notest/seed-1",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 1,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-3dd308c-no-red-nir-idx-seed2-ep40-cos-notest": {
+  "ablation_arm": "NO-RED-NIR-IDX",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B11",
+    "B12",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 20615843021,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 16,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-no-red-nir-index-spatial-holdout/v6sh-3dd308c-no-red-nir-idx-seed2-ep40-cos-notest/seed-2",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 2,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-99a71cf-l1-seed0-ep40-cos-notest": {
+  "ablation_arm": "L1",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_named_subset",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 12884901888,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 10,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l1-spatial-holdout/v6sh-99a71cf-l1-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ },
+ "v6sh-99a71cf-l4-seed0-ep40-cos-notest": {
+  "ablation_arm": "L4",
+  "ablation_lock": true,
+  "ablation_release": "v6",
+  "aggregation": "arithmetic",
+  "ard_root": "gs://<data-bucket>/ard/full/2017-2026-s2-mosaic-v10",
+  "contract": {
+   "feature_order": "v6_registry",
+   "loss": "masked_l1",
+   "patch_cells": 16,
+   "patch_px": 160,
+   "split": "temporal"
+  },
+  "data": {
+   "active_channel_names": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "ndvi",
+    "ndwi_mcfeeters",
+    "ndbi",
+    "s2_broadband_albedo",
+    "building_height_mean",
+    "building_coverage_ratio",
+    "vegetation_height_mean",
+    "canopy_cover_fraction",
+    "imperviousness",
+    "svf",
+    "t2m_scene",
+    "ssrd_scene",
+    "wind_speed_10m_scene",
+    "tp_0_72h",
+    "shadow_building",
+    "shadow_vegetation"
+   ],
+   "batch_size": 4,
+   "cache_build_workers": 4,
+   "cache_max_bytes": 28346784154,
+   "cache_root": null,
+   "feature_schema_version": 5,
+   "kind": "real",
+   "max_patches_per_split": null,
+   "mode": "stream",
+   "n_active_channels": 22,
+   "n_test": 32,
+   "n_train": 128,
+   "n_val": 32,
+   "num_workers": 0,
+   "patch_size": 32,
+   "pin_memory": false,
+   "scene_ids": [],
+   "shuffle_train": true,
+   "splits": [
+    "train",
+    "validation"
+   ]
+  },
+  "data_release_id": "training/v3",
+  "early_stopping": {
+   "enabled": false,
+   "min_delta": 0.0,
+   "patience": 10
+  },
+  "evaluate_test": false,
+  "features_root": "gs://<data-bucket>/features/v6",
+  "logging_level": "INFO",
+  "model": {
+   "base_width": 32,
+   "depth": 4
+  },
+  "output_root": "data/runs/v6-l4-spatial-holdout/v6sh-99a71cf-l4-seed0-ep40-cos-notest/seed-0",
+  "patch_index_root": "gs://<data-bucket>/training/patch-index/v3",
+  "run_lock": {
+   "expect": {
+    "aggregation": null,
+    "data_release_id": null,
+    "git_commit": null,
+    "image_digest": null,
+    "index_policy_hash": null,
+    "source_policy_hash": null,
+    "training_policy_hash": null,
+    "vertex_source_sha": null
+   },
+   "mode": false
+  },
+  "seed": 0,
+  "spatial_holdout": {
+   "assignment": "v1",
+   "enabled": true
+  },
+  "stage1_efficiency_cache_max_bytes": 0,
+  "stage1_residual_prior": true,
+  "trainer": {
+   "accelerator": "gpu",
+   "devices": 1,
+   "learning_rate": 0.001,
+   "lr_schedule": {
+    "eta_min": 0.0,
+    "name": "cosine",
+    "warmup_epochs": 2
+   },
+   "max_epochs": 40,
+   "precision": "16-mixed",
+   "weight_decay": 0.0
+  },
+  "training_root": "gs://<data-bucket>/training/v3",
+  "wandb": {
+   "mode": "online",
+   "project": "berlin-lst-downscaling"
+  }
+ }
+}

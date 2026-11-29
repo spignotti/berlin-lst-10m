@@ -10,7 +10,7 @@ export V6M_RUN_DIR=$P V6M_TIMEOUT_SECONDS=10200 V6M_MAX_WAIT_SECONDS=1500 V6M_RE
 for attempt in $(seq 2 30); do
   [[ -e "$P/STOP-SIDE" ]] && { echo "$(date '+%F %T') STOP-SIDE present"; exit 0; }
   rows=$(scripts/operators/with-gcp-operator.sh -- gcloud ai custom-jobs list --region=europe-west3 \
-    --project=berlin-lst-training --filter='displayName~"tessera-spatial-holdout-v6cv-dd6805d"' \
+    --project=<gcp-project> --filter='displayName~"tessera-spatial-holdout-v6cv-dd6805d"' \
     --format='value(displayName,state,error.code)' 2>/dev/null) || { sleep 600; continue; }
   ok=$(awk '$2=="JOB_STATE_SUCCEEDED"{print $1}' <<<"$rows" | sort -u | wc -l | tr -d ' ')
   bad=$(awk '$2=="JOB_STATE_FAILED" && $3!="14"' <<<"$rows")

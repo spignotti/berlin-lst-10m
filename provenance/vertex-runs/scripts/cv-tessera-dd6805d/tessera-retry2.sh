@@ -10,7 +10,7 @@ export V6M_TIMEOUT_SECONDS=10200 V6M_MAX_WAIT_SECONDS=1500 V6M_RESUBMIT_CANCELLE
 for attempt in $(seq 1 40); do
   [[ -e "$D/STOP-TESSERA" ]] && { echo "$(date '+%F %T') STOP-TESSERA file present"; exit 0; }
   rows=$(scripts/operators/with-gcp-operator.sh -- gcloud ai custom-jobs list --region=europe-west3 \
-    --project=berlin-lst-training --filter='displayName~"v6cv-dd6805d-tessera"' \
+    --project=<gcp-project> --filter='displayName~"v6cv-dd6805d-tessera"' \
     --format='value(displayName,state,error.code,name.basename())' 2>/dev/null) || { echo "$(date '+%F %T') lookup failed"; sleep 600; continue; }
   ok=$(awk '$2=="JOB_STATE_SUCCEEDED"{print $1}' <<<"$rows" | sort -u | wc -l | tr -d ' ')
   bad=$(awk '$2=="JOB_STATE_FAILED" && $3!="14" && $4!="7238550963701678080"' <<<"$rows")

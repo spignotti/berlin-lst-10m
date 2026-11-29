@@ -25,7 +25,7 @@ stats = []; samp = {}
 for s in SCENES:
     tif = f'{TMP}/{s}.tif'; vt = f'{TMP}/{s}.feature_valid.tif'
     if not os.path.exists(tif):
-        subprocess.run(['gsutil', '-q', 'cp', f'gs://berlin-lst-training-data/features/v6/{s}/{s}.tif', f'gs://berlin-lst-training-data/features/v6/{s}/{s}.feature_valid.tif', TMP], check=True)
+        subprocess.run(['gsutil', '-q', 'cp', f'gs://<data-bucket>/features/v6/{s}/{s}.tif', f'gs://<data-bucket>/features/v6/{s}/{s}.feature_valid.tif', TMP], check=True)
     with rasterio.open(f'~/vertex-runs/final/products/block1000-masked/l4/2025/{s}/{s}.lst10m.tif') as r:
         assert r.crs.to_epsg() == 25833 and (r.transform.c, r.transform.f) == ORIGIN and r.shape == (H, W); y = r.read(1)
     with rasterio.open(tif) as r:

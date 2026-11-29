@@ -4,7 +4,7 @@ from berlin_lst_downscaling.data.dynamic.era5 import _download_era5_month, _deco
 from berlin_lst_downscaling.data.dynamic.paths import era5_cache_path
 from berlin_lst_downscaling.data.io.storage import atomic_upload
 from berlin_lst_downscaling.data.io import exists
-root = "gs://berlin-lst-training-data/dynamic/inference/2026-v6"
+root = "gs://<data-bucket>/dynamic/inference/2026-v6"
 for m in (8, 9):
     target = Path.home() / f"vertex-runs/inference/era5/era5_land_2026{m:02d}.nc"
     if not target.exists():

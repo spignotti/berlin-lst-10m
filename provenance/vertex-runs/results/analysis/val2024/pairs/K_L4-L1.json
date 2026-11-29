@@ -16,9 +16,9 @@
       "v6m-070b33c-l4-seed2-ep40-cos"
     ],
     "checkpoints": [
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed0-ep40-cos/best.ckpt",
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed1-ep40-cos/best.ckpt",
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed2-ep40-cos/best.ckpt"
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed0-ep40-cos/best.ckpt",
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed1-ep40-cos/best.ckpt",
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l4-seed2-ep40-cos/best.ckpt"
     ],
     "replicated": false
   },
@@ -35,9 +35,9 @@
       "v6m-070b33c-l1-seed2-ep40-cos"
     ],
     "checkpoints": [
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed0-ep40-cos/best.ckpt",
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed1-ep40-cos/best.ckpt",
-      "gs://berlin-lst-training-data/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed2-ep40-cos/best.ckpt"
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed0-ep40-cos/best.ckpt",
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed1-ep40-cos/best.ckpt",
+      "gs://<data-bucket>/qa/modeling/vertex-smoke/v6m-070b33c-l1-seed2-ep40-cos/best.ckpt"
     ],
     "replicated": false
   },

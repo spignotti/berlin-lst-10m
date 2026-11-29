@@ -40,7 +40,7 @@ ARMS = ["L1", "L3", "L4", "LOO-M", "LOO-S", "L2", "L5", "NO-NDVI-NDWI", "NO-RED-
 
 
 def build_remap(cache, evidence_path: Path):
-    published = load_scaler("gs://berlin-lst-training-data/training/v3")
+    published = load_scaler("gs://<data-bucket>/training/v3")
     ev = json.loads(evidence_path.read_text())["full"]["summary"]["spatial_holdout"]["scaler"]
     refit = {c["name"]: c for c in ev["channels"]}
     assert tuple(published.channel_order) == tuple(cache.provenance["channel_order"])
