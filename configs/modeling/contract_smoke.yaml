@@ -1,0 +1,28 @@
+# @package _global_
+# Contract-shaped synthetic smoke: deterministic fixture tensors through the real
+# masked-L1 lifecycle on CPU, with no data bucket. Used by the unit tests only.
+defaults:
+  - _base
+  - _self_
+
+# Test-only SSIM data range override; rejected for data.kind: real.
+ssim_data_range_test_override_k: 40.0
+
+data:
+  kind: synthetic_contract
+  batch_size: 2
+  n_train: 4
+  n_val: 4
+  n_test: 2
+
+model:
+  depth: 4                   # 160 px / 2**4 = 10 px bottleneck
+
+trainer:
+  max_epochs: 2
+  accelerator: cpu
+
+output_root: "data/smoke/modeling-contract"
+
+wandb:
+  mode: "offline"

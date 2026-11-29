@@ -97,7 +97,9 @@ def test_ard_v10_schema_hashes(hashes: dict) -> None:
     landsat_cfg = compose_config("ard", "landsat_ecostress_v10")
     st, qa = policy_from_config(landsat_cfg)
     landsat = landsat_schema_hash(contract_for_source("landsat-c2-l2").schema_version, st, qa)
-    assert [landsat] == ard["landsat-c2-l2"]["schema_hash_kinds"] == ["7|st=average|qa=native_bit_or"]
+    assert (
+        [landsat] == ard["landsat-c2-l2"]["schema_hash_kinds"] == ["7|st=average|qa=native_bit_or"]
+    )
     assert [str(contract_for_source("landsat-c2-l2").schema_version)] == ard["landsat-c2-l2"][
         "schema_version"
     ]
@@ -224,8 +226,9 @@ SPATIAL_HOLDOUT_SHA256 = {
 @pytest.mark.parametrize("name", sorted(SPATIAL_HOLDOUT_SHA256))
 def test_spatial_holdout_assignment_bytes(name: str, archive_data_root: str) -> None:
     path = CONFIGS / "modeling" / "spatial_holdout" / name
-    assert hashlib.sha256(_original_bytes(path, archive_data_root)).hexdigest() == (
-        SPATIAL_HOLDOUT_SHA256[name]
+    assert (
+        hashlib.sha256(_original_bytes(path, archive_data_root)).hexdigest()
+        == (SPATIAL_HOLDOUT_SHA256[name])
     )
 
 
@@ -252,7 +255,8 @@ def _ported_config_names() -> list[tuple[str, str]]:
     return sorted(
         (p.parent.name, p.stem)
         for p in CONFIGS.glob("*/*.yaml")
-        if p.parent.name != "ablation" and p.parent.name != "ssim_data_range"
+        if p.parent.name != "ablation"
+        and p.parent.name != "ssim_data_range"
         and not p.stem.startswith("_")
     )
 
