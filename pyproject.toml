@@ -36,6 +36,7 @@ dependencies = [
 [project.scripts]
 blst-train = "blst.train:main"
 blst-product = "blst.product.cli:main"
+blst-evaluate = "blst.evaluate.cli:main"
 
 [dependency-groups]
 dev = [
