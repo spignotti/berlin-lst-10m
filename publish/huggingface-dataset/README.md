@@ -21,14 +21,18 @@ Code: `<GITHUB URL>`. Archive with DOI: `<ZENODO DOI>`.
 
 ## Files
 
-- One GeoTIFF per Landsat scene: `<scene_id>.lst10m.tif`, with `<scene_id>.inference.json`
-  (provenance of the run). Scene ids look like `LC08_L2SP_192023_20260503_02_T1`.
-- One GeoTIFF per overpass: `<sensor>_<path>_<date>.lst10m.tif`, for example
+- One folder per Landsat scene, `<scene_id>/`, holding `<scene_id>.lst10m.tif` and
+  `<scene_id>.inference.json` (provenance of the run). Scene ids look like
+  `LC08_L2SP_192023_20260503_02_T1`.
+- One GeoTIFF per overpass in `overpass/`: `<sensor>_<path>_<date>.lst10m.tif`, for example
   `LC08_192_20260503.lst10m.tif`, with `<overpass>.json`. It is the mean of the scene products of
   the same path and date; pixels covered by two scenes get the mean (`src/blst/product/mosaic.py`).
-- Source of the file list: `provenance/products_2026.tsv` (21 overpasses, 63 scene products for
-  L4). The same list also holds the L1 arm and difference maps; which of these are published
-  is to confirm.
+- Source of the file list: `provenance/products_2026.tsv`. For L4 2026: 42 scene GeoTIFFs and
+  21 overpass GeoTIFFs, about 436 MB with the JSON files (local copy of the run outputs). The same
+  list also holds the L1 arm (same layout) and 23 L4 minus L1 difference maps; which of these are
+  published is open.
+- Products for 2025 (39 scenes, 20 overpasses, about 441 MB) also exist. 2025 is the test year of
+  the model; whether they are published is open.
 
 ## Format
 
@@ -43,7 +47,9 @@ Code: `<GITHUB URL>`. Archive with DOI: `<ZENODO DOI>`.
 Landsat 8/9 overpasses from May to September 2026 (dates in `provenance/products_2026.tsv`,
 2026-05-02 to 2026-09-23), selected with `configs/selection/inference_2026_v4.yaml` (year 2026,
 cutoff 2026-09-30). These years are outside the training, validation and test years
-(2017 to 2025). The scene selection thresholds for 2026 are the same as for training (to confirm).
+(2017 to 2025). The scene selection thresholds for 2026 are the same as for training:
+`inference_2026_v4.yaml` inherits `full_2017_2026_v4.yaml` and overrides only years, months,
+cutoff and output path.
 
 ## How it was made
 
@@ -57,10 +63,12 @@ cutoff 2026-09-30). These years are outside the training, validation and test ye
 
 - Validated at 100 m only (validation 2024); no 10 m ground truth exists. See the model card.
 - Berlin only; May to September; clear-sky Landsat scenes only.
-- Static inputs come from fixed vintages. Whether the 2026 products use the 2024 building
-  vintage and 2020 vegetation height: to confirm.
-- Tile seams: tiles do not overlap, so edges between tiles may show steps (to confirm by
-  inspection; not checked).
+- Static inputs come from fixed vintages: imperviousness 2021 for scene years from 2020 on
+  (`vintage_for_scene_year` in `src/blst/data/static/imperviousness.py`); LoD2 buildings from
+  the vintages 2017, 2021, 2022 (`configs/lod_vintages/v6.yaml`). Which building vintage the
+  2026 products use: to confirm (carry-forward rule in `src/blst/data/features/pipeline.py`).
+- Tile seams: tiles do not overlap, so edges between tiles can show steps. The thesis notes
+  steps at tile edges in the seasonal mean (open point in the thesis material); not quantified here.
 
 ## Licence and attribution
 
@@ -73,5 +81,5 @@ CC BY 4.0 (working choice, not final). Notices (see `publish/ATTRIBUTION.md`):
 
 ## Citation
 
-`<AUTHOR NAME> (2026): Berlin land surface temperature at 10 m. Zenodo. <ZENODO DOI>`
+`Pignotti, S. (2026): Berlin land surface temperature at 10 m. Zenodo. <ZENODO DOI>`
 and the thesis (see `CITATION.cff`).

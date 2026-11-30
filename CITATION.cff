@@ -1,15 +1,15 @@
-# Draft. Fill every <PLACEHOLDER> before the first release. Schema: CFF 1.2.0.
+# Draft. Fill every <PLACEHOLDER> (ORCID, repository URL, release date) before the first release. Schema: CFF 1.2.0.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 type: software
 title: "blst: Berlin land surface temperature at 10 m"
 abstract: "Residual U-Net that sharpens Landsat land surface temperature over Berlin from a 1 km prior to 10 m, with the data chain, training, evaluation and product code."
 authors:
-  - family-names: "<FAMILY NAME>"
-    given-names: "<GIVEN NAMES>"
+  - family-names: "Pignotti"
+    given-names: "Silas"
     orcid: "https://orcid.org/<ORCID>"
-    affiliation: "<AFFILIATION>"
-repository-code: "https://github.com/<USER>/<REPO>"
+    affiliation: "Berliner Hochschule für Technik"
+repository-code: "https://github.com/spignotti/<REPO>"
 license: MIT
 version: 1.0.0
 date-released: "<YYYY-MM-DD>"
@@ -21,11 +21,13 @@ keywords:
   - U-Net
 preferred-citation:
   type: thesis
-  title: "<THESIS TITLE>"
+  title: "Urban-kontextsensitives Downscaling satellitenbasierter Oberflächentemperaturen mit Deep Learning: Eine Ablationsstudie für Berlin"
   thesis-type: "Master's thesis"
   year: 2026
   authors:
-    - family-names: "<FAMILY NAME>"
-      given-names: "<GIVEN NAMES>"
+    - family-names: "Pignotti"
+      given-names: "Silas"
   institution:
-    name: "<UNIVERSITY>"
+    name: "Berliner Hochschule für Technik"
+    city: "Berlin"
+    country: "DE"

@@ -1,55 +1,138 @@
-# Checklist: steps only the author can do
+# Checklist: publication
 
-Commands come from the Hugging Face, Zenodo and GitHub docs read for this draft. Run them in order.
+The one list for the release. Commands come from the Hugging Face, Zenodo and GitHub docs read for
+the first draft. Run the sections in order. Nothing here has been sent, pushed or uploaded.
 
-## 0. Before anything
+## 0. Decisions before anything (author)
 
-1. Ask the supervisor whether publishing before grading is allowed.
-2. Choose the final licences (working choice: data and weights CC BY 4.0, code MIT). The Hub
-   `license` field takes an identifier such as `cc-by-4.0`.
-3. Fill the placeholders: `<AUTHOR NAME>` in `LICENSE`; names, ORCID, affiliation, URLs in
-   `CITATION.cff`, `publish/zenodo/.zenodo.json` and both cards. Search with
-   `rg -n "<[A-Z ]+>" CITATION.cff LICENSE publish`.
-4. Insert the test 2025 results into the model card.
-5. Resolve every "to confirm" in the two cards (`rg -n "to confirm" publish`), and the
-   Berlin geoportal link in `ATTRIBUTION.md`.
-6. Decide which product files go on Zenodo (L4 only, or L1 and difference maps too).
-7. README still says "License: Not yet chosen": change it (an existing file, so not done here).
+Each with the working recommendation.
 
-## 1. GitHub (code)
+1. Supervisor: may code, weights and data be public before grading, and how are digital products
+   referenced in the thesis (repo link, Zenodo DOI)? The question is already in the thesis
+   formalities list. Recommendation: ask together with the rough draft on 2026-12-04; nothing
+   goes public before the answer.
+2. Licences. Recommendation: code MIT; weights and data CC BY 4.0. All inputs allow it (Landsat
+   public domain, Copernicus free and open with notice, ERA5-Land CC BY 4.0, Berlin data DL-DE
+   Zero 2.0), and CC BY keeps the credit. The Hub `license` field takes `cc-by-4.0`.
+3. Repository name. Recommendation: `berlin-lst-10m` (the local folder name; says place, quantity
+   and resolution). Package stays `blst`.
+4. What goes into the repo besides the final process:
+   - Random Forest baseline (old repo, about 3,900 lines, finished): recommendation in. It is the
+     reference in every result table of the thesis, and the golden tests already read its tables.
+     Its config opens test 2025, so port it with the same opt-in guard as `train.py`.
+   - TESSERA arm (old repo, about 4,300 lines, finished and tested): recommendation not now. It is a
+     comparison arm, not a product candidate; cite the archived commit in `provenance/` instead.
+     Revisit after submission.
+   - EDA (old repo, about 3,200 lines): recommendation not. EDA v3 describes the 2025 test year.
+5. Analysis scripts that read test 2025 (all frozen copies under `provenance/vertex-runs/scripts/`).
+   Recommendation for all: keep and mark with one header line ("reads the 2025 test year; reported
+   once, never used for a decision"). Removing them would leave reported thesis numbers without a
+   script. The guarded code in `src/` and `cloud/` stays as it is.
+   - `analysis/anomalies/check_anomalies.py`, `analysis/anomalies/level_ci.py`
+   - `analysis/product/agreement_2025.py`, `agreement_on_test_patches.py`, `few_cells_2025.py`
+     (`agreement_2026.py` defines a test path; check whether it reads it)
+   - `analysis/kontext-stadtstruktur/scripts/` (forward pass on the test cache, 4 files)
+   - `analysis/produkt-stadtstruktur/part_b_main.py`, `part_b3.py`, `write_docs.py`
+     (2025 product rasters)
+   - `inference/run-final.sh` (inference for 2025 and 2026, no scoring)
+   - `analysis/val2024/eval-val2024.sh` (validation only, but reads from a folder named `test2025/`)
+   - `provenance/resolved_configs.json`: note that the 27 matrix runs ran with
+     `evaluate_test=true` and that those values stayed sealed.
+6. Which product files go on Zenodo. Recommendation: L4 2026 only (scenes and overpasses, about
+   436 MB). Open: L1 2026, the 23 difference maps, and the 2025 products (test year, about 441 MB).
+7. README still says "License: Not yet chosen": change it once 2 is decided.
 
-1. Squash history first. An early commit holds bucket names, so do not push the current history:
-   `git checkout --orphan clean && git add -A && git commit -m "Initial release" && git branch -M main`
-   (check `git log` shows one commit; also run `rg -n "gs://" .` and remove real bucket names).
-2. Create an empty repository on github.com, then
-   `git remote add origin https://github.com/<USER>/<REPO>.git && git push -u origin main`.
-3. Check that GitHub shows the "Cite this repository" button (needs `CITATION.cff` on the default branch).
+## 1. Gaps in the drafts
 
-## 2. Hugging Face (model, optional dataset mirror)
+`rg -n "to confirm|<[A-Z][A-Z ]+>" CITATION.cff LICENSE publish` lists them. Left open on purpose:
+
+- ORCID (`CITATION.cff`, `.zenodo.json`): exists only after the Zenodo/ORCID step.
+- GitHub repository name, Hugging Face user and repo names, Zenodo DOI, release date.
+- Which LoD2 building vintage the 2026 products use (carry-forward rule in
+  `src/blst/data/features/pipeline.py`; vintages in `configs/lod_vintages/v6.yaml`).
+- `scaler.json` size and the archived SSIM data-range file: neither is on the local disk, both
+  are in the bucket. The committed `configs/modeling/ssim_data_range/v1.yaml` does not match the
+  recorded hash, so the upload takes the archived file.
+- The test 2025 numbers in the model card come from the thesis results notes; check them against
+  the final thesis text.
+- Berlin geodata link in `ATTRIBUTION.md`: FIS-Broker link only; check the current Geoportal URL.
+- The model card's load snippet has not been run (see the note in the card).
+
+## 2. Before the bucket is emptied
+
+The thesis results notes say nothing in the bucket is deleted before submission (2026-12-22);
+the old GCP credit expires 2026-12-25. So the bucket is emptied between those dates.
+
+1. Download what the release needs and is not local: `scaler.json`, the SSIM data-range file,
+   and anything else the cards list. Check each against `provenance/final_model.json`
+   (`shasum -a 256 <file>`).
+2. `~/vertex-runs` (22 GB, incl. the final `best.ckpt`) exists only on this Mac: it is not in a
+   restic profile and Time Machine does not reach its disk. Secure it first (see section 7).
+
+## 3. Clean history (proposal, not run)
+
+Commits `ff093be` and `8df3da1` name the real bucket and GCP project; `8afe2d1` replaced them by
+placeholders. The current tree is clean. Commit author is the GitHub noreply address. The private
+history stays on `main`; the public one is a new branch with one commit.
+
+```sh
+git status -sb                                  # must be clean
+git switch --orphan release                     # keeps the files, no history
+git add -A
+git commit -m "feat: initial public release"
+git log --oneline release                       # exactly one commit
+# names to search for, taken from the placeholder commit (not written here on purpose):
+git show 8afe2d1 | rg '^-' | rg -o 'gs://[^/" ]+' | sort -u
+git log -p release | rg -c '<each name from the line above>'   # must print nothing
+git switch main
+```
+
+The first push then sends `release` as the public `main` (section 4).
+
+## 4. GitHub (code)
+
+1. Create an empty repository on github.com (no README, no licence, so the first push is clean).
+2. `git remote add origin https://github.com/spignotti/<REPO>.git && git push -u origin release:main`
+3. Check that GitHub shows the "Cite this repository" button (needs `CITATION.cff` on the
+   default branch).
+
+## 5. Hugging Face (model, optional dataset mirror)
 
 1. Create an account at https://huggingface.co/join.
 2. Settings > Access Tokens > Create new token > Fine-grained, with write access to the repos.
-   Copy it once.
+   Store it in Infisical, not in a file.
 3. `hf auth login` (paste the token; the old name `huggingface-cli login` is the same step).
-4. `hf repo create <USER>/<MODEL REPO> --type model`
-5. Put `best.ckpt`, `scaler.json` and the SSIM range file into one folder with
-   `publish/huggingface-model/README.md` as `README.md`. Verify with
-   `shasum -a 256 best.ckpt scaler.json` against the card.
-6. `hf upload <USER>/<MODEL REPO> <folder> .`
-7. For the dataset mirror: `hf repo create <USER>/<DATASET REPO> --type dataset`, then
-   `hf upload <USER>/<DATASET REPO> <folder> . --repo-type dataset` with
+4. `hf repo create <HF USER>/<MODEL REPO> --type model`
+5. Put `best.ckpt` (from `~/vertex-runs/final/checkpoints/v6m-070b33c-l4-seed2-ep40-cos/`),
+   `scaler.json` and the SSIM range file into one folder with `publish/huggingface-model/README.md`
+   as `README.md`. Verify with `shasum -a 256` against the card.
+6. `hf upload <HF USER>/<MODEL REPO> <folder> .`
+7. Further models (the task names "all models"): the local copy holds four more checkpoints
+   (L1 seed 0, L5 loss-term seeds 0 to 2); the other matrix checkpoints are in the bucket.
+   Decide which go up before the bucket is emptied.
+8. Dataset mirror (optional): `hf repo create <HF USER>/<DATASET REPO> --type dataset`, then
+   `hf upload <HF USER>/<DATASET REPO> <folder> . --repo-type dataset` with
    `publish/huggingface-dataset/README.md` as `README.md`.
-8. Open the pages and check that the licence and tags show.
+9. Open the pages and check that the licence and tags show.
 
-## 3. Zenodo (data product, DOI)
+## 6. Zenodo (data product, DOI)
 
-1. Sign up at https://zenodo.org, log in with ORCID (Log in > ORCID) so the ORCID is linked.
+1. Sign up at https://zenodo.org and log in with ORCID (Log in > ORCID) so the ORCID is linked.
 2. Upload > New upload. Upload type Dataset. Click "Reserve DOI" and copy the DOI.
-3. Put the reserved DOI into the dataset card, the model card and `CITATION.cff` (`doi:`).
+3. Put the reserved DOI and the ORCID into the dataset card, the model card, `CITATION.cff`
+   (`doi:`) and `.zenodo.json`.
 4. Fill the form from `publish/zenodo/.zenodo.json` (title, description, creators, licence
    Creative Commons Attribution 4.0, keywords, related identifiers). The file itself is only
    read by Zenodo's GitHub integration from the repository root; for a manual upload it is
    a copy template.
-5. Upload the GeoTIFFs and JSON files (size per file and total: check Zenodo's current limits).
+5. Upload the GeoTIFFs and JSON files (about 436 MB for L4 2026; check Zenodo's current limits).
 6. Check the preview, then Publish. A published version cannot be deleted, only superseded.
 7. Update the GitHub README and cards with the final DOI and push.
+
+## 7. Securing ~/vertex-runs
+
+22 GB: `test2025/` 9.6 GB, `exports/` 7.0 GB, `final/` 2.8 GB (checkpoints and products),
+`analysis/` 2.0 GB, `inference/` 0.7 GB. Needed for the thesis: `final/`, `analysis/`,
+`test2025/` (reported numbers). Recommendation: add `~/vertex-runs` to the restic profile `mac`
+(config change, needs the author's OK; 90 GB free locally), and fix Time Machine, which cannot
+mount its disk.
