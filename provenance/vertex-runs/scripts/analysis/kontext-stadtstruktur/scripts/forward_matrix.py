@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Local forward pass of the 27 v6 matrix checkpoints over the local validation 2024 and test 2025
 caches (CPU). Saves one prediction vector per run and split; gates against the retained
 per-patch exports. Test 2025 is read here descriptively only (never for selection)."""

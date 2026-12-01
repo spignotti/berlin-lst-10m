@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Scenes with few valid 100 m cells in the 2025 product agreement (from agreement_2025_per_scene.csv, arm l4)."""
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Part B3: plausibility of the 10 m product. Within-100 m-cell deviation of the prediction (pixel minus mean of the 100 pixels of its cell)
 against the 10 m features' own within-cell deviation (pixel minus cell mean) and against the raw feature, per dominant class.
 Scenes: sample of 2025 L4 scenes (feature stack v6 downloaded one by one, deleted after use). Only complete cells (100 valid prediction px and 100 finite feature px with feature_valid == 1).

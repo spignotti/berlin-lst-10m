@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Builds the two German material files and both result.md from the result JSON/CSV files (no new numbers)."""
 import json, pandas as pd, numpy as np, os
 from scipy.stats import spearmanr

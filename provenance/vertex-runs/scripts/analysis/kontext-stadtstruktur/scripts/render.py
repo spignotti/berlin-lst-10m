@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Render result.md and the thesis material file from result.json; add the agreement lists to result.json."""
 from __future__ import annotations
 

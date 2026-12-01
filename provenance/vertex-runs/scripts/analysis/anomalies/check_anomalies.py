@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Check the four stage-1 anomalies against the v6 matrix data (val 2024, test 2025).
 
 Reads only local exports and evidence; recomputes nothing on a model.

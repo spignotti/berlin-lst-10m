@@ -23,20 +23,21 @@ Each with the working recommendation.
      comparison arm, not a product candidate; cite the archived commit in `provenance/` instead.
      Revisit after submission.
    - EDA (old repo, about 3,200 lines): recommendation not. EDA v3 describes the 2025 test year.
-5. Analysis scripts that read test 2025 (all frozen copies under `provenance/vertex-runs/scripts/`).
-   Recommendation for all: keep and mark with one header line ("reads the 2025 test year; reported
-   once, never used for a decision"). Removing them would leave reported thesis numbers without a
-   script. The guarded code in `src/` and `cloud/` stays as it is.
-   - `analysis/anomalies/check_anomalies.py`, `analysis/anomalies/level_ci.py`
-   - `analysis/product/agreement_2025.py`, `agreement_on_test_patches.py`, `few_cells_2025.py`
-     (`agreement_2026.py` defines a test path; check whether it reads it)
-   - `analysis/kontext-stadtstruktur/scripts/` (forward pass on the test cache, 4 files)
-   - `analysis/produkt-stadtstruktur/part_b_main.py`, `part_b3.py`, `write_docs.py`
-     (2025 product rasters)
-   - `inference/run-final.sh` (inference for 2025 and 2026, no scoring)
-   - `analysis/val2024/eval-val2024.sh` (validation only, but reads from a folder named `test2025/`)
-   - `provenance/resolved_configs.json`: note that the 27 matrix runs ran with
-     `evaluate_test=true` and that those values stayed sealed.
+5. Analysis scripts that read test 2025 (all frozen copies under `provenance/vertex-runs/scripts/`):
+   kept and marked with one header line ("reads the 2025 test year; reported once, never used
+   for a decision"). The guarded code in `src/` and `cloud/` stays as it is.
+   - Marked: `analysis/anomalies/check_anomalies.py`, `level_ci.py`;
+     `analysis/product/agreement_2025.py`, `agreement_on_test_patches.py`, `few_cells_2025.py`;
+     `analysis/kontext-stadtstruktur/scripts/` `analyze.py`, `common.py`, `forward_matrix.py`,
+     `render.py`; `analysis/produkt-stadtstruktur/part_b_main.py`, `part_b3.py`,
+     `write_docs.py`; `inference/run-final.sh`.
+   - `analysis/val2024/eval-val2024.sh` reads only validation exports from a folder named
+     `test2025/`; its header line says that.
+   - Not marked: `agreement_2026.py` and `forward_holdout.py` define the test-cache path but
+     read only 2026 or validation data.
+   - `provenance/resolved_configs.json`: the README notes that the 27 matrix runs ran with
+     `evaluate_test=true` and that those values stayed sealed. `SHA256SUMS` keeps the
+     hashes of the originals.
 6. Which product files go on Zenodo. Recommendation: L4 2026 only (scenes and overpasses, about
    436 MB). Open: L1 2026, the 23 difference maps, and the 2025 products (test year, about 441 MB).
 

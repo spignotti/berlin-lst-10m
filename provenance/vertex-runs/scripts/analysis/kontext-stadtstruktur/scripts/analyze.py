@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Per Stadtstruktur class (Proposal B), per context-feature group: paired MAE difference in K for
 three evaluations (validation 2024, test 2025 [descriptive only], spatial holdout unseen anchors).
 

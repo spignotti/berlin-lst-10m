@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# validation 2024 only; reads its inputs from a folder named test2025/, no test-year values
 # Val 2024: same pairs and rule as eval-test2025.sh, on the validation re-score exports
 # (GCS qa/modeling/vertex-smoke/v6m-070b33c-val-rescore-notest-r2, copied to ./patches).
 # Code state: ~/code/berlin-lst-downscaling main 4b9bbbe (.venv python); tool checked bit-identical against the test run (b256fc0) on A_L2-L1.

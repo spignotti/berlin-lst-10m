@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Product 2025 (full-scene, form B) scored on exactly the test-patch windows vs the stored patch test.
 
 Separates the two reasons the full-scene 100 m agreement can differ from the test number:

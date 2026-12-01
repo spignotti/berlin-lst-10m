@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Scene-cluster bootstrap CI of the MAE level (scene-equal and pooled), B=10000, rng 0."""
 from pathlib import Path
 import numpy as np, pandas as pd

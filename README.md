@@ -70,6 +70,11 @@ holdout at `3dd308c`/`99a71cf`, cross-validation at `dd6805d`, products at
 `e474265`). `provenance/runs.csv` lists every run with its checkpoint hash and
 validation score; `provenance/data_steps.csv` lists the data steps with their
 configs and commits (some commits are inferred and marked as such).
+In `provenance/resolved_configs.json` the 27 matrix runs (`v6m-*`) carry
+`evaluate_test=true`: they scored the 2025 test year once, and those values stayed
+sealed outside this repository. The frozen scripts under `provenance/vertex-runs/scripts/`
+that read the test year say so in their first line; `SHA256SUMS` holds the hashes of
+the originals, not of these copies.
 
 What the golden tests show against the original:
 
@@ -86,9 +91,9 @@ What the golden tests show against the original:
 - The spatial error analysis (scene bias, Moran's I, urban-structure groups, per-scene
   table, random-forest stage pair) rebuilds both archived reports byte for byte from the
   archived validation exports.
-- The emissivity diagnostic is checked by its synthetic self-check (the forward model
-  inverts a synthetic scene back to its surface temperature within 1e-13 K); its scene run reads Planetary
-  Computer and NASA Earthdata and has no archived table to compare with.
+- The emissivity diagnostic is checked by its synthetic self-check: the forward model
+  inverts a synthetic scene back to its surface temperature within 1e-13 K. Its scene
+  run reads Planetary Computer and NASA Earthdata and has no archived table to compare with.
 
 Not compared: mixed-precision training and multi-epoch training on real data.
 

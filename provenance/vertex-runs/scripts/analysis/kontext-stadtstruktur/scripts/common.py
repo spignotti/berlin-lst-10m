@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Shared helpers for the context-by-Stadtstruktur analysis (exploratory, no training).
 
 Local forward passes of the frozen v6 checkpoints over the local shared caches. Nothing in the

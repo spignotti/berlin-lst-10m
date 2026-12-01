@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """100 m agreement of the 2025 full-scene product against the Landsat observation.
 
 Per scene the inference JSON holds `native_100m` = {mae, bias, count}: the 10 m output

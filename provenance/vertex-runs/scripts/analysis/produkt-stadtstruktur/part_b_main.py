@@ -1,3 +1,4 @@
+# reads the 2025 test year; reported once, never used for a decision
 """Part B1/B2/B4: season-mean anomaly, sub-pixel variability and hotspots of the 10 m product (L4 seed 2, block1000-masked) by Proposal-B class.
 Read-only inputs: ~/vertex-runs/final/products/block1000-masked/l4/<year>/overpass/*.lst10m.tif ; Stadtstruktur v1 100 m shares (vintage 2024, carried forward to 2025 and 2026).
 Run: ~/code/berlin-lst-downscaling/.venv/bin/python part_b_main.py <ss_dir>"""
