@@ -72,11 +72,10 @@ Each with the working recommendation.
 The thesis results notes say nothing in the bucket is deleted before submission (2026-12-22);
 the old GCP credit expires 2026-12-25. So the bucket is emptied between those dates.
 
-1. Download what the release needs and is not local: `scaler.json`, the SSIM data-range file,
-   and anything else the cards list. Check each against `provenance/final_model.json`
-   (`shasum -a 256 <file>`).
-2. `~/vertex-runs` (22 GB, incl. the final `best.ckpt`) exists only on this Mac: it is not in a
-   restic profile and Time Machine does not reach its disk. Secure it first (see section 7).
+1. Everything the release needs is local in the author's data folder (`daten/` in the private
+   text repo, git-ignored): `final/checkpoints/v6m-070b33c-l4-seed2-ep40-cos/best.ckpt`,
+   `final/ssim_data_range_v1.yaml` and `bucket/training/v3/scaler.json`. Check each against
+   `provenance/final_model.json` (`shasum -a 256 <file>`).
 
 ## 3. Clean history (proposal, not run)
 
@@ -112,7 +111,7 @@ The first push then sends `release` as the public `main` (section 4).
    Store it in Infisical, not in a file.
 3. `hf auth login` (paste the token; the old name `huggingface-cli login` is the same step).
 4. `hf repo create <HF USER>/<MODEL REPO> --type model`
-5. Put `best.ckpt` (from `~/vertex-runs/final/checkpoints/v6m-070b33c-l4-seed2-ep40-cos/`),
+5. Put `best.ckpt` (from `daten/final/checkpoints/v6m-070b33c-l4-seed2-ep40-cos/`),
    `scaler.json` and the SSIM range file into one folder with `publish/huggingface-model/README.md`
    as `README.md`. Verify with `shasum -a 256` against the card.
 6. `hf upload <HF USER>/<MODEL REPO> <folder> .`
@@ -137,11 +136,3 @@ The first push then sends `release` as the public `main` (section 4).
 5. Upload the GeoTIFFs and JSON files (about 436 MB for L4 2026; check Zenodo's current limits).
 6. Check the preview, then Publish. A published version cannot be deleted, only superseded.
 7. Update the GitHub README and cards with the final DOI and push.
-
-## 7. Securing ~/vertex-runs
-
-22 GB: `test2025/` 9.6 GB, `exports/` 7.0 GB, `final/` 2.8 GB (checkpoints and products),
-`analysis/` 2.0 GB, `inference/` 0.7 GB. Needed for the thesis: `final/`, `analysis/`,
-`test2025/` (reported numbers). Recommendation: add `~/vertex-runs` to the restic profile `mac`
-(config change, needs the author's OK; 90 GB free locally), and fix Time Machine, which cannot
-mount its disk.
