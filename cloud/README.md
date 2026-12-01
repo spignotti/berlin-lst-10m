@@ -10,7 +10,7 @@ only test (`tests/unit/test_cloud_launch.py`) builds job specs offline and never
 | `Dockerfile` | Image: python 3.12 slim bookworm (amd64), uv 0.7.2, locked stack from `uv.lock` (torch 2.2.2 wheel brings its CUDA libraries, the driver comes from the Vertex worker), non-root user. Build from the repo root: `docker build -f cloud/Dockerfile .`. Same base and torch/CUDA choices as the archived image; the archived secrets CLI is gone, the job needs no secret. |
 | `entrypoint.sh` | `train <config> [overrides]` runs `blst-train`, then `evidence.py`; `rescore [args]` runs `blst-evaluate rescore`. |
 | `evidence.py` | Uploads, create-only, the best checkpoint, the epoch curve and the optional validation export, then writes `evidence.json` (epoch curve, summary without test keys, checkpoint hash, sealed-test hash). Only the `full` profile of the archived writer is ported. |
-| `launch.py` | Builds the CustomJob spec per run: `matrix`, `holdout`, `cv`, `rescore`. |
+| `launch.py` | Builds the CustomJob spec per run: `matrix`, `holdout`, `cv`, `tessera`, `tessera-spatial-holdout`, `rescore`. |
 
 ## Order of a run
 
@@ -46,6 +46,10 @@ The label is the run's name in `provenance/runs.csv` and `provenance/resolved_co
 - matrix: `v6m-<sha7>-<arm>-seed<N>-ep40-cos` (9 arms x seeds 0-2 from `configs/ablation/v6_matrix.yaml`)
 - spatial holdout: `v6sh-<sha7>-<arm>-seed<N>-ep40-cos-notest`
 - cross-validation: `v6cv-<sha7>-<arm>-cv5-fold<K>-seed0-ep40-cos-notest` (L1 and L4)
+- TESSERA: `v6cv-<sha7>-tessera[-temporal]-seed<N>-ep40-cos-notest` (`tessera-spatial-holdout`
+  and `tessera`, seeds 0-2, configs `tessera_arm_spatial_holdout` and `tessera_arm`; 20,400 s
+  timeout, prebuilt patch cache, per-patch validation export uploaded; output root
+  `data/runs/tessera[-spatial-holdout]/<label>/seed-<N>`)
 
 `<sha7>` is the first 7 characters of `--source-sha`. The output root is
 `data/runs/<arm config>[-spatial-holdout]/<label>/seed-<N>`, as stored in the resolved configs.
@@ -54,11 +58,11 @@ The label is the run's name in `provenance/runs.csv` and `provenance/resolved_co
 
 The test-2025 pass is **off**: every spec carries `evaluate_test=false`. Only
 `launch.py matrix --evaluate-test` turns it on (the archived matrix runs scored it once);
-`holdout` and `cv` refuse the flag.
+`holdout`, `cv` and both TESSERA modes refuse the flag.
 
 ## Left out of the archived launcher
 
 Smoke, probe, efficiency and verification modes, run locks and ledgers, budget and exposure
-checks, status polling and cancel logic, the secrets-vault login, the tessera modes and
+checks, status polling and cancel logic, the secrets-vault login and
 early-stopping options (no archived run used them). The frozen per-campaign submit scripts are in
 `provenance/vertex-runs/scripts/`.

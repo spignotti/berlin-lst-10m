@@ -20,6 +20,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 |---|---|
 | `src/blst/data/` | Data chain, steps 1-8: scene selection, ARD (Landsat, Sentinel-2 mosaic, ECOSTRESS), static layers (LoD2, DSM, horizon, SVF, imperviousness, vegetation), dynamic layers (shadows, ERA5), feature stacks, training release, patch index |
 | `src/blst/model/`, `src/blst/train.py` | U-Net, training task, patches and caches, ablation arms, spatial holdout |
+| `src/blst/data/embeddings/`, `src/blst/model/tessera_adapter.py` | TESSERA comparison arm (validation only): the annual 128-channel embedding product on the 10 m grid and a 1x1 adapter in place of the 8 morphology and shadow channels; configs `tessera_arm` and `tessera_arm_spatial_holdout` |
 | `src/blst/model/baseline.py`, `random_forest.py`, `src/blst/baselines.py` | Reference arms: naive prior-expand baseline and random-forest residual baseline (one forest per ladder rung L1-L4) |
 | `src/blst/data/stadtstruktur/` | Urban-structure evaluation layer (Umweltatlas 06.07/06.08 shares on the 100 m and 1 km grid) and its class review; grouping "proposal B" is the one the analyses use. Not a model input |
 | `src/blst/data/eda/` | Training-data EDA (thesis 3.3): distributions, scale, correlations, urban-structure contrasts and eligibility tables of the training release; the 2025 test split stays closed unless `--evaluate-test` is given. Not a model input |
@@ -92,6 +93,10 @@ What the golden tests show against the original:
 - The spatial error analysis (scene bias, Moran's I, urban-structure groups, per-scene
   table, random-forest stage pair) rebuilds both archived reports byte for byte from the
   archived validation exports.
+- The six archived TESSERA runs (temporal and spatial holdout, seeds 0-2): the launcher
+  rebuilds their labels and resolved configs, the guards admit them, and their stored
+  validation reports, holdout counts and best epochs recompute from the archived
+  per-patch exports and epoch curves.
 - The training EDA's inventory, exclusion, coverage, class-support and eligibility tables
   rebuild exactly from the archived inputs of the train and validation splits. The tables
   that need a raster scan (LST, features, correlations) have no archived inputs and are

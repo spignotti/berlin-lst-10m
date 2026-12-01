@@ -86,6 +86,8 @@ from blst.model.run_identity import (
     resolve_run_identity,
 )
 from blst.model.spatial_holdout import (
+    TESSERA_CONFIG,
+    TESSERA_SPATIAL_HOLDOUT_CONFIG,
     SpatialHoldoutAssignment,
     assignment_sha256,
     load_assignment,
@@ -103,6 +105,11 @@ from blst.model.task import (
     RealLSTTask,
     RealPatchDataModule,
     reconstruct_prior_kelvin,
+)
+from blst.model.tessera_adapter import (
+    TESSERA_ADAPTER_WIDTH_DEFAULT,
+    TesseraRealLSTTask,
+    tessera_kept_channel_indices,
 )
 from blst.model.timing import EpochTimingRecorder, timed_phase
 
@@ -480,6 +487,11 @@ def _export_arm(cfg: DictConfig) -> str:
     arm = OmegaConf.select(cfg, "ablation_arm")
     if isinstance(arm, str) and arm.strip():
         return arm
+    if bool(OmegaConf.select(cfg, "data.tessera_enabled") or False):
+        # The TESSERA arm has no matrix arm; its export carries the name of its config.
+        if spatial_holdout_from_config(cfg) is not None:
+            return TESSERA_SPATIAL_HOLDOUT_CONFIG
+        return TESSERA_CONFIG
     return "real_lst"
 
 
@@ -551,6 +563,30 @@ def task_from_config(cfg: DictConfig, ssim_range: SsimDataRange | None = None) -
     """
     if ssim_range is None:
         ssim_range = load_ssim_data_range()
+    if bool(OmegaConf.select(cfg, "data.tessera_enabled") or False):
+        if not str(OmegaConf.select(cfg, "data.tessera_embeddings_root") or ""):
+            raise ValueError(
+                "tessera arm requires data.tessera_embeddings_root "
+                "(canonical per-year product prefix)"
+            )
+        raw_width = OmegaConf.select(cfg, "model.tessera_adapter_width")
+        return TesseraRealLSTTask(
+            n_kept_channels=len(tessera_kept_channel_indices()),
+            tessera_adapter_width=(
+                TESSERA_ADAPTER_WIDTH_DEFAULT if raw_width is None else int(raw_width)
+            ),
+            base_width=int(cfg.model.base_width),
+            depth=int(cfg.model.depth),
+            learning_rate=float(cfg.trainer.learning_rate),
+            weight_decay=float(cfg.trainer.weight_decay),
+            record_probe_metrics=bool(cfg.get("ablation_lock", False)),
+            residual_prior=bool(cfg.get("stage1_residual_prior", False)),
+            loss_name=str(OmegaConf.select(cfg, "contract.loss") or "masked_l1"),
+            aggregation=resolve_aggregation_method(cfg.get("aggregation")),
+            ssim_data_range_k=ssim_range.data_range_k,
+            ssim_data_range=ssim_range.payload(),
+            lr_schedule=lr_schedule_from_config(cfg).payload(),
+        )
     return RealLSTTask(
         n_active_channels=selection_from_config(cfg).n_active,
         base_width=int(cfg.model.base_width),
@@ -774,7 +810,10 @@ def _fit_contract_lifecycle(
             # Verify on CPU: the validation batches below are CPU tensors, so the
             # reloaded module must match them regardless of the training device.
             with timed_phase("post_fit_checkpoint_load", logger=_logger):
-                reloaded = RealLSTTask.load_from_checkpoint(best_checkpoint, map_location="cpu")
+                task_class = (
+                    TesseraRealLSTTask if isinstance(task, TesseraRealLSTTask) else RealLSTTask
+                )
+                reloaded = task_class.load_from_checkpoint(best_checkpoint, map_location="cpu")
                 reloaded.eval()
             with timed_phase("post_fit_validation_verify", logger=_logger):
                 recheck = MaskedMAE()
@@ -1062,6 +1101,11 @@ def build_real_datamodule(
     holdout = resolve_spatial_holdout(cfg, source)
     if holdout is not None:
         kwargs["holdout_anchors"] = holdout[0].holdout_anchors
+    if bool(cfg.data.get("tessera_enabled")):
+        root = str(cfg.data.get("tessera_embeddings_root") or "")
+        if not root:
+            raise ValueError("tessera arm requires data.tessera_embeddings_root")
+        kwargs["tessera_embeddings_root"] = root
     kwargs.update(overrides)
     return RealPatchDataModule(source, **kwargs)
 

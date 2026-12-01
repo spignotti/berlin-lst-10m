@@ -763,6 +763,9 @@ class RealSample:
     lst_prior_k: np.ndarray  # (1, 160, 160) float32, physical Kelvin
     target_100m: np.ndarray  # (1, 16, 16) float32, native Kelvin
     mask_100m: np.ndarray  # (1, 16, 16) bool
+    # TESSERA arm only: the cached annual embedding window of the patch (None otherwise).
+    tessera_int8: np.ndarray | None = None  # (160, 160, 128), original product values
+    tessera_scale: np.ndarray | None = None  # (160, 160) float32
 
 
 @dataclass(frozen=True)
@@ -1044,6 +1047,8 @@ def collate_real_batch(
     *,
     n_active_channels: int = N_FEATURE_CHANNELS,
     channel_indices: Sequence[int] | None = None,
+    embeddings_root: str | None = None,
+    require_cached_tessera: bool = False,
 ) -> RealBatch:
     """Stack samples into a :class:`RealBatch` (prior normalized for the model).
 
@@ -1055,6 +1060,12 @@ def collate_real_batch(
     indices are given they must match ``n_active_channels`` and may be a
     non-contiguous named subset (the v6 LOO arms). The ``lst_prior`` is a
     separate input and is never counted in the selection.
+
+    With ``embeddings_root`` (the TESSERA arm) the batch keeps only the 14 hand-built
+    channels of ``blst.model.tessera_adapter.tessera_kept_channel_indices`` and carries
+    the aligned annual embedding ``(B, 128, 160, 160)``: dequantized from the cached
+    int8 window and scale, else read from the product (never with
+    ``require_cached_tessera``). Gaps stay NaN.
     """
     if not samples:
         raise ValueError("cannot collate an empty sample list")
@@ -1081,12 +1092,43 @@ def collate_real_batch(
     target = torch.from_numpy(np.stack([s.target_100m for s in samples]))
     mask = torch.from_numpy(np.stack([s.mask_100m for s in samples]))
     metadata = [s.meta for s in samples]
+    embedding = None
+    if embeddings_root is not None:
+        from blst.data.embeddings.loader import load_patch_embedding
+        from blst.model.tessera_adapter import tessera_kept_channel_indices
+
+        kept = tessera_kept_channel_indices()
+        if features.shape[1] < max(kept) + 1:
+            raise ValueError(f"TESSERA collate needs the full v6 stack, got C={features.shape[1]}")
+        features = features[:, list(kept)]
+        planes = []
+        for sample in samples:
+            meta = sample.meta
+            if sample.tessera_int8 is not None and sample.tessera_scale is not None:
+                from blst.data.embeddings.tessera import dequantize_tessera
+
+                window = dequantize_tessera(sample.tessera_int8, sample.tessera_scale)
+                window[~np.all(np.isfinite(window), axis=2)] = np.nan
+            elif sample.tessera_int8 is not None or sample.tessera_scale is not None:
+                raise RuntimeError("incomplete cached TESSERA encoding")
+            else:
+                if require_cached_tessera:
+                    raise RuntimeError("cached TESSERA batch lacks quantized embeddings")
+                window, _valid = load_patch_embedding(
+                    embeddings_root,
+                    meta.year,
+                    row_100m=meta.row,
+                    col_100m=meta.col,
+                )
+            planes.append(np.moveaxis(window, 2, 0))
+        embedding = torch.from_numpy(np.stack(planes).astype(np.float32))
     return RealBatch(
         features=features,
         lst_prior=prior,
         target_100m=target,
         mask_100m=mask,
         metadata=metadata,
+        tessera_embedding=embedding,
     )
 
 

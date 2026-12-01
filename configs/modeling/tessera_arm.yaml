@@ -1,0 +1,51 @@
+# @package _global_
+# TESSERA seed arm on the v6 training lock. Same scenes, split, loss and U-Net as L4.
+# The loader keeps the 14 channels that are neither morphology nor shadow and reads the
+# per-scene-year embedding from tessera_embeddings_root; a learnable 1x1 convolution
+# (128 -> model.tessera_adapter_width) replaces the eight dropped channels.
+# 2026 is excluded. The test year 2025 stays closed: evaluate_test is false.
+defaults:
+  - _v6_ablation_base
+  - _self_
+
+ablation_arm: null
+
+contract:
+  loss: "masked_l1"
+  feature_order: "v6_registry"
+
+data:
+  n_active_channels: 22
+  active_channel_names:
+    - B02
+    - B03
+    - B04
+    - B08
+    - B11
+    - B12
+    - ndvi
+    - ndwi_mcfeeters
+    - ndbi
+    - s2_broadband_albedo
+    - building_height_mean
+    - building_coverage_ratio
+    - vegetation_height_mean
+    - canopy_cover_fraction
+    - imperviousness
+    - svf
+    - t2m_scene
+    - ssrd_scene
+    - wind_speed_10m_scene
+    - tp_0_72h
+    - shadow_building
+    - shadow_vegetation
+  cache_max_bytes: 42949672960    # 40 GiB: features plus original int8 embeddings and scales
+  tessera_enabled: true
+  tessera_embeddings_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/embeddings/tessera/v1.1-dclimate"
+  tessera_quality_threshold: 0.0
+
+model:
+  tessera_adapter_width: 8
+  tessera_n_channels: 128
+
+output_root: "data/runs/modeling-tessera-arm/seed-${seed}"

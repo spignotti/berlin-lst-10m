@@ -75,6 +75,9 @@ SPATIAL_HOLDOUT_CONFIG_ARMS: dict[str, str] = {
     "v6_no_ndvi_ndwi_spatial_holdout": "NO-NDVI-NDWI",
     "v6_no_red_nir_index_spatial_holdout": "NO-RED-NIR-IDX",
 }
+# The TESSERA arm is a sibling of L4, not a matrix arm: its own configs, admitted with v1 only.
+TESSERA_CONFIG = "tessera_arm"
+TESSERA_SPATIAL_HOLDOUT_CONFIG = "tessera_arm_spatial_holdout"
 # The only assignment a run may name (configs/modeling/spatial_holdout/v1.json).
 SPATIAL_HOLDOUT_ASSIGNMENT = "v1"
 # Spatial cross-validation: the fold assignments, admitted on two arms only and seed 0.
@@ -573,6 +576,8 @@ __all__ = [
     "SPATIAL_HOLDOUT_CV_ARMS",
     "SPATIAL_HOLDOUT_CV_ASSIGNMENTS",
     "SPATIAL_HOLDOUT_CV_SEED",
+    "TESSERA_CONFIG",
+    "TESSERA_SPATIAL_HOLDOUT_CONFIG",
     "Anchor",
     "AnchorCounts",
     "HoldoutAnchor",

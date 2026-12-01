@@ -41,6 +41,8 @@ from blst.model.spatial_holdout import (
     SPATIAL_HOLDOUT_CV_ARMS,
     SPATIAL_HOLDOUT_CV_ASSIGNMENTS,
     SPATIAL_HOLDOUT_CV_SEED,
+    TESSERA_CONFIG,
+    TESSERA_SPATIAL_HOLDOUT_CONFIG,
     load_assignment,
     resolve_assignment_path,
     spatial_holdout_from_config,
@@ -153,6 +155,44 @@ def _check_ablation_channels(
             f"data.cache_max_bytes={cache_bytes!r} "
             f"(expected an int >= {min_cache} for C={selection.n_active})"
         )
+
+
+def assert_tessera_training_lock(cfg: DictConfig) -> None:
+    """Fail closed unless the config is the TESSERA seed arm on the v6 lock."""
+    from blst.data.embeddings.product import tessera_product_prefix
+
+    problems: list[str] = []
+    if cfg.get("ablation_lock") is not True or cfg.get("ablation_release") != "v6":
+        problems.append("tessera arm must keep the v6 ablation lock")
+    if not bool(OmegaConf.select(cfg, "data.tessera_enabled")):
+        problems.append("data.tessera_enabled must be true")
+    root = str(OmegaConf.select(cfg, "data.tessera_embeddings_root") or "")
+    if root != tessera_product_prefix():
+        problems.append(f"data.tessera_embeddings_root={root!r}")
+    arm = V6_ABLATION_ARMS.get("L4")
+    if arm is None:
+        problems.append("L4 arm missing")
+    else:
+        _check_ablation_channels(
+            problems,
+            cfg,
+            label="tessera arm",
+            expected_names=list(arm.channels),
+            expected_loss=arm.loss,
+        )
+    for key, expected in _v6_lock_expected().items():
+        actual = OmegaConf.select(cfg, key)
+        if actual != expected or isinstance(actual, bool) != isinstance(expected, bool):
+            problems.append(f"{key}={actual!r} (expected {expected!r})")
+    if evaluate_test_from_config(cfg):
+        problems.append("evaluate_test must be false (test 2025 stays closed)")
+    if list(cfg.data.get("splits") or []) != ["train", "validation"]:
+        problems.append("tessera data.splits must be exactly ['train', 'validation']")
+    output_root = str(cfg.get("output_root", ""))
+    if not output_root or output_root.startswith("gs://") or "/runs/" not in output_root:
+        problems.append(f"output_root={output_root!r}")
+    if problems:
+        raise ValueError("tessera training lock is off-contract: " + "; ".join(problems))
 
 
 def assert_ablation_lock(cfg: DictConfig) -> None:
@@ -431,7 +471,7 @@ def _check_patch_cache(cfg: DictConfig) -> None:
 
 
 def assert_spatial_holdout(cfg: DictConfig, config_name: str | None) -> None:
-    """Admit the spatial holdout option on its nine arm configs only, and pin them.
+    """Admit the spatial holdout option on its ten configs only, and pin them.
 
     The assignment is ``v1``; the cross-validation folds ``cv5-fold0`` ... ``cv5-fold4``
     are admitted on the L1 and L4 configs at seed 0 only.
@@ -440,14 +480,20 @@ def assert_spatial_holdout(cfg: DictConfig, config_name: str | None) -> None:
     ``assert_ablation_lock``); on top of that the option must be on, the
     committed assignment must load, the test split stays unscored and the patch
     cache is built in the job (a prebuilt cache holds the published scaler).
+
+    The TESSERA config (``tessera_arm_spatial_holdout``, assignment ``v1`` only, no
+    cross-validation fold) is the exception: it reads the published prebuilt cache, whose
+    features the data module re-scales, and never falls back to a job-local build.
     """
     assignment = spatial_holdout_from_config(cfg)
     expected_arm = SPATIAL_HOLDOUT_CONFIG_ARMS.get(config_name or "")
-    if expected_arm is None:
+    tessera = config_name == TESSERA_SPATIAL_HOLDOUT_CONFIG
+    if expected_arm is None and not tessera:
         if assignment is not None:
             raise ValueError(
                 "spatial_holdout.enabled=true is only admitted on "
-                f"{sorted(SPATIAL_HOLDOUT_CONFIG_ARMS)}; got config {config_name!r}"
+                f"{sorted([*SPATIAL_HOLDOUT_CONFIG_ARMS, TESSERA_SPATIAL_HOLDOUT_CONFIG])}; "
+                f"got config {config_name!r}"
             )
         return
     problems: list[str] = []
@@ -486,7 +532,13 @@ def assert_spatial_holdout(cfg: DictConfig, config_name: str | None) -> None:
         )
     if evaluate_test_from_config(cfg):
         problems.append("evaluate_test must be false (test 2025 stays sealed)")
-    if OmegaConf.select(cfg, "data.patch_cache.source", default="job_local") != "job_local":
+    source = OmegaConf.select(cfg, "data.patch_cache.source", default="job_local")
+    if tessera:
+        if source != "prebuilt":
+            problems.append("data.patch_cache.source must be prebuilt (launcher: --patch-cache)")
+        if OmegaConf.select(cfg, "data.patch_cache.allow_job_local_fallback", default=False):
+            problems.append("data.patch_cache.allow_job_local_fallback must be false")
+    elif source != "job_local":
         problems.append("data.patch_cache.source must be job_local")
     if problems:
         raise ValueError(
@@ -519,12 +571,21 @@ def guard_modeling_config(cfg: DictConfig, config_name: str | None) -> None:
     holdout_config = config_name in SPATIAL_HOLDOUT_CONFIG_ARMS
     v6_config = config_name in V6_ABLATION_LOCKED_CONFIG_NAMES or holdout_config
     _ablation_names = (*V6_ABLATION_LOCKED_CONFIG_NAMES, *SPATIAL_HOLDOUT_CONFIG_ARMS)
-    if bool(cfg.get("stage1_residual_prior", False)) and config_name not in _ablation_names:
+    tessera_config = config_name in (TESSERA_CONFIG, TESSERA_SPATIAL_HOLDOUT_CONFIG)
+    if (
+        bool(cfg.get("stage1_residual_prior", False))
+        and config_name not in _ablation_names
+        and not tessera_config
+    ):
         raise ValueError(
             "stage1_residual_prior is the residual-prior representation of the v6 arms "
             f"but is set on config {config_name!r}; refusing to run"
         )
-    if bool(cfg.get("ablation_lock", False)) and config_name not in _ablation_names:
+    if (
+        bool(cfg.get("ablation_lock", False))
+        and config_name not in _ablation_names
+        and not tessera_config
+    ):
         raise ValueError(
             f"ablation_lock is the v6 arm marker but is set on config {config_name!r}; "
             "refusing to run"
@@ -540,11 +601,13 @@ def guard_modeling_config(cfg: DictConfig, config_name: str | None) -> None:
                 f"config {config_name!r} requires ablation_release='v6' and its own "
                 f"ablation_arm; got release={release!r} arm={arm_id!r}"
             )
-    elif release is not None and not holdout_config:
+    elif release is not None and not tessera_config and not holdout_config:
         raise ValueError(
             f"ablation_release={release!r} is only admitted on the v6 arm configs; "
             f"got config {config_name!r}"
         )
+    if tessera_config:
+        assert_tessera_training_lock(cfg)
     assert_spatial_holdout(cfg, config_name)
     if config_name in _ablation_names:
         assert_ablation_lock(cfg)
@@ -557,6 +620,7 @@ __all__ = [
     "assert_ablation_lock",
     "assert_aggregation_arithmetic_for_locked",
     "assert_spatial_holdout",
+    "assert_tessera_training_lock",
     "cache_build_workers_from_config",
     "contract_invariants",
     "early_stopping_from_config",

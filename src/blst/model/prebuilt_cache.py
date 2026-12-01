@@ -40,13 +40,20 @@ PATCH_CACHE_MANIFEST_VERSION = 1
 PREBUILT_MANIFEST = "prebuilt_manifest.json"
 DEFAULT_SHARD_MAX_BYTES = 512 * 1024**2
 CACHE_FILES = ("features.npy", "prior.npy", "target.npy", "mask.npy", "manifest.json")
+TESSERA_CACHE_FILES = ("tessera_int8.npy", "tessera_scale.npy")
 ALLOWED_SPLITS = ("train", "validation")
 _CHUNK_BYTES = 64 * 1024**2
 _PARTS_DIR = ".prebuilt-parts"
-_SHARD_NAME = re.compile(r"^(features|prior|target|mask|manifest)-\d{5}\.bin$")
+_SHARD_NAME = re.compile(
+    r"^(features|prior|target|mask|manifest|tessera_int8|tessera_scale)-\d{5}\.bin$"
+)
 
 
 def _cache_files(components: Mapping[str, object]) -> tuple[str, ...]:
+    if components.get("tessera_encoding") == "int8-scale-float32-v1":
+        return (*CACHE_FILES, *TESSERA_CACHE_FILES)
+    if "tessera_encoding" in components:
+        raise PrebuiltCacheError("unsupported TESSERA cache encoding")
     return CACHE_FILES
 
 
@@ -99,6 +106,9 @@ def prebuilt_key_components(
         "splits": list(splits),
         "provenance_sha256": _json_digest(provenance),
     }
+    if "tessera" in provenance:
+        tessera = cast(Mapping[str, object], provenance["tessera"])
+        components["tessera_encoding"] = tessera["encoding"]
     return components
 
 

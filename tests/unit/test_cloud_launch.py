@@ -94,7 +94,7 @@ def test_holdout_and_cv_labels_and_configs(launch, capsys, archived):
         launch.parser().parse_args(["cv", "--source-sha", CV_SHA]), launch.load_matrix()
     )
     cv_labels = {s["display_name"]: s for s in cv}
-    assert set(cv_labels) == {k for k in archived if k.startswith("v6cv-")}
+    assert set(cv_labels) == {k for k in archived if k.startswith("v6cv-") and "-cv5-" in k}
     label = "v6cv-dd6805d-l4-cv5-fold3-seed0-ep40-cos-notest"
     assert _composed(cv_labels[label]) == archived[label]
 

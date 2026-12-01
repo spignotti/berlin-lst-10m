@@ -24,9 +24,11 @@ Each with the working recommendation.
      as `blst-evaluate cells` and `blst-evaluate spatial-error`; emissivity diagnostic as
      `blst-emissivity` (`src/blst/data/emissivity/`). None computes a metric on the 2025
      test year.
-   - TESSERA arm (old repo, about 4,300 lines, finished and tested): recommendation not now. It is a
-     comparison arm, not a product candidate; cite the archived commit in `provenance/` instead.
-     Revisit after submission.
+   - TESSERA arm: in, as a comparison arm, not a product candidate (`src/blst/data/embeddings/`,
+     `src/blst/model/tessera_adapter.py`, configs `tessera_arm` and `tessera_arm_spatial_holdout`,
+     launcher modes `tessera` and `tessera-spatial-holdout`). Validation 2024 only; the guard
+     refuses `evaluate_test=true`. The acquisition script is not ported. Runs are in
+     `provenance/runs.csv`.
    - EDA: in. Ported as `blst-eda` (`src/blst/data/eda/`). The 2025 test split is closed by
      default and opens only with `--evaluate-test`; the archived EDA v3 tables include the test
      year, so reproducing them in full needs the opt-in. Run facts in

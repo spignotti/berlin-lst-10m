@@ -185,7 +185,10 @@ def test_one_holdout_config_per_matrix_arm() -> None:
         assert name == locked.removesuffix("_locked") + "_spatial_holdout"
         assert (_CONFIG_DIR / f"{name}.yaml").is_file()
     found = {p.stem for p in _CONFIG_DIR.glob("*_spatial_holdout.yaml")}
-    assert found == set(_HOLDOUT_CONFIGS)
+    # the TESSERA arm is a sibling of L4, not a matrix arm: its config is tested in
+    # test_tessera_launch.py
+    assert found - {sh.TESSERA_SPATIAL_HOLDOUT_CONFIG} == set(_HOLDOUT_CONFIGS)
+    assert sh.TESSERA_SPATIAL_HOLDOUT_CONFIG in found
 
 
 @pytest.mark.parametrize("name", _HOLDOUT_CONFIGS)
@@ -240,7 +243,7 @@ def test_l5_keeps_the_published_ssim_range_under_the_holdout(
 
 def test_option_is_absent_from_every_other_config() -> None:
     for path in sorted(_CONFIG_DIR.glob("*.yaml")):
-        if path.stem in sh.SPATIAL_HOLDOUT_CONFIG_ARMS:
+        if path.stem in (*sh.SPATIAL_HOLDOUT_CONFIG_ARMS, sh.TESSERA_SPATIAL_HOLDOUT_CONFIG):
             continue
         assert "spatial_holdout" not in path.read_text(), path.name
     locked = _compose("v6_l4_locked", _RUN_OVERRIDES)
@@ -254,7 +257,7 @@ def test_guard_rejects_the_option_on_any_non_holdout_config() -> None:
         cfg = _compose(arm.config_name, [*_RUN_OVERRIDES, *on])
         with pytest.raises(ValueError, match="only admitted on"):
             assert_spatial_holdout(cfg, arm.config_name)
-    for name in ("_base", "v6"):
+    for name in ("_base", "v6", sh.TESSERA_CONFIG):
         cfg = _compose(name, on)
         with pytest.raises(ValueError, match="only admitted on"):
             assert_spatial_holdout(cfg, name)
