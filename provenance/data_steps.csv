@@ -9,3 +9,5 @@ step,name,old_config,release_path,run_id,started_or_published_at,finished_at,cod
 7,training data v3,configs/training/v3.yaml,training/v3,,,,,not recorded locally (provenance.json in the bucket)
 8,patch index v3,configs/training/patch_index_v3.yaml,training/patch-index/v3,4c896c29,2026-10-25T21:16:47.094608+00:00,,edc20e9c1b4db92eec071a61eb705cf8d3921514,inferred: last commit on old main before the run started
 9,"EDA v3 (descriptive, not ported)",configs/eda/v3.yaml,evaluation/eda/v3,,,,edc20e9c1b4db92eec071a61eb705cf8d3921514,recorded in eda-v3 summary.json
+10,stadtstruktur v1 (evaluation layer),blst-stadtstruktur publish (vintages 2020-2024),evaluation/stadtstruktur/v1,,2026-10-14T10:27:03.000990+00:00,,f0a882a338acea9479f5002e4a88a12ac8e5594d,inferred: merge commit of the code that built it (built from its branch)
+11,stadtstruktur class review,blst-stadtstruktur review,evaluation/stadtstruktur/class-review-v1,,,2026-10-15T19:05:54.261518+00:00,4561cc1f394af653687739246f740c519e0bdba2,inferred: merge commit of the code that built it (built from its branch)

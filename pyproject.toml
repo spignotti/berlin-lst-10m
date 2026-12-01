@@ -46,6 +46,7 @@ blst-train = "blst.train:main"
 blst-product = "blst.product.cli:main"
 blst-evaluate = "blst.evaluate.cli:main"
 blst-baseline = "blst.baselines:main"
+blst-stadtstruktur = "blst.data.stadtstruktur.cli:main"
 
 [dependency-groups]
 dev = [

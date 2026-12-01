@@ -21,6 +21,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 | `src/blst/data/` | Data chain, steps 1-8: scene selection, ARD (Landsat, Sentinel-2 mosaic, ECOSTRESS), static layers (LoD2, DSM, horizon, SVF, imperviousness, vegetation), dynamic layers (shadows, ERA5), feature stacks, training release, patch index |
 | `src/blst/model/`, `src/blst/train.py` | U-Net, training task, patches and caches, ablation arms, spatial holdout |
 | `src/blst/model/baseline.py`, `random_forest.py`, `src/blst/baselines.py` | Reference arms: naive prior-expand baseline and random-forest residual baseline (one forest per ladder rung L1-L4) |
+| `src/blst/data/stadtstruktur/` | Urban-structure evaluation layer (Umweltatlas 06.07/06.08 shares on the 100 m and 1 km grid) and its class review; grouping "proposal B" is the one the analyses use. Not a model input |
 | `src/blst/evaluate/` | Validation rescore, paired scene bootstrap, holdout and CV tables, epoch curves |
 | `src/blst/product/` | 10 m scene inference (block1000 prior, masked, 160 px tiles) and per-overpass mosaic |
 | `configs/` | v6 configs only |
@@ -30,7 +31,8 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 
 Each step has a command line entry point: `blst-select`, `blst-ard`,
 `blst-static`, `blst-dynamic`, `blst-features`, `blst-training-data`,
-`blst-train`, `blst-baseline`, `blst-evaluate`, `blst-product` (`--help` on each).
+`blst-train`, `blst-baseline`, `blst-evaluate`, `blst-product`, and for the
+analysis layers `blst-stadtstruktur` (`--help` on each).
 
 ## Run the tests
 
@@ -78,6 +80,8 @@ What the golden tests show against the original:
   predict the stored 10 m residual of the probe patch bit for bit; scoring that patch
   gives the stored per-patch record, for the forests and the naive baseline; the
   train-row selection digest and the composed config match the archived run.
+- The urban-structure release (five vintages) and its class review rebuild from the
+  archived source blocks: tables identical, two transition tables to 1e-12.
 
 Not compared: mixed-precision training and multi-epoch training on real data.
 
