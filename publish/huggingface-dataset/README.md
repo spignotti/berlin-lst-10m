@@ -72,7 +72,7 @@ cutoff and output path.
 
 ## Licence and attribution
 
-CC BY 4.0 (working choice, not final). Notices (see `publish/ATTRIBUTION.md`):
+CC BY 4.0. Notices (see `publish/ATTRIBUTION.md`):
 
 > Landsat Collection 2 Level-2 image courtesy of the U.S. Geological Survey.
 > Contains modified Copernicus Sentinel data 2026.

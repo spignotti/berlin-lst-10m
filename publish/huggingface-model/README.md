@@ -133,7 +133,7 @@ Hashes: `provenance/final_model.json`. The upload is checked against these befor
 
 ## Licence and attribution
 
-Weights: CC BY 4.0 (working choice, not final). Code: MIT. Sources and required notices:
+Weights: CC BY 4.0. Code: MIT. Sources and required notices:
 `publish/ATTRIBUTION.md` (copy of the block below).
 
 > Landsat Collection 2 Level-2 image courtesy of the U.S. Geological Survey.

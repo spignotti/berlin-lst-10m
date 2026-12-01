@@ -87,4 +87,5 @@ features v6 config) cannot be recomputed locally even with the archive root.
 
 ## License
 
-Not yet chosen.
+Code: MIT (see `LICENSE`). Model weights and data products: CC BY 4.0; required source notices in
+`publish/ATTRIBUTION.md`.

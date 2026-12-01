@@ -11,11 +11,9 @@ Each with the working recommendation.
    referenced in the thesis (repo link, Zenodo DOI)? The question is already in the thesis
    formalities list. Recommendation: ask together with the rough draft on 2026-12-04; nothing
    goes public before the answer.
-2. Licences. Recommendation: code MIT; weights and data CC BY 4.0. All inputs allow it (Landsat
-   public domain, Copernicus free and open with notice, ERA5-Land CC BY 4.0, Berlin data DL-DE
-   Zero 2.0), and CC BY keeps the credit. The Hub `license` field takes `cc-by-4.0`.
-3. Repository name. Recommendation: `berlin-lst-10m` (the local folder name; says place, quantity
-   and resolution). Package stays `blst`.
+2. Licences: code MIT; weights and data CC BY 4.0 (set in `LICENSE`, README, cards and
+   `.zenodo.json`). All inputs allow it; the Hub `license` field is `cc-by-4.0`.
+3. Repository name: `berlin-lst-10m` (private on GitHub until release). Package stays `blst`.
 4. What goes into the repo besides the final process:
    - Random Forest baseline (old repo, about 3,900 lines, finished): recommendation in. It is the
      reference in every result table of the thesis, and the golden tests already read its tables.
@@ -40,7 +38,6 @@ Each with the working recommendation.
      `evaluate_test=true` and that those values stayed sealed.
 6. Which product files go on Zenodo. Recommendation: L4 2026 only (scenes and overpasses, about
    436 MB). Open: L1 2026, the 23 difference maps, and the 2025 products (test year, about 441 MB).
-7. README still says "License: Not yet chosen": change it once 2 is decided.
 
 ## 1. Gaps in the drafts
 

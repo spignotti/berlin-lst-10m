@@ -1,7 +1,7 @@
 # Attribution
 
 For the 10 m data product and the model weights. Draft; the author confirms the final wording.
-The licence of the product and weights is the author's choice (working choice: CC BY 4.0).
+The product and the weights are licensed CC BY 4.0.
 
 | Source | What is used | Licence | Notice / credit | Link |
 |---|---|---|---|---|
