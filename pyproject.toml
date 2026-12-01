@@ -31,6 +31,8 @@ dependencies = [
     "earthaccess==0.18.0",
     "cdsapi==0.7.7",
     "netcdf4==1.7.4",
+    "scikit-learn==1.9.1",
+    "skops==0.16.0",
 ]
 
 [project.scripts]
@@ -43,6 +45,7 @@ blst-training-data = "blst.data.training.cli:main"
 blst-train = "blst.train:main"
 blst-product = "blst.product.cli:main"
 blst-evaluate = "blst.evaluate.cli:main"
+blst-baseline = "blst.baselines:main"
 
 [dependency-groups]
 dev = [

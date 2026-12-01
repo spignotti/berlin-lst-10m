@@ -1,0 +1,123 @@
+{
+ "note": "Reference arms of the result tables. Run folders are relative to the run outputs; bucket names are not recorded. Test-2025 values are not copied here.",
+ "random_forest_validation_only": {
+  "run": "random-forest-v6-val-full-20261109T003033Z-2015-3360645",
+  "config": "random_forest_v6 (archived: random_forest_v6_val_full)",
+  "git_commit": "8782086b56c14c328ab756ed70d031a8f91fe966",
+  "read_by": "spatial holdout evaluation (provenance/vertex-runs/scripts/analysis/eval-holdout-tessera.sh)",
+  "train_pool": {
+   "requested_patches": 5523,
+   "read_patches": 5523,
+   "candidate_cells": 1397430,
+   "selected_cells": 500000,
+   "rows_sha256": "d2bc68ba5e925f41f66205fb5f368b9c131f44cbeafa0d84a27754024376a253",
+   "selection_sha256": "ad52e7fbf55e5ed4d108c4ae274d256bfd86efd57fdc30e43fd9ee0e9bd9268a"
+  },
+  "forest": {
+   "bootstrap": true,
+   "criterion": "squared_error",
+   "max_depth": 20,
+   "max_features": 1.0,
+   "min_samples_leaf": 5,
+   "n_estimators": 200,
+   "n_jobs": 2,
+   "random_state": 0
+  },
+  "library_versions": {
+   "numpy": "1.26.4",
+   "python": "3.12.14",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.17.1",
+   "skops": "0.16.0",
+   "torch": "2.2.2+cu121"
+  },
+  "stages": {
+   "1": {
+    "channels": 10,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "d2b1099fd506f16a4bf369d3fc87cbe907fb382d7d60c629d25d29339024fc65",
+    "val_mae_100m_K": 1.223206631982103,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "2": {
+    "channels": 16,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "d2d15eaeddb93d3353c696557da5a359692007a594a856f9c25bdd8608285fdd",
+    "val_mae_100m_K": 1.194141141922533,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "3": {
+    "channels": 18,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "75f6d2a5243b6f91f768201d6bbfeebfcb578f0829c2371e95e0e4f64bc88dd9",
+    "val_mae_100m_K": 1.1968197975685624,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "4": {
+    "channels": 22,
+    "feature_order": "v6_registry",
+    "model_sha256": "7141bedc0229eaa840adaf798b966b132fa91cdb03e1a4405764903b1d75e4b0",
+    "val_mae_100m_K": 1.1674734313803206,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   }
+  }
+ },
+ "random_forest_full": {
+  "run": "random-forest-v6-full-20261120T103526Z-32AF9210",
+  "config": "random_forest_v6 with evaluate_test=true (archived: random_forest_v6_full)",
+  "git_commit": "dd6805dcc94ab555af2e614ce3d6f81d23b8333c",
+  "read_by": "validation-2024 pair family C (provenance/vertex-runs/scripts/analysis/val2024/eval-val2024.sh)",
+  "test_2025": "scored once in this run; those values are not repeated here",
+  "train_pool": {
+   "selected_cells": 500000,
+   "rows_sha256": "d2bc68ba5e925f41f66205fb5f368b9c131f44cbeafa0d84a27754024376a253",
+   "selection_sha256": "ad52e7fbf55e5ed4d108c4ae274d256bfd86efd57fdc30e43fd9ee0e9bd9268a"
+  },
+  "stages": {
+   "1": {
+    "channels": 10,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "065d78d80503e2b0e4e4464aa02646ede6898d6e3fa4a95dc34c0c6f8928db77",
+    "val_mae_100m_K": 1.223206631982103,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "2": {
+    "channels": 16,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "c9c6617dc1eb1c6ef918e3e1dba2f7855a5876c2af07d1c94fe796d1202fd141",
+    "val_mae_100m_K": 1.194141141922533,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "3": {
+    "channels": 18,
+    "feature_order": "v6_named_subset",
+    "model_sha256": "66c9713a8743a28830709121f4d02f56f1078e324bf86fea057340d79b365c45",
+    "val_mae_100m_K": 1.1968197975685624,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   },
+   "4": {
+    "channels": 22,
+    "feature_order": "v6_registry",
+    "model_sha256": "d3312ff87dd3e45ae7eff8a44cd06bf0c85da8ce3c397cc77f01340e228b6627",
+    "val_mae_100m_K": 1.1674734313803206,
+    "val_patches": 1047,
+    "val_valid_cells": 265832
+   }
+  }
+ },
+ "naive_validation_only": {
+  "run": "naive-20261118",
+  "config": "baseline_v6 (archived: baseline_v6_val)",
+  "git_commit": "dd6805dcc94ab555af2e614ce3d6f81d23b8333c",
+  "val_mae_100m_K": 1.5379717681994056,
+  "val_patches": 1047,
+  "read_by": "spatial holdout evaluation (eval-holdout-tessera.sh); the validation-2024 pairs read the naive export of the full test-2025 run"
+ }
+}

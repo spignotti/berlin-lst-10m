@@ -15,9 +15,10 @@ Each with the working recommendation.
    `.zenodo.json`). All inputs allow it; the Hub `license` field is `cc-by-4.0`.
 3. Repository name: `berlin-lst-10m` (private on GitHub until release). Package stays `blst`.
 4. What goes into the repo besides the final process:
-   - Random Forest baseline (old repo, about 3,900 lines, finished): recommendation in. It is the
-     reference in every result table of the thesis, and the golden tests already read its tables.
-     Its config opens test 2025, so port it with the same opt-in guard as `train.py`.
+   - Random Forest baseline: in. Ported with the naive baseline as
+     `blst-baseline` (`src/blst/model/random_forest.py`, `baseline.py`, `src/blst/baselines.py`);
+     test 2025 only with `evaluate_test=true`, as for `blst-train`. Run facts in
+     `provenance/baselines.json`.
    - TESSERA arm (old repo, about 4,300 lines, finished and tested): recommendation not now. It is a
      comparison arm, not a product candidate; cite the archived commit in `provenance/` instead.
      Revisit after submission.

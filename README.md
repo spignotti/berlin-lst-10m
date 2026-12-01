@@ -20,6 +20,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 |---|---|
 | `src/blst/data/` | Data chain, steps 1-8: scene selection, ARD (Landsat, Sentinel-2 mosaic, ECOSTRESS), static layers (LoD2, DSM, horizon, SVF, imperviousness, vegetation), dynamic layers (shadows, ERA5), feature stacks, training release, patch index |
 | `src/blst/model/`, `src/blst/train.py` | U-Net, training task, patches and caches, ablation arms, spatial holdout |
+| `src/blst/model/baseline.py`, `random_forest.py`, `src/blst/baselines.py` | Reference arms: naive prior-expand baseline and random-forest residual baseline (one forest per ladder rung L1-L4) |
 | `src/blst/evaluate/` | Validation rescore, paired scene bootstrap, holdout and CV tables, epoch curves |
 | `src/blst/product/` | 10 m scene inference (block1000 prior, masked, 160 px tiles) and per-overpass mosaic |
 | `configs/` | v6 configs only |
@@ -29,7 +30,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 
 Each step has a command line entry point: `blst-select`, `blst-ard`,
 `blst-static`, `blst-dynamic`, `blst-features`, `blst-training-data`,
-`blst-train`, `blst-evaluate`, `blst-product` (`--help` on each).
+`blst-train`, `blst-baseline`, `blst-evaluate`, `blst-product` (`--help` on each).
 
 ## Run the tests
 
@@ -55,7 +56,8 @@ folder or a `gs://` bucket). The full chain ran on Google Cloud: data steps on
 a VM, training and rescoring as Vertex AI custom jobs on one GPU each.
 `cloud/launch.py` prints the job specification by default and submits only
 with `--submit`. The test year (2025) stays closed: test evaluation runs only
-with an explicit opt-in (`evaluate_test=true`) and is off by default.
+with an explicit opt-in (`evaluate_test=true`) and is off by default, for
+`blst-train` and `blst-baseline` alike.
 
 ## Relation to the archived run
 
@@ -72,6 +74,10 @@ What the golden tests show against the original:
   (loss, gradient norms, updated weights).
 - The forward pass of two archived checkpoints matches.
 - The evaluation tables rebuild from the archived validation exports.
+- The four archived random forests (validation-only run) load through the port and
+  predict the stored 10 m residual of the probe patch bit for bit; scoring that patch
+  gives the stored per-patch record, for the forests and the naive baseline; the
+  train-row selection digest and the composed config match the archived run.
 
 Not compared: mixed-precision training and multi-epoch training on real data.
 

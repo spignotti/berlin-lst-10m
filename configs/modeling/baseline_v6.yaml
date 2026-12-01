@@ -1,0 +1,22 @@
+# @package _global_
+# Naive prior-expand baseline on the v3 data chain (training/v3, features/v6): every
+# indexed train and validation 2024 patch. The 2025 test split is scored only with
+# evaluate_test=true (default false in _base).
+defaults:
+  - _base
+  - _self_
+
+splits: ["train", "validation"]
+max_patches_per_split: null   # unbounded: every indexed patch of the split
+scene_ids: []
+
+output_root: "data/runs/baseline-real-v6"
+
+data_release_id: "training/v3"
+features_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/features/v6"
+patch_index_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/training/patch-index/v3"
+training_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/training/v3"
+ard_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/ard/full/2017-2026-s2-mosaic-v10"
+
+data:
+  feature_schema_version: 5      # features/v6, 22 channels
