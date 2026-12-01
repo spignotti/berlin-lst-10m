@@ -101,7 +101,7 @@ from blst.model.ssim_range import (
 )
 from blst.model.synthetic import ContractSyntheticDataModule
 from blst.model.task import (
-    _REAL_SPLITS,
+    _DEFAULT_SPLITS,
     RealLSTTask,
     RealPatchDataModule,
     reconstruct_prior_kelvin,
@@ -1072,7 +1072,7 @@ def build_real_datamodule(
                 f"(unbounded), got {max_patches!r}"
             )
         max_patches = int(max_patches)
-    splits = tuple(str(s) for s in (cfg.data.get("splits") or _REAL_SPLITS))
+    splits = tuple(str(s) for s in (cfg.data.get("splits") or _DEFAULT_SPLITS))
     selection = selection_from_config(cfg)
     if schema_version_from_config(cfg) == FEATURE_SCHEMA_VERSION_V6:
         assert_scaler_matches_config(cfg, load_scaler(source.training_root))
