@@ -2,7 +2,7 @@
 
 Single implementation of the comparison arithmetic, shared by the Lightning
 task and the naive baseline so the two arms cannot drift apart. Semantics are
-fixed by ``docs/pseudo-pair-tensor-contract.md``.
+fixed by the archived pseudo-pair tensor contract (not included here).
 """
 
 from __future__ import annotations

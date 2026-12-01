@@ -15,6 +15,6 @@ defaults:
 
 sources: ["landsat-c2-l2", "ecostress"]
 mode: full
-# v4 selection bundle (step 1 of docs/republish-v6.md).
+# v4 selection bundle (step 1 of the archived repository's republish-v6 notes (not included here)).
 manifest_uri: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/manifests/v4/2017-2026-cutoff-20260717T235959Z/manifest.parquet"
 output_root: "${oc.env:BLST_DATA_ROOT,'gs://YOUR-BUCKET'}/ard/full/2017-2026-s2-mosaic-v10"

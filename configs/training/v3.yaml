@@ -3,7 +3,7 @@
 # canopy_cover_fraction, tp_0_72h log1p then z-score scaler) and the
 # area-mean Landsat ARD rows seeded into the v10 ledger. training/v1 and
 # training/v2 stay unchanged.
-# Step 7 of docs/republish-v6.md: from configs/features/v6.yaml.
+# Step 7 of the archived repository's republish-v6 notes (not included here): from configs/features/v6.yaml.
 defaults:
   - _base
   - _self_

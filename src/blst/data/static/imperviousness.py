@@ -236,7 +236,7 @@ def vintage_for_scene_year(year: int) -> int:
     """Return the imperviousness vintage that applies to a scene year.
 
     2017–2019 → 2016
-    2020–2025 → 2021
+    2020 and later → 2021 (no later vintage exists, so 2026 also gets 2021)
     """
     # decision: piecewise constant; no years earlier than 2017 are
     # included in the training window (May–Sep 2017–2025).

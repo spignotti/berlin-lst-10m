@@ -1,7 +1,7 @@
 # @package _global_
 # Patch index over the training v3 eligibility masks.
-# Step 8 of docs/republish-v6.md: built from configs/training/v3.yaml
-# output via scripts/runners/run_patch_index.py --config-name patch_index_v3.
+# Step 8 of the archived repository's republish-v6 notes (not included here): built from configs/training/v3.yaml
+# output via `blst-training-data patch-index --config-name patch_index_v3`.
 defaults:
   - _base
   - _self_

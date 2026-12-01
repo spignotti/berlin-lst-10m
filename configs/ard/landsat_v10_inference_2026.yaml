@@ -2,7 +2,7 @@
 # Landsat gap pass for the 2026 inference bundle. Landsat only: ECOSTRESS
 # is not reprocessed. The six fixed 2018 ECOSTRESS validation rows that the
 # selection contract always writes are seeded from the published v10 ledger
-# (scripts/operators/seed_ard_v10_reuse.py) before this pass. Contract is
+# (`blst-ard seed`) before this pass. Contract is
 # unchanged (landsat-c2-l2 schema 7, area-mean lwir11, native_bit_or QA).
 defaults:
   - landsat_ecostress_v10

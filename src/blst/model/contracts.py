@@ -17,7 +17,7 @@ Two batch surfaces exist side by side:
 - :class:`RealBatch` — the **contract-conforming** currency of the real
   path (``modeling/patches.py``): 28-channel ``features`` and a separate
   ``lst_prior`` at 10 m, plus ``target_100m``/``mask_100m`` at 100 m. See
-  ``docs/pseudo-pair-tensor-contract.md``.
+  the archived pseudo-pair tensor contract (not included here).
 
 Extension points (protocols, not implementations)
 --------------------------------------------------
@@ -129,7 +129,7 @@ type LossFactory = Callable[[], MaskedLoss]
 #
 # Geometry, pooling, and prior-normalization constants shared by the real
 # reader, the metrics, and the naive baseline so the model and the baseline
-# cannot drift apart. Fixed by ``docs/pseudo-pair-tensor-contract.md``.
+# cannot drift apart. Fixed by the archived pseudo-pair tensor contract (not included here).
 
 # 160 x 160 px at 10 m = 16 x 16 cells at 100 m (depth-4 U-Net edge).
 REAL_PATCH_PX: int = 160

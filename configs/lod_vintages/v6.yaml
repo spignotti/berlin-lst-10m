@@ -9,7 +9,7 @@
 # the vintage-agnostic vegetation_dsm/2024 in the v6 derived root) and
 # before step 5. SVF search radius is 10 cells (100 m), same as
 # configs/static_derived/v6.yaml; part of the derived config hash.
-# See scripts/validators/diagnose_svf_radius.py.
+# See the archived diagnose_svf_radius script (not included here).
 # Upstream archives (immutable):
 #   <data-root>/lod_vintages/<vintage>/<archive>
 
@@ -36,7 +36,7 @@ hydra:
   job:
     chdir: false
   # Disable Hydra's job file handler; logs persist only via RunLogSession
-  # under <output_root>/logs/<pipeline>/ (AGENTS.md data-safety rule). This
+  # under <output_root>/logs/<pipeline>/ (data-safety rule of the archived working repository). This
   # content form is used because a base included via a relative path
   # (`../_base`) rejects `override hydra/job_logging` in the defaults list.
   job_logging:

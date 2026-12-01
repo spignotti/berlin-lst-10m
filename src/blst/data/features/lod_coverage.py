@@ -37,7 +37,7 @@ COVERAGE_VINTAGES: tuple[int, ...] = (2017, 2021, 2022, 2024)
 
 # Expected member/tile counts per coverage artifact. The 2017 archive is
 # the LoD1-2017 stock; the LoD2 geometry for 2017 comes from the 2021
-# archive (see docs/data-sources-and-contracts.md historical vintages).
+# archive (see the archived data-sources notes, not included here historical vintages).
 _EXPECTED_MEMBERS: dict[int, int] = {2017: 1006, 2021: 928, 2022: 928}
 _EXPECTED_TILES_2024 = 923
 

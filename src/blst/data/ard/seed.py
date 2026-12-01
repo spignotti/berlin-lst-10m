@@ -45,9 +45,9 @@ destination row still aborts.
 
 Usage
 -----
-    uv run python scripts/operators/seed_ard_v10_reuse.py --dry-run
+    blst-ard seed --dry-run
 
-    uv run python scripts/operators/seed_ard_v10_reuse.py \\
+    blst-ard seed \\
         --source-ledger <reuse-root>/ledger.parquet \\
         --manifest-uri <v4-bundle>/manifest.parquet \\
         --dest-root <data-root>/ard/full/2017-2026-s2-mosaic-v10 \\
