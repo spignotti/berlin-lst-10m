@@ -48,6 +48,7 @@ blst-evaluate = "blst.evaluate.cli:main"
 blst-baseline = "blst.baselines:main"
 blst-stadtstruktur = "blst.data.stadtstruktur.cli:main"
 blst-emissivity = "blst.data.emissivity.diagnostic:main"
+blst-eda = "blst.data.eda.cli:main"
 
 [dependency-groups]
 dev = [

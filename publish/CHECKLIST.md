@@ -19,10 +19,18 @@ Each with the working recommendation.
      `blst-baseline` (`src/blst/model/random_forest.py`, `baseline.py`, `src/blst/baselines.py`);
      test 2025 only with `evaluate_test=true`, as for `blst-train`. Run facts in
      `provenance/baselines.json`.
+   - Thesis analyses: in. Urban-structure layer and class review as `blst-stadtstruktur`
+     (`src/blst/data/stadtstruktur/`); per-cell validation export and spatial error analysis
+     as `blst-evaluate cells` and `blst-evaluate spatial-error`; emissivity diagnostic as
+     `blst-emissivity` (`src/blst/data/emissivity/`). None computes a metric on the 2025
+     test year.
    - TESSERA arm (old repo, about 4,300 lines, finished and tested): recommendation not now. It is a
      comparison arm, not a product candidate; cite the archived commit in `provenance/` instead.
      Revisit after submission.
-   - EDA (old repo, about 3,200 lines): recommendation not. EDA v3 describes the 2025 test year.
+   - EDA: in. Ported as `blst-eda` (`src/blst/data/eda/`). The 2025 test split is closed by
+     default and opens only with `--evaluate-test`; the archived EDA v3 tables include the test
+     year, so reproducing them in full needs the opt-in. Run facts in
+     `provenance/data_steps.csv` row 9.
 5. Analysis scripts that read test 2025 (all frozen copies under `provenance/vertex-runs/scripts/`):
    kept and marked with one header line ("reads the 2025 test year; reported once, never used
    for a decision"). The guarded code in `src/` and `cloud/` stays as it is.
