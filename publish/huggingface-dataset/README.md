@@ -28,7 +28,7 @@ Code: `<GITHUB URL>`. Archive with DOI: `<ZENODO DOI>`.
   `LC08_192_20260503.lst10m.tif`, with `<overpass>.json`. It is the mean of the scene products of
   the same path and date; pixels covered by two scenes get the mean (`src/blst/product/mosaic.py`).
 - Source of the file list: `provenance/products_2026.tsv`. For L4 2026: 42 scene GeoTIFFs and
-  21 overpass GeoTIFFs, about 436 MB with the JSON files (local copy of the run outputs). The same
+  21 overpass GeoTIFFs, about 457 MB (129 files) with the JSON files (local copy of the run outputs). The same
   list also holds the L1 arm (same layout) and 23 L4 minus L1 difference maps; which of these are
   published is open.
 - Products for 2025 (39 scenes, 20 overpasses, about 441 MB) also exist. 2025 is the test year of
@@ -65,8 +65,10 @@ cutoff and output path.
 - Berlin only; May to September; clear-sky Landsat scenes only.
 - Static inputs come from fixed vintages: imperviousness 2021 for scene years from 2020 on
   (`vintage_for_scene_year` in `src/blst/data/static/imperviousness.py`); LoD2 buildings from
-  the vintages 2017, 2021, 2022 (`configs/lod_vintages/v6.yaml`). Which building vintage the
-  2026 products use: to confirm (carry-forward rule in `src/blst/data/features/pipeline.py`).
+  the vintages 2017, 2021, 2022 (`configs/lod_vintages/v6.yaml`) plus 2024 from the static steps
+  3-4. Each scene year takes the vintage from the carry-forward mapping read in
+  `src/blst/data/dynamic/geometry.py` (`year_to_vintage`); the mapping file is not in this
+  repository. For 2026 the latest vintage, 2024, is inferred, not read from the file (to confirm).
 - Tile seams: tiles do not overlap, so edges between tiles can show steps. The thesis notes
   steps at tile edges in the seasonal mean (open point in the thesis material); not quantified here.
 
