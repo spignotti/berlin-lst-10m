@@ -1,9 +1,10 @@
 # reads the 2025 test year; reported once, never used for a decision
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Builds the two German material files and both result.md from the result JSON/CSV files (no new numbers)."""
 import json, pandas as pd, numpy as np, os
 from scipy.stats import spearmanr
 TA = os.path.expanduser('~/vertex-runs/analysis/thermische-struktur/'); PB = os.path.expanduser('~/vertex-runs/analysis/produkt-stadtstruktur/')
-MAT = os.path.expanduser('~/code/masterarbeit-text/material/04-ergebnisse/')
+MAT = os.path.join(os.environ.get('THESIS_TEXT_REPO', '<thesis-text-repo>'), 'material/04-ergebnisse/')
 DE = dict(agriculture='Landwirtschaft/Gartenbau', allotment='Kleingärten', camping='Camping', commercial_industrial='Gewerbe/Industrie', construction='Baustellen', core_area='Kerngebiet',
           dense_closed_block='Geschlossene Altbaublöcke', fallow='Brachflächen', forest='Wald', heterogeneous_infill='Heterogene Innenstadt-Nachverdichtung', interwar_block_and_row='Blockrand/Zeilen 1920er–40er',
           low_rise_residential='Niedrige Wohnbebauung/Gartenstadt', mixed_shed_block='Gemischte Schuppenhöfe', park_cemetery='Parks/Grünflächen/Friedhöfe', postwar_open_and_highrise='Nachkriegs-Zeilen/Großsiedlung/Hochhaus',

@@ -116,6 +116,8 @@ from blst.model.unet import UNet
 logger = logging.getLogger(__name__)
 
 _REAL_SPLITS = ("train", "validation", "test")
+# Default splits of the fit: the test split is read only when a caller asks for it.
+_DEFAULT_SPLITS = ("train", "validation")
 # Dataset key of the validation patches on held-out anchors (spatial holdout only).
 _HOLDOUT_VALIDATION = "validation_holdout"
 
@@ -276,7 +278,7 @@ class RealPatchDataModule(LightningDataModule):
         num_workers: int = 0,
         shuffle_train: bool = False,
         seed: int = 0,
-        splits: Sequence[str] = _REAL_SPLITS,
+        splits: Sequence[str] = _DEFAULT_SPLITS,
         pin_memory: bool = False,
         cache_root: Path | None = None,
         cache_max_bytes: int = 0,

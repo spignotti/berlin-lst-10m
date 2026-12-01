@@ -17,7 +17,6 @@ import numpy as np
 import pandas as pd
 
 PROD = Path.home() / "vertex-runs/final/products/block1000-masked"
-TEST = Path.home() / "vertex-runs/test2025/matrix-test"
 RUNS = {"l4": "v6m-070b33c-l4-seed2-ep40-cos", "l1": "v6m-070b33c-l1-seed0-ep40-cos"}
 
 rows = []

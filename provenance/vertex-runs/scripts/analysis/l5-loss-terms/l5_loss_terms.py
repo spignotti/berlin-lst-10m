@@ -1,6 +1,7 @@
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Per-patch size of the L5 loss terms on validation 2024 (no training, read-only GCS).
 
-Run from ~/code/berlin-lst-downscaling: .venv/bin/python <this file>
+Run from $BLST_OLD_REPO: .venv/bin/python <this file>
 Code: repo main 4b9bbbe (modeling/metrics.py, the loss, is identical to 070b33c).
 Loss terms are computed with thermal_objective_batch, one patch at a time.
 """

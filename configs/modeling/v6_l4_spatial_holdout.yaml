@@ -1,5 +1,5 @@
 # @package _global_
-# Spatial holdout add-on test, arm L4 (docs/spatial-holdout.md, pm #553).
+# Spatial holdout add-on test, arm L4 (archived working repository's spatial-holdout notes, not included here).
 # Everything is inherited from v6_l4_locked; only the option below and the
 # output root differ. The option removes the held-out anchors of the
 # committed assignment from the train split, refits the scaler on the

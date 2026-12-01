@@ -7,9 +7,9 @@
 # the GPU driver comes from the Vertex worker), a non-root runtime user. The archived image
 # also carried a secrets CLI for a vault login; that is dropped: the container needs no
 # secret, it reads and writes the bucket with the job's service account.
-# Pin the base and uv images by digest (FROM python:3.12-slim-bookworm@sha256:<digest>)
-# when you build for real; the archived image did.
-FROM python:3.12-slim-bookworm
+# Base and uv images are pinned by the digests read from the public registries at release prep;
+# the archived image pinned its own digests, which are not recorded here.
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -21,7 +21,7 @@ ENV PYTHONUNBUFFERED=1 \
     NVIDIA_DRIVER_CAPABILITIES=compute,utility \
     LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64
 
-COPY --from=ghcr.io/astral-sh/uv:0.7.2 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.7.2@sha256:3b898ca84fbe7628c5adcd836c1de78a0f1ded68344d019af8478d4358417399 /uv /uvx /usr/local/bin/
 
 # OS libraries the rasterio/GDAL and scientific wheels load at runtime.
 RUN apt-get update \

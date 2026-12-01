@@ -36,7 +36,10 @@ run `v6m-070b33c-l4-seed2-ep40-cos`.
 - Validated at 100 m only. There is no 10 m ground truth, so the 10 m detail is not validated.
 - Static inputs (buildings, terrain, vegetation height, imperviousness) come from fixed vintages
   and do not follow later change in the city. LoD2 building vintages: 2017, 2021, 2022
-  (`configs/lod_vintages/v6.yaml`); which vintage each scene year uses: to confirm.
+  (`configs/lod_vintages/v6.yaml`) plus 2024 from the static steps 3-4; each scene year takes the
+  vintage given by the carry-forward mapping read in `src/blst/data/dynamic/geometry.py`
+  (`year_to_vintage`). The mapping file itself is not in this repository; for 2026 the latest
+  vintage, 2024, is inferred, not read from the file (to confirm).
 - Not for operational, legal or health decisions.
 
 ## Inputs (22 channels)

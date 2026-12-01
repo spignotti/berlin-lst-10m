@@ -1,6 +1,7 @@
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Part A: thermal structure by Proposal-B class, training scenes 2017-2023 (split == train), May-Sept.
 Inputs (read-only copies): EDA v3 observations (gs://.../evaluation/eda/v3/observations), Stadtstruktur v1 100 m grid.
-Run: ~/code/berlin-lst-downscaling/.venv/bin/python part_a.py <obs_dir> <ss_dir>"""
+Run: $BLST_OLD_REPO/.venv/bin/python part_a.py <obs_dir> <ss_dir>"""
 import sys, json, glob
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr

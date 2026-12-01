@@ -9,7 +9,7 @@ defaults:
 
 sources: ["sentinel-2-l2a"]
 mode: full
-# v4 selection bundle (step 1 of docs/republish-v6.md). The ledger in
+# v4 selection bundle (step 1 of the archived repository's republish-v6 notes (not included here)). The ledger in
 # output_root is seeded with the published Landsat/ECOSTRESS rows from
 # <data-root>/ard/full/2017-2026-qa-avg-20261019
 # (contracts unchanged: landsat-c2-l2 schema 7, ecostress schema 7) before

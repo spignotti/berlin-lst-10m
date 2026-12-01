@@ -1,7 +1,7 @@
 """Real contract-conforming patch reader (WB3, issues #18/#19).
 
 Reads the published WB3 patch index and resolves, per accepted window, the
-four tensors fixed by ``docs/pseudo-pair-tensor-contract.md``:
+four tensors fixed by the archived pseudo-pair tensor contract (not included here):
 
 - ``features`` (schema channels at 10 m, train-only scaled, finite),
 - ``lst_prior`` (1000 m block-expanded native LST at 10 m),

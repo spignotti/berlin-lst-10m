@@ -3,7 +3,7 @@
 # (100 m): decided from the Mitte 4x4 km diagnostic — mean SVF 0.94 at
 # 30 m / 0.90 at 100 m / 0.88 at 200 m, r(30,100)=0.94,
 # r(100,200)=0.99. Part of the derived config hash; change in one place.
-# See scripts/validators/diagnose_svf_radius.py.
+# See the archived diagnose_svf_radius script (not included here).
 defaults:
   - _base
   - _self_

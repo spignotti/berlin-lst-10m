@@ -1,3 +1,4 @@
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Download ERA5-Land 2026-08/09 with the pipeline's own downloader and upload to the v6 inference cache."""
 from pathlib import Path
 from berlin_lst_downscaling.data.dynamic.era5 import _download_era5_month, _decode_and_validate_monthly_era5

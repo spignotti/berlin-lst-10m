@@ -28,7 +28,7 @@ _REPO = Path(__file__).resolve().parents[2]
 from blst.util import data_root  # noqa: E402
 
 _V3_ROOT = f"{data_root()}/training/v3"
-# Published values recorded in docs/results/eda-v3/summary.json.
+# Published values recorded in the archived EDA v3 summary (not included here).
 _V6_LEDGER_HASH = "278427dea6ea41f0"
 _V3_POLICY_HASH = "193fa9b23943a839"
 _V1_POLICY_HASH = "08c2ec4d5a257c7e"

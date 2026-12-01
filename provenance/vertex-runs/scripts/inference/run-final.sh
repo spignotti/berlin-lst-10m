@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # reads the 2025 test year; reported once, never used for a decision
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 # Final Berlin inference (2025 and warm season 2026) for L4 seed 2 and L1 seed 0, then mosaics.
 # Usage: run-final.sh <native100|block1000-masked>
 # Incremental: a scene whose product already exists in the output dir is skipped, so a later

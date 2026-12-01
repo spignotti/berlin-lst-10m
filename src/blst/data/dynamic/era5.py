@@ -1,14 +1,15 @@
-"""ERA5-Land meteorology adapter — download, cache, and derive 8 weather channels.
+"""ERA5-Land meteorology adapter: download, cache, derive and write 4 weather channels.
 
-Produces one eight-band COG per Landsat anchor scene containing:
+Eight fields are derived at native resolution; the v6 feature schema keeps four, and the
+per-scene COG holds one band for each of them:
 - ``t2m_scene``: 2m air temperature (K) at acquisition time
 - ``ssrd_scene``: surface solar radiation downwards (W/m²) at acquisition time
-- ``ssrd_antecedent_72h_mean``: 72-hour rolling mean of hourly SSRD (W/m²)
-- ``vpd_scene``: vapour pressure deficit (kPa) at acquisition time
 - ``wind_speed_10m_scene``: 10m wind speed (m/s) at acquisition time
-- ``tp_0_24h``: total precipitation (mm) in 24h ending at acquisition
-- ``tp_24_48h``: total precipitation (mm) 24–48h before acquisition
-- ``tp_48_72h``: total precipitation (mm) 48–72h before acquisition
+- ``tp_0_72h``: total precipitation (mm) in the 72h ending at acquisition, the sum of the
+  windows ``tp_0_24h``, ``tp_24_48h`` and ``tp_48_72h``
+
+Derived but dropped by ``reduce_era5_channels``: ``ssrd_antecedent_72h_mean``, ``vpd_scene`` and
+the three separate precipitation windows.
 
 ERA5-Land variables requested from CDS:
 - ``2m_temperature`` (instantaneous, K)

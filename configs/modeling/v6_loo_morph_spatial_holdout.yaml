@@ -1,5 +1,5 @@
 # @package _global_
-# Spatial holdout add-on test, arm LOO-M (docs/spatial-holdout.md, pm #553).
+# Spatial holdout add-on test, arm LOO-M (archived working repository's spatial-holdout notes, not included here).
 # Everything is inherited from v6_loo_morph_locked; only the option below and the
 # output root differ. The option removes the held-out anchors of the
 # committed assignment from the train split, refits the scaler on the

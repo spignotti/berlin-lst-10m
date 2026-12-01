@@ -4,7 +4,7 @@ set -euo pipefail
 X=~/vertex-runs/exports; T=$X/tessera
 RF=$X/spatial-analysis-runs/random-forest-v6-notest/random-forest-v6-val-full-20261109T003033Z-2015-3360645
 out=$1; shift
-cd ~/code/.worktrees/berlin-lst-downscaling-run-dd6805d
+cd "${BLST_OLD_REPO:?set BLST_OLD_REPO to the archived working repository checked out at dd6805d}"
 uv run python scripts/analyze_spatial_holdout.py \
   --matrix-export $X/matrix/v6m-*.parquet $(ls $T/v6cv-dd6805d-tessera-temporal-seed*.parquet) \
   --holdout-export $X/holdout/v6sh-*.parquet $(ls $T/v6cv-dd6805d-tessera-seed*.parquet) \

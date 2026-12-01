@@ -1,3 +1,4 @@
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Supplement to part_a.py: unique 100 m cells (row,col) per class that have at least one training observation (class touches the cell; and class dominant), train scenes 2017-2023."""
 import sys, glob, json, pandas as pd
 from berlin_lst_downscaling.data.eda.rules import PROPOSAL_B, scene_vintage

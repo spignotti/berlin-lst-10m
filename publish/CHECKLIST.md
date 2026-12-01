@@ -27,7 +27,7 @@ Each with the working recommendation.
    - TESSERA arm: in, as a comparison arm, not a product candidate (`src/blst/data/embeddings/`,
      `src/blst/model/tessera_adapter.py`, configs `tessera_arm` and `tessera_arm_spatial_holdout`,
      launcher modes `tessera` and `tessera-spatial-holdout`). Validation 2024 only; the guard
-     refuses `evaluate_test=true`. The acquisition script is not ported. Runs are in
+     refuses `evaluate_test=true`. The acquisition script is ported as `src/blst/data/embeddings/tessera.py`. Runs are in
      `provenance/runs.csv`.
    - EDA: in. Ported as `blst-eda` (`src/blst/data/eda/`). The 2025 test split is closed by
      default and opens only with `--evaluate-test`; the archived EDA v3 tables include the test
@@ -49,7 +49,7 @@ Each with the working recommendation.
      `evaluate_test=true` and that those values stayed sealed. `SHA256SUMS` keeps the
      hashes of the originals.
 6. Which product files go on Zenodo. Recommendation: L4 2026 only (scenes and overpasses, about
-   436 MB). Open: L1 2026, the 23 difference maps, and the 2025 products (test year, about 441 MB).
+   457 MB). Open: L1 2026, the 23 difference maps, and the 2025 products (test year, about 441 MB).
 
 ## 1. Gaps in the drafts
 
@@ -57,8 +57,9 @@ Each with the working recommendation.
 
 - ORCID (`CITATION.cff`, `.zenodo.json`): exists only after the Zenodo/ORCID step.
 - GitHub repository name, Hugging Face user and repo names, Zenodo DOI, release date.
-- Which LoD2 building vintage the 2026 products use (carry-forward rule in
-  `src/blst/data/features/pipeline.py`; vintages in `configs/lod_vintages/v6.yaml`).
+- Which LoD2 building vintage the 2026 products use (carry-forward mapping read in
+  `src/blst/data/dynamic/geometry.py`; vintages in `configs/lod_vintages/v6.yaml`; the mapping
+  file is in the data root, not in the repo; 2024 is inferred for 2026).
 - `scaler.json` size and the archived SSIM data-range file: neither is on the local disk, both
   are in the bucket. The committed `configs/modeling/ssim_data_range/v1.yaml` does not match the
   recorded hash, so the upload takes the archived file.
@@ -79,8 +80,8 @@ the old GCP credit expires 2026-12-25. So the bucket is emptied between those da
 
 ## 3. Clean history (proposal, not run)
 
-Commits `ff093be` and `8df3da1` name the real bucket and GCP project; `8afe2d1` replaced them by
-placeholders. The current tree is clean. Commit author is the GitHub noreply address. The private
+Commits `ff093be` and `8afe2d1`'s parent name the real bucket and GCP project; `8afe2d1` replaced
+them by placeholders. The current tree is clean. Commit author is the GitHub noreply address. The private
 history stays on `main`; the public one is a new branch with one commit.
 
 ```sh
@@ -89,9 +90,13 @@ git switch --orphan release                     # keeps the files, no history
 git add -A
 git commit -m "feat: initial public release"
 git log --oneline release                       # exactly one commit
-# names to search for, taken from the placeholder commit (not written here on purpose):
-git show 8afe2d1 | rg '^-' | rg -o 'gs://[^/" ]+' | sort -u
-git log -p release | rg -c '<each name from the line above>'   # must print nothing
+# names to search for: one pattern per line in the untracked, git-ignored file .release-patterns
+# (bucket names without gs://, and the GCP project id). Build it once without printing it:
+#   { git show 8afe2d1 | rg '^-[^-]' | rg -o 'gs://[^/" ]+'; \
+#     git show 8afe2d1 | rg '^-[^-]' | rg -o -r '$1' '(?:--project[= ]|project[_-]?id[=: "]+)([A-Za-z0-9-]{6,})'; \
+#   } | sed 's#^gs://##' | sort -u > .release-patterns
+git log -p release | rg -c -f .release-patterns   # must print nothing
+git log -p release | rg -c 'gs://'                # review each hit: only placeholders allowed
 git switch main
 ```
 
@@ -133,6 +138,6 @@ The first push then sends `release` as the public `main` (section 4).
    Creative Commons Attribution 4.0, keywords, related identifiers). The file itself is only
    read by Zenodo's GitHub integration from the repository root; for a manual upload it is
    a copy template.
-5. Upload the GeoTIFFs and JSON files (about 436 MB for L4 2026; check Zenodo's current limits).
+5. Upload the GeoTIFFs and JSON files (about 457 MB for L4 2026; check Zenodo's current limits).
 6. Check the preview, then Publish. A published version cannot be deleted, only superseded.
 7. Update the GitHub README and cards with the final DOI and push.

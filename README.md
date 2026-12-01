@@ -37,6 +37,34 @@ Each step has a command line entry point: `blst-select`, `blst-ard`,
 `blst-train`, `blst-baseline`, `blst-evaluate`, `blst-product`, and for the
 analysis layers `blst-stadtstruktur`, `blst-eda` and `blst-emissivity` (`--help` on each).
 
+## From raw data to products
+
+The chain in order. Every command takes a Hydra config name from `configs/` (`--help` shows the
+arguments) and reads and writes under `BLST_DATA_ROOT` (see "Data and the cloud run"). The full
+chain needs the raw data and credentials listed there; the archived data is not public.
+
+```sh
+uv sync                                                      # 1. install (Python 3.12)
+blst-select build --config-name full_2017_2026_v4            # 2. scene selection (manifest v4)
+blst-ard run --config-name landsat_ecostress_v10             # 3. ARD: Landsat and ECOSTRESS
+blst-ard run --config-name sentinel2_mosaic_v10              #    ARD: Sentinel-2 mosaic
+blst-static sources --config-name v6                         # 4. static layers: sources
+blst-static derived --config-name v6                         #    derived geometry
+blst-static lod-vintages --config-name v6                    #    historical LoD vintages
+blst-dynamic run --config-name v6                            # 5. shadows and ERA5 scene values
+blst-features run --config-name v6                           # 6. 22-channel feature stacks
+blst-training-data release --config-name v3                  # 7. training release
+blst-training-data patch-index --config-name patch_index_v3  # 8. patch index
+blst-train v6_l4_locked seed=2 trainer.max_epochs=40 \
+    trainer.lr_schedule.name=cosine                          # 9. training (final model: arm L4)
+blst-product scene --checkpoint <best.ckpt> --config-name v6_l4_locked \
+    --out <out-dir> --mosaic                                 # 10. 10 m scene products and mosaics
+```
+
+Steps 2-8 are the data chain of the "Layout" table; for the 2026 inference scenes use the
+`*_inference_2026` configs of steps 2, 5 and 6. Validation and holdout tables come from
+`blst-evaluate` and `blst-baseline`.
+
 ## Run the tests
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
@@ -63,6 +91,28 @@ a VM, training and rescoring as Vertex AI custom jobs on one GPU each.
 with `--submit`. The test year (2025) stays closed: test evaluation runs only
 with an explicit opt-in (`evaluate_test=true`) and is off by default, for
 `blst-train` and `blst-baseline` alike.
+
+### Data access and credentials
+
+No secret value belongs in the repository, a config or a command line.
+
+- Sentinel-2 and Landsat scenes come from the Microsoft Planetary Computer STAC API; the
+  `planetary-computer` package signs the requests, no account setup is needed.
+- ECOSTRESS (NASA Earthdata) is read through `earthaccess`, which logs in with your Earthdata
+  account (`earthaccess.login()`: environment variables, `~/.netrc` or an interactive prompt; see
+  the earthaccess documentation).
+- ERA5-Land hourly data is downloaded with `cdsapi` (`src/blst/data/dynamic/era5.py`). It needs a
+  free Copernicus Climate Data Store account, the ERA5-Land licence accepted on the CDS site, and
+  your personal access token in `~/.cdsapirc` (or the `CDSAPI_URL` and `CDSAPI_KEY` environment
+  variables), as described in the CDS API documentation.
+- ASTER GED v3 (only the emissivity diagnostic, `blst-emissivity --aster-ged`,
+  `src/blst/data/emissivity/aster_ged.py`) needs a NASA Earthdata bearer token in the environment
+  variable `EARTHDATA_TOKEN`. The token is sent only in the request header and is never logged.
+  Tiles are cached under `.scratch/aster-ged-v3/` (git-ignored).
+- TESSERA embeddings (comparison arm only, `src/blst/data/embeddings/tessera.py`) need
+  `geotessera>=0.11`, which is not installed by `uv sync`: its `zarr>=3` requirement conflicts with
+  the pinned `zarr==2.18.7` of this stack. Install it in a separate environment for the
+  acquisition step.
 
 ## Relation to the archived run
 

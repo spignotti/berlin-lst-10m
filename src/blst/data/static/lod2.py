@@ -27,7 +27,7 @@ Qualification
 -------------
 The current ATOM feed (2026-03-26) is a future source for 2017–2025
 scenes.  Historical vintages must be qualified before production use.
-See ``docs/data-sources-and-contracts.md``.
+See the archived data-sources notes (not included here).
 
 The CityGML parsing path is shared with the historical-vintage runner
 via :mod:`blst.data.static.citygml`.
@@ -286,7 +286,7 @@ def prepare_lod2_morphology(
     Parameters
     ----------
     vintage :
-        Vintage year (must be qualified — see docs/data-sources-and-contracts.md).
+        Vintage year (must be qualified — see the archived data-sources notes, not included here).
     output_root :
         Root URI for all outputs.
     run_id :

@@ -3,7 +3,7 @@
 # one scene scalar per channel. The published dynamic/full product stays
 # the 8-band bilinear contract. The feature loader can also reduce an
 # 8-band COG, so this republish is optional if compose applies the switch.
-# Step 5 of docs/republish-v6.md: reads the v4 manifest and the v6 static
+# Step 5 of the archived repository's republish-v6 notes (not included here): reads the v4 manifest and the v6 static
 # roots, writes the new dynamic/lod2-area-exact-v2 prefix.
 defaults:
   - full
