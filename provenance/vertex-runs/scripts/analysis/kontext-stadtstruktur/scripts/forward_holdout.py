@@ -1,3 +1,4 @@
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Local forward pass of the spatial-holdout checkpoints (assignment v1) over the 199 validation
 2024 patches on the unseen anchors (CPU). The local validation cache carries the published scaler;
 the holdout models were trained with a scaler refit on the remaining train anchors (moments in
@@ -9,6 +10,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +37,7 @@ from berlin_lst_downscaling.modeling.v6_val_cell_export import (
 sys.path.insert(0, str(Path(__file__).parent))
 import common as C  # noqa: E402
 
-TMP = Path("/private/tmp/claude-501/kontext-ckpt")
+TMP = Path(os.environ.get("BLST_CKPT_TMP", "<tmp-dir>")) / "kontext-ckpt"
 ARMS = ["L1", "L3", "L4", "LOO-M", "LOO-S", "L2", "L5", "NO-NDVI-NDWI", "NO-RED-NIR-IDX"]
 
 

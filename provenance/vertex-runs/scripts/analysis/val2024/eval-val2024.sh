@@ -2,13 +2,13 @@
 # validation 2024 only; reads its inputs from a folder named test2025/, no test-year values
 # Val 2024: same pairs and rule as eval-test2025.sh, on the validation re-score exports
 # (GCS qa/modeling/vertex-smoke/v6m-070b33c-val-rescore-notest-r2, copied to ./patches).
-# Code state: ~/code/berlin-lst-downscaling main 4b9bbbe (.venv python); tool checked bit-identical against the test run (b256fc0) on A_L2-L1.
+# Code state: the archived working repository (BLST_OLD_REPO) main 4b9bbbe (.venv python); tool checked bit-identical against the test run (b256fc0) on A_L2-L1.
 # Bootstrap: scene unit, B=10000, rng 0 (tool defaults). Run from this directory.
 set -euo pipefail
 H=~/vertex-runs; D=$H/analysis/val2024; M=$D/patches; O=$D/pairs; mkdir -p "$O"
 NAIVE=$H/test2025/naive-full/eval_validation_patches.parquet
 RF=$H/test2025/rf-full
-cd ~/code/berlin-lst-downscaling
+cd "${BLST_OLD_REPO:?set BLST_OLD_REPO to the archived working repository}"
 arm() { echo $M/v6m-070b33c-$1-seed{0,1,2}-ep40-cos/eval_validation_patches.parquet; }
 run() { name=$1; a=$2; b=$3
   .venv/bin/python scripts/analyze_scene_bootstrap.py --split validation --arm-a $a --arm-b $b \

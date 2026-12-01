@@ -1,4 +1,5 @@
 # reads the 2025 test year; reported once, never used for a decision
+# Archived record: imports the old `berlin_lst_downscaling` package (the archived working repository); it does not run against `blst`.
 """Local forward pass of the 27 v6 matrix checkpoints over the local validation 2024 and test 2025
 caches (CPU). Saves one prediction vector per run and split; gates against the retained
 per-patch exports. Test 2025 is read here descriptively only (never for selection)."""
@@ -7,6 +8,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +28,7 @@ from berlin_lst_downscaling.modeling.v6_val_cell_export import (
 sys.path.insert(0, str(Path(__file__).parent))
 import common as C  # noqa: E402
 
-TMP = Path("/private/tmp/claude-501/kontext-ckpt")
+TMP = Path(os.environ.get("BLST_CKPT_TMP", "<tmp-dir>")) / "kontext-ckpt"
 
 
 def main(labels: list[str]) -> None:

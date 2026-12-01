@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -236,7 +237,7 @@ L.append(
 (C.OUT / "result.md").write_text("\n".join(L))
 
 # ---------------- material file
-MAT = Path.home() / "code/masterarbeit-text/material/04-ergebnisse/4.x-kontext-stadtstruktur.md"
+MAT = Path(os.environ.get("THESIS_TEXT_REPO", "<thesis-text-repo>")) / "material/04-ergebnisse/4.x-kontext-stadtstruktur.md"
 
 def counts(e, c):
     d = R["evals"][e]["contrib"][c]

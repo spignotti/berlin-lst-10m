@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd ~/code/.worktrees/berlin-lst-downscaling-run-dd6805d
+cd "${BLST_OLD_REPO:?set BLST_OLD_REPO to the archived working repository checked out at dd6805d}"
 M=~/vertex-runs/exports/epoch-metrics; H=~/vertex-runs/exports/holdout; T=~/vertex-runs/exports/tessera
 for a in l1 l2 l3 l4 l5 loo-m loo-s no-ndvi-ndwi no-red-nir-idx; do
   A=$(echo $a | tr a-z A-Z)
