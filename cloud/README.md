@@ -1,8 +1,9 @@
 # cloud
 
 The thin glue that ran the training jobs on Google Vertex AI. It is kept next to the pipeline for
-documentation and is **not executed here**: nothing in this directory runs in the tests, and the
-only test (`tests/unit/test_cloud_launch.py`) builds job specs offline and never submits.
+documentation and is **not executed here**: nothing in this directory runs in the tests except two
+offline unit tests: `tests/unit/test_cloud_launch.py` builds job specs and never submits, and
+`tests/unit/test_cloud_evidence.py` checks the evidence writer.
 `blst` itself does not import any of it.
 
 | File | Purpose |
