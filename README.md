@@ -22,6 +22,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 | `src/blst/model/`, `src/blst/train.py` | U-Net, training task, patches and caches, ablation arms, spatial holdout |
 | `src/blst/model/baseline.py`, `random_forest.py`, `src/blst/baselines.py` | Reference arms: naive prior-expand baseline and random-forest residual baseline (one forest per ladder rung L1-L4) |
 | `src/blst/data/stadtstruktur/` | Urban-structure evaluation layer (Umweltatlas 06.07/06.08 shares on the 100 m and 1 km grid) and its class review; grouping "proposal B" is the one the analyses use. Not a model input |
+| `src/blst/data/emissivity/` | Read-only diagnostic of how much the Landsat surface temperature target depends on its scene-NDVI emissivity adjustment (product, static ASTER GED v3, uniform and fixed emissivity) |
 | `src/blst/evaluate/` | Validation rescore, paired scene bootstrap, holdout and CV tables, epoch curves, per-cell validation exports and the exploratory spatial error analysis |
 | `src/blst/product/` | 10 m scene inference (block1000 prior, masked, 160 px tiles) and per-overpass mosaic |
 | `configs/` | v6 configs only |
@@ -32,7 +33,7 @@ seed 2 (`v6m-070b33c-l4-seed2-ep40-cos`).
 Each step has a command line entry point: `blst-select`, `blst-ard`,
 `blst-static`, `blst-dynamic`, `blst-features`, `blst-training-data`,
 `blst-train`, `blst-baseline`, `blst-evaluate`, `blst-product`, and for the
-analysis layers `blst-stadtstruktur` (`--help` on each).
+analysis layers `blst-stadtstruktur` and `blst-emissivity` (`--help` on each).
 
 ## Run the tests
 
@@ -85,6 +86,9 @@ What the golden tests show against the original:
 - The spatial error analysis (scene bias, Moran's I, urban-structure groups, per-scene
   table, random-forest stage pair) rebuilds both archived reports byte for byte from the
   archived validation exports.
+- The emissivity diagnostic is checked by its synthetic self-check (the forward model
+  inverts a synthetic scene back to its surface temperature within 1e-13 K); its scene run reads Planetary
+  Computer and NASA Earthdata and has no archived table to compare with.
 
 Not compared: mixed-precision training and multi-epoch training on real data.
 
