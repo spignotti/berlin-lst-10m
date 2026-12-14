@@ -190,6 +190,9 @@ class ReferenceCheck(Section):
 class Settings(Section):
     data: Path
     offline: bool
+    # Folder or URL holding <run>/config.yaml and <run>/model.ckpt of the map runs: they are
+    # fetched instead of trained, and the period may lie outside the stages' years.
+    models: str | None = None
     grid: Grid
     area: Area
     period: Period
@@ -245,7 +248,7 @@ class Settings(Section):
                 raise ValueError("area bounds must lie on the 1 km blocks of the grid")
         for stage in (self.stages.development, self.stages.comparison, self.stages.maps):
             years = stage.train_years + stage.check_years + stage.test_years
-            if not set(years) <= set(self.period.years):
+            if not self.models and not set(years) <= set(self.period.years):
                 raise ValueError(f"stage years {years} outside the period")
         for run in self.runs.values():
             if run.fold is not None and not 0 <= run.fold < self.patches.folds:

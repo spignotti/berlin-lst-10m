@@ -40,7 +40,10 @@ def run(cfg: "Settings", force: bool = False) -> None:
     train = patch & index.year.isin(cfg.stages.comparison.train_years)
     per_position = index[train].groupby(["row", "col"]).size()
     counts = per_position.reindex(pd.MultiIndex.from_frame(table[["row", "col"]]), fill_value=0)
-    table["fold"] = folds.assign(cfg, table, counts.reset_index(drop=True))
+    if cfg.models:  # fetched models, nothing is trained or checked: no folds
+        table["fold"] = folds.NO_FOLD
+    else:
+        table["fold"] = folds.assign(cfg, table, counts.reset_index(drop=True))
     p.positions.parent.mkdir(parents=True, exist_ok=True)
     table[list(POSITION_COLUMNS)].to_parquet(p.positions, index=False)
     index.to_parquet(p.patch_index, index=False)

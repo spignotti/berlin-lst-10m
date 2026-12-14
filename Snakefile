@@ -18,6 +18,8 @@ RUNS = cfg.runs.values()
 DEV = [r.name for r in RUNS if r.stage == "development"]
 COMPARISON = [r.name for r in RUNS if r.stage == "comparison"]
 MAPS = [r.name for r in RUNS if r.stage == "maps"]
+# With `models` in the settings the map runs are fetched, not trained (config/use.yaml).
+TRAINED = DEV + COMPARISON + ([] if cfg.models else MAPS)
 REFERENCE = cfg.reference_names
 CHECK = cfg.stages.comparison.check_years
 # Stage 14 runs on delivered scenes, or in the demo on a synthetic reference it writes itself.
@@ -135,8 +137,14 @@ rule patches:
 rule train:
     input: report("patches")
     output: str(P.model("{run}"))
-    wildcard_constraints: run=one_of(DEV + COMPARISON + MAPS)
+    wildcard_constraints: run=one_of(TRAINED)
     shell: blst("train {wildcards.run}")
+
+
+if cfg.models:
+    rule models:
+        output: [str(P.model(r)) for r in MAPS], report("models")
+        shell: blst("models")
 
 
 rule reference:
@@ -179,7 +187,7 @@ rule evaluate_test:
 
 
 rule maps:
-    input: [str(P.model(r)) for r in MAPS]
+    input: [str(P.model(r)) for r in MAPS], report("patches")
     output: report("maps")
     shell: blst("maps")
 

@@ -109,6 +109,17 @@ def train(run: str, config: Configs = None, force: Force = False) -> None:
 
 
 @app.command()
+def models(config: Configs = None, force: Force = False) -> None:
+    """3.9 Fetch the trained map models instead of training them (setting `models`)."""
+    from blst import model
+
+    cfg = settings(config)
+    if not cfg.models:
+        raise typer.BadParameter("the settings name no `models` source")
+    model.fetch(cfg, force=force)
+
+
+@app.command()
 def reference(name: str, year: int, config: Configs = None, force: Force = False) -> None:
     """3.10 Reference method (coarse, tsharp, forest-<variant>-fold<k>) for one year."""
     from blst import reference as stage

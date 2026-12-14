@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Guided setup: ./setup.sh [demo|full]
+# Guided setup: ./setup.sh [demo|use|full]
 # demo: the Python environment and the demo run on a small part of Berlin.
+# use:  the environment and the maps of a year from the published models, without training.
 # full: the environment, the sources that need an account or a file, and the Google Cloud
 #       project that trains the networks and the random forests.
 # Nothing is installed or created without a question first.
@@ -24,8 +25,10 @@ offer() {
 }
 
 mode=${1:-}
-while [[ $mode != demo && $mode != full ]]; do
-    read -r -p "Demo run on a small part of Berlin, or the full run? [demo/full] " mode
+while [[ $mode != demo && $mode != use && $mode != full ]]; do
+    echo "demo: the chain on a small part of Berlin; use: maps of a year from the published"
+    echo "models; full: the whole thesis run with training in the cloud."
+    read -r -p "[demo/use/full] " mode
 done
 
 step "Python environment"
@@ -62,6 +65,35 @@ if [[ $mode == demo ]]; then
     exit 0
 fi
 
+cds() {
+    if [[ -f ~/.cdsapirc || -n ${CDSAPI_KEY:-} ]]; then
+        echo "Copernicus Climate Data Store: credentials found."
+    else
+        echo "ERA5-Land needs a free account of the Copernicus Climate Data Store; its key goes"
+        echo "to ~/.cdsapirc (https://cds.climate.copernicus.eu/how-to-api)."
+    fi
+    echo "Landsat and Sentinel-2 (Planetary Computer) and the Berlin geoportal need no account."
+    echo "Free disk space here: $(df -h . | awk 'NR==2 {print $4}')."
+}
+
+if [[ $mode == use ]]; then
+    step "Sources"
+    cds
+    step "Maps of a year from the published models"
+    echo "The models are fetched, nothing is trained; a GPU is used if there is one. The sources"
+    echo "of the year are fetched, the maps are written for every Landsat overpass with a"
+    echo "Sentinel-2 partner, and the map checks say how far the maps agree with Landsat."
+    read -r -p "Year (May to September must be over): " year
+    [[ $year =~ ^20[0-9]{2}$ ]] || { echo "Not a year: $year"; exit 1; }
+    file=config/year-$year.yaml
+    printf 'extends: use.yaml\ndata: data-%s\nperiod:\n  years: [%s]\n  end: %s-09-30\n' \
+        "$year" "$year" "$year" > "$file"
+    echo "Wrote $file (years before 2024: see the note on building models in config/use.yaml)."
+    offer uv run snakemake products --configfile "$file"
+    echo "Maps: data-$year/maps/. Series and checks: data-$year/results/."
+    exit 0
+fi
+
 step "Sources that need a file or an account"
 missing=()
 for archive in "${LOD_ARCHIVES[@]}"; do
@@ -74,14 +106,7 @@ if ((${#missing[@]})); then
 else
     echo "data/provided/ holds the three earlier building models."
 fi
-if [[ -f ~/.cdsapirc || -n ${CDSAPI_KEY:-} ]]; then
-    echo "Copernicus Climate Data Store: credentials found."
-else
-    echo "ERA5-Land needs a free account of the Copernicus Climate Data Store; its key goes"
-    echo "to ~/.cdsapirc (https://cds.climate.copernicus.eu/how-to-api)."
-fi
-echo "Landsat and Sentinel-2 (Planetary Computer) and the Berlin geoportal need no account."
-echo "Free disk space here: $(df -h . | awk 'NR==2 {print $4}')."
+cds
 
 step "Google Cloud: training and random forests"
 if ! command -v gcloud >/dev/null; then

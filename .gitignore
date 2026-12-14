@@ -1,5 +1,6 @@
 /data/
-/data-demo/
+/data-*/
+config/year-*.yaml
 .venv/
 .snakemake/
 __pycache__/

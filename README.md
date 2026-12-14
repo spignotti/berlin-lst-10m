@@ -23,7 +23,25 @@ uv run snakemake everything --configfile config/demo.yaml
 The demo runs the whole chain on a small part of Berlin with tiny settings, offline from the
 cache in `data-demo/raw/`. Its numbers mean nothing; it shows that every stage runs and what it
 writes. A run ends with the chain at a glance: every stage, the values a check in `decisions/`
-fixed, and what the stage counted (`uv run blst overview` prints it again). The full run uses `config/full.yaml` (the default) and has four targets:
+fixed, and what the stage counted (`uv run blst overview` prints it again).
+
+### Maps of a year from the published models
+
+```bash
+./setup.sh use
+```
+
+asks for a year and runs the data stages, the maps, the series and the map checks for it with
+the trained models of the thesis (`config/use.yaml`): nothing is trained, a laptop is enough,
+a GPU is used if there is one. `use_colab.ipynb` does the same on Google Colab. The map
+checks say how far the year's maps agree with Landsat at 100 m, how stable they are over the
+seeds and whether they show steps at the tile borders; without a fine reference there is no
+error at 10 m.
+
+### The full run
+
+The full run uses `config/full.yaml` (the default); `./setup.sh full` leads through it. Its
+targets:
 
 | Target | What it produces |
 |---|---|

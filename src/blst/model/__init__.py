@@ -1,13 +1,16 @@
 """3.9 Residual U-Net and its training; `load` gives the predictor that prediction and maps use."""
 
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
+from urllib.request import urlopen
 
 import numpy as np
 import torch
 import yaml
 
+from blst import report
 from blst.channels import channels
 from blst.model.unet import ResidualUNet
 from blst.patches.scaler import apply
@@ -65,3 +68,24 @@ def load(cfg: "Settings", run: str, ema: bool = False) -> Callable[..., np.ndarr
         return out if isinstance(windows, list) else out[0]
 
     return predict
+
+
+def fetch(cfg: "Settings", force: bool = False) -> None:
+    """The trained map runs from cfg.models (a folder or a URL) into runs/."""
+    if report.done(cfg, "models", force):
+        return
+    source, files = str(cfg.models).rstrip("/"), ("config.yaml", "model.ckpt")
+    names = [r.name for r in cfg.runs.values() if r.stage == "maps"]
+    for name in names:
+        cfg.paths.run(name).mkdir(parents=True, exist_ok=True)
+        for file in files:
+            target = cfg.paths.run(name) / file
+            part = target.with_suffix(".part")
+            if "://" in source:
+                with urlopen(f"{source}/{name}/{file}") as response, part.open("wb") as out:
+                    shutil.copyfileobj(response, out)
+            else:
+                shutil.copyfile(Path(source) / name / file, part)
+            part.replace(target)
+        print(f"models: {name}")
+    report.write(cfg, "models", {"source": source, "runs": names})

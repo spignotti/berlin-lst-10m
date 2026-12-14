@@ -1,0 +1,20 @@
+# Use the trained map models: the data stages for the years below, then maps, series and
+# map checks, without any training. `./setup.sh use` writes a file like this for a year;
+# run it with `snakemake products --configfile <file>`.
+
+extends: full.yaml
+data: data-use
+# Published models of the thesis: <models>/<run>/config.yaml and model.ckpt.
+models: https://huggingface.co/silaspignotti/berlin-lst-10m/resolve/main
+
+period:
+  years: [2027]
+  end: 2027-09-30
+
+static:
+  # The latest vintage of each source, all fetched from the Berlin geoportal. Years before
+  # 2024 need the earlier building models of config/full.yaml and their archives in provided/.
+  vintages:
+    buildings: [2024]
+    imperviousness: [2021]
+    urban_structure: [2024]
