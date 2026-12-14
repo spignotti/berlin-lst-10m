@@ -146,7 +146,7 @@ cat <<EOF
   uv run cloud/submit.py upload --yes            # what training reads, into the bucket
   uv run cloud/submit.py submit --stage development --jobs $gpus --watch 10 --yes
   uv run cloud/submit.py fetch --yes             # models and curves back
-  uv run snakemake development                   # results/development_*.csv decide `training`
+  uv run snakemake development                   # results/development_*.csv decide the training block
   # the same three lines for --stage comparison, maps and reference, then:
   uv run snakemake                               # evaluation of the check year
   uv run snakemake test                          # the test year, once
