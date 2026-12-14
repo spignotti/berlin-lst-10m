@@ -32,7 +32,7 @@ def write(cfg: "Settings", stage: str, counts: dict[str, Any]) -> None:
     Snakemake tracks the stage by this file."""
     path = cfg.paths.report(stage)
     path.parent.mkdir(parents=True, exist_ok=True)
-    stamp = {"commit": commit(), "written": datetime.now(UTC).isoformat(timespec="seconds")}
+    stamp = {"commit": commit(), "time": datetime.now(UTC).isoformat(timespec="seconds")}
     path.write_text(json.dumps(stamp | counts, indent=2, default=str) + "\n")
     print(f"[{stage}]")
     for key, value in counts.items():

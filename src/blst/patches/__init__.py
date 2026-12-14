@@ -18,7 +18,8 @@ if TYPE_CHECKING:
 def run(cfg: "Settings", force: bool = False) -> None:
     """Valid raster per overpass, positions with check block and fold, the patch index."""
     p = cfg.paths
-    if p.positions.exists() and p.patch_index.exists() and not force:
+    done = p.positions.exists() and p.patch_index.exists() and p.report("patches").exists()
+    if done and not force:
         print(f"patches: {p.patch_index} exists, skipped")
         return
     overpasses = pd.read_parquet(p.overpasses)
