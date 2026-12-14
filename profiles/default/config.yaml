@@ -1,0 +1,4 @@
+# Read by Snakemake automatically. greedy: the default scheduler ships a solver binary that
+# does not run on Apple silicon.
+scheduler: greedy
+cores: 1
