@@ -1,0 +1,24 @@
+# pairing_time_gap
+
+**Question.** Does the time between the Landsat and the Sentinel-2 image matter within a few days, and should the nearest or the clearest Sentinel-2 image win?
+
+**Data.** Manifest v4 (cutoff 2026-07-17). 93 Sentinel-2 mosaics (schema 10) of the paired scenes 2017-2023 (2017: 11, 2018: 15, 2019: 13, 2020: 13, 2021: 7, 2022: 15, 2023: 19). Two (2021-08-14, 2023-05-03) failed the AOI coverage gate and do not exist in the bucket, so 91 were read (49 S2A, 42 S2B; relative orbit 065: 46, 022: 45). Read at 100 m (BLOCK 10 x 10 pixels). 94 pairs of the same year at most 16 days apart; 90 have at least 5 000 common clear AOI cells (median 40 102, minimum 5 012) and enter the fit.
+
+**Criterion (fixed before the run).** NDVI difference = a + b x days. A gap of g days is harmless if b x g < a. The limit is the largest whole g up to 5 that is harmless. If 3 days is harmless, the clearest image keeps winning; otherwise the limit drops to the largest harmless gap.
+
+**Outcome (NDVI, all 90 pairs, OLS).** a = 0.0255 (95 % interval over mosaics 0.009 to 0.044), b = 0.00053 per day (-0.0010 to 0.0024; OLS standard error 0.00056). b x 5 = 0.0026 < a, so 1 to 5 days are all harmless: limit 5. In 98 % of 2 000 bootstrap draws the limit is at least 3. Red: a = 0.0086, b = 0.0001. NIR: a = 0.0219, b = 0.0004. Median per whole day, then a line: a = 0.0237, b = 0.0003.
+By orbit (reported, not used by the criterion): same relative orbit (52 pairs, 5 to 15 days) a = 0.0238, b = 0.00058; different orbits (38 pairs, 2 to 13 days) a = 0.0223, b = 0.00114. Both limits 5 by point estimate; the intervals of a include 0 (-0.005 to 0.047 and -0.013 to 0.052).
+
+**Decision.** The present limit of 3 days is harmless: the limit stays at 3 and the clearest image keeps winning over the nearest. The data would also allow 4 or 5 days, but a check on 90 pairs cannot show that 4 or 5 is better; no change is proposed.
+
+**Scenes per limit** (paired Landsat scenes 2017-2023, 201 in total): 1 day 100, 2 days 170, 3 days 201. Limits 4 and 5 cannot be counted: the pairing table was built with a window of 3 days (largest dt 2.99 d). The counts are lower bounds for a lowered limit, because the table holds only the winner per scene and a scene whose winner lies at 3 days might have another candidate within 1 day.
+
+**Which gaps occur.** Sentinel-2A and B together repeat every 5 days; Berlin lies in the overlap of relative orbits 022 and 065. Observed gaps are 5k (same orbit: 5, 10, 15), 5k + 2 and 5k + 3 (different orbits: 2, 3, 7, 8, 12, 13). Gaps of 1 and 4 days and gaps of 0 do not occur. The smallest gap is 2 days (3 pairs), 5 days within one orbit. So a is an extrapolation to 0 days from pairs at 2 days and more, and it is the mean of two kinds of difference: viewing geometry (different orbits) and atmospheric correction plus sun and vegetation drift (same orbit). The line cannot separate them; the two fits agree within their wide intervals.
+
+**Deviations.**
+- Reading: GDAL overview 4 (40 m, average), averaged to 100 m, instead of exact 10 x 10 means; mosaics were not downloaded whole. Against exact full-resolution means in a 10 x 10 km window, the median error of a single image's NDVI is 0.010 (95th percentile 0.037); the pair difference was 0.0203 decimated against 0.0221 exact, so a is probably about 8 % too low. NDVI is computed from the 100 m mean red and NIR.
+- A 100 m cell counts if all 100 pixels have flag 0 (no fill, cloud, shadow, cirrus, saturated, snow) in both images and lie inside the Berlin AOI (nearest resampling onto the mosaic grid). Edge pixels beyond whole cells (9 and 4 pixels) are dropped.
+- Minimum 5 000 common cells (my choice, 4 pairs left out). Interval: bootstrap over mosaics (pairs share mosaics), not over pairs.
+- The figure was made with matplotlib added only for one run (`uv run --with matplotlib`); the project has no matplotlib, and check.py writes no figure.
+
+**Caveats.** Mosaics are only the winners of the pairing (near a Landsat overpass, mostly clear), not all Sentinel-2 acquisitions. 90 pairs from 7 seasons are not independent; the intervals for b are wide and include 0. The median absolute difference is positive even without change, which is what a measures. The criterion is applied to the point estimates; the share of draws given above is extra information. Check on one pair: the clearest mosaic has NDVI 1st/50th/99th percentile -0.26 / 0.57 / 0.90, 2.8 % of cells below 0 (water), 29 % above 0.7 (dense vegetation), reflectance at most 0.59 (plausible). Numbers checked: line by hand and by numpy polyfit (equal), a second aggregation (medians per day), read against full resolution. Status: geprüft, except 4 and 5 day scene counts and the land-cover look (water, forest) by NDVI only, not against a land-cover map.

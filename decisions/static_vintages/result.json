@@ -1,0 +1,121 @@
+{
+  "cells_inside_berlin": 88215,
+  "min_inside_share": 0.95,
+  "imperviousness_2016_vs_2021": {
+    "n_cells": 88215,
+    "share_changed_over_limit": 0.039857167148444145,
+    "mean_abs_change": 2.246575117111206,
+    "mean_change": 0.43255001306533813,
+    "unit": "percentage points (0-100)",
+    "share_over_limit_pooled_10m_pixels": 0.09238954309996847
+  },
+  "buildings_2017_vs_2024": {
+    "cells_left_out_by_source_gap": 4309,
+    "coverage": {
+      "n_cells": 83906,
+      "share_changed_over_limit": 0.018496889376206707,
+      "mean_abs_change": 0.007501296061703559,
+      "mean_change": 0.004846993334436854,
+      "unit": "fraction of cell area (0.10 = 10 pp)"
+    },
+    "height_all_cells": {
+      "n_cells": 83906,
+      "share_changed_over_limit": 0.048899959478464,
+      "mean_abs_change": 0.8004345893859863,
+      "mean_change": 0.5113115906715393,
+      "unit": "m, 0 where no building"
+    },
+    "height_cells_with_buildings_in_both": {
+      "n_cells": 56331,
+      "share_changed_over_limit": 0.059824963164154726,
+      "mean_abs_change": 1.0214468240737915,
+      "mean_change": 0.623877227306366,
+      "unit": "m"
+    }
+  },
+  "imperviousness_where_building_coverage_unchanged_2pp": {
+    "n_cells": 77877,
+    "share_changed_over_limit": 0.027569115399925525,
+    "mean_abs_change": 1.8971840143203735,
+    "mean_change": 0.03743920847773552
+  },
+  "cell_means_2016_2021_2017_2024": {
+    "imperviousness_pct": [
+      34.615970611572266,
+      35.04852294921875
+    ],
+    "building_coverage": [
+      0.11652615987364662,
+      0.12137315320808345
+    ]
+  },
+  "vintages_that_exist": {
+    "buildings": [
+      "2017",
+      "2021",
+      "2022",
+      "2024"
+    ],
+    "imperviousness": [
+      2016,
+      2021
+    ],
+    "vegetation_height": [
+      "2020"
+    ],
+    "terrain": [
+      "2021"
+    ]
+  },
+  "vintage_used_by_scene_year": {
+    "2017": {
+      "scene": "LC08_L2SP_192023_20170526_02_T1",
+      "buildings": "2017",
+      "vegetation_height": "2020",
+      "imperviousness": "2016",
+      "terrain": "2021"
+    },
+    "2018": {
+      "scene": "LC08_L2SP_192023_20180513_02_T1",
+      "buildings": "2017",
+      "vegetation_height": "2020",
+      "imperviousness": "2016",
+      "terrain": "2021"
+    },
+    "2019": {
+      "scene": "LC08_L2SP_192023_20190601_02_T1",
+      "buildings": "2017",
+      "vegetation_height": "2020",
+      "imperviousness": "2016",
+      "terrain": "2021"
+    },
+    "2020": {
+      "scene": "LC08_L2SP_192023_20200603_02_T1",
+      "buildings": "2017",
+      "vegetation_height": "2020",
+      "imperviousness": "2021",
+      "terrain": "2021"
+    },
+    "2021": {
+      "scene": "LC08_L2SP_192023_20210505_02_T1",
+      "buildings": "2021",
+      "vegetation_height": "2020",
+      "imperviousness": "2021",
+      "terrain": "2021"
+    },
+    "2022": {
+      "scene": "LC08_L2SP_192023_20220508_02_T1",
+      "buildings": "2022",
+      "vegetation_height": "2020",
+      "imperviousness": "2021",
+      "terrain": "2021"
+    },
+    "2023": {
+      "scene": "LC08_L2SP_192023_20230511_02_T1",
+      "buildings": "2022",
+      "vegetation_height": "2020",
+      "imperviousness": "2021",
+      "terrain": "2021"
+    }
+  }
+}
