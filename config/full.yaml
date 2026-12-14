@@ -1,0 +1,171 @@
+# Full run. Every method value of the thesis, once, in the order of the chain.
+# A comment names the check in decisions/ behind a value where one exists.
+
+data: data                        # data root; the environment variable BLST_DATA overrides it
+offline: false                    # true: sources/ never touches the network
+
+grid:
+  crs: EPSG:25833
+  origin: [369190, 5838410]       # upper-left corner (x, y) shared by every grid and stage
+  fine_m: 10
+  cell_m: 100
+  block_m: 1000
+
+area:
+  # west, south, east, north: the Berlin bounding box (13.08-13.76 E, 52.34-52.68 N)
+  # snapped outwards to whole 1 km blocks of the grid, 47 x 39 km
+  bounds: [369190, 5799410, 416190, 5838410]
+
+period:
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  months: [5, 6, 7, 8, 9]
+  end: 2026-09-30                 # last acquisition date
+
+select:
+  landsat_collection: landsat-c2-l2
+  platforms: [landsat-8, landsat-9]
+  tier: T1
+  sentinel2_collection: sentinel-2-l2a
+  max_gap_days: 3                 # decisions/pairing_time_gap
+  gap_penalty: 0.1                # score = joint clear share - 0.1 * gap_days / 3
+  # no minimum clear share of a scene or a Sentinel-2 image: decisions/scene_min_clear
+
+landsat:
+  st_scale: 0.00341802            # Collection 2 Level-2 surface temperature, DN to K
+  st_offset: 149.0
+  mask_bits: [0, 1, 2, 3, 4, 5]   # QA_PIXEL fill, dilated cloud, cirrus, cloud, cloud shadow, snow; decisions/landsat_cloud_mask
+  buffer_bits: [1, 2, 3, 4]       # the buffer is measured from these
+  buffer_m: 300                   # Euclidean distance to the nearest 30 m pixel with a buffer bit; decisions/landsat_cloud_mask
+  valid_min_k: 150
+  valid_max_k: 400
+  # target: exact area mean of the 30 m pixels per 100 m cell (decisions/landsat_area_mean);
+  # two scenes of one overpass: their mean where both are valid (decisions/target_repeatability)
+
+sentinel2:                        # bands: channels.BANDS; B11 and B12 brought from 20 m to 10 m
+  reflectance_scale: 0.0001
+  baseline_offset: 1000           # DN subtracted from processing baseline 04.00 on
+  mask_classes: [0, 1, 3, 8, 9, 10, 11]   # SCL no data, saturated, cloud shadow, cloud medium/high, cirrus, snow; no buffer, decisions/s2_cloud_mask
+  shadow:                         # decisions/s2_cloud_mask, supplement rule (d)
+    cloud_heights_m: [250, 6000]  # cloud mask shifted away from the sun over this range
+    height_step_m: 250
+    nir_drop: 0.05                # masked: B08 anomaly this far below the scene's median anomaly outside the shifted mask
+    reference: yearly_median      # anomaly = B08 minus its per-pixel median over the clear acquisitions of the year
+    min_clear: 5                  # clear acquisitions of a pixel in the year for its median, else not tested
+    cloud_classes: [8, 9]         # SCL cloud medium/high probability: the mask that is shifted
+
+static:
+  canopy_threshold_m: 2.5         # vegetation strictly above counts as canopy
+  svf_radius_m: 100               # decisions/svf_radius
+  svf_directions: 16
+  horizon_radius_m: 200           # decisions/shadow_radius
+  horizon_directions: 36
+  lod1_min_overlap: 0.50          # buildings 2017: a 2021 unit stands on the LoD1-2017 footprints if they cover half its area
+  imperviousness_fill_m: 100      # codes 101/103 without a donor in their block: ring and nearest-block search
+  # Vintage of a layer for an acquisition: the latest not after it, else the earliest
+  # (decisions/static_vintages; blst.static.vintage.pick). Buildings 2017 are the 2021
+  # stock filtered to the 2017 footprints, with 2021 heights.
+  vintages:
+    buildings: [2017, 2021, 2022, 2024]
+    vegetation: [2020]
+    imperviousness: [2016, 2021]
+    terrain: [2021]
+    urban_structure: [2020, 2021, 2022, 2023, 2024]
+
+weather:                          # ERA5-Land, mean over Berlin, one value each per overpass
+  precip_hours: 48                # sum before the overpass; decisions/precipitation_window
+  radiation_mean_hours: 72        # mean before the overpass; decisions/weather_scalars
+  bounds: [369190, 5799410, 416190, 5838410]  # mean over the whole of Berlin, also in the demo
+
+describe:                         # thermal structure on the Landsat target of stages.comparison.train_years
+  min_cells: 30                   # valid cells per group and overpass
+  correlation: spearman           # per overpass, median over overpasses
+  features: [building_height, building_cover, vegetation_height, canopy_cover, imperviousness, svf, ndvi]
+
+patches:
+  cells: 16                       # 1.6 km, 160 x 160 pixels at 10 m, on multiples of 16 cells from the origin
+  min_valid_share: 0.95           # 244 of 256 cells, in every role
+  count_shares: [0.90, 0.95, 0.99]  # patches that would remain, reported only
+  block_positions: 4              # check blocks of 4 x 4 positions (6.4 km); decisions/holdout_block_size
+  folds: 5                        # fixed assignment, no draw, no buffer; decisions/fold_geometry
+
+model:
+  depth: 4
+  base_channels: 32
+  coarse_offset_k: 270            # coarse input channel = (K - 270) / 130, the fixed affine of the earlier runs
+  coarse_scale_k: 130
+
+# Training of the comparison and map runs. Development runs override single keys;
+# after the development this block holds the frozen state.
+training:
+  batch_size: 4
+  lr: 1.0e-3
+  weight_decay: 0.0
+  epochs: 40                      # final state after the last epoch, same length for all runs
+  warmup_epochs: 2                # then cosine to zero
+  precision: 16-mixed
+  smooth_coarse: false            # candidate 1: coarse input as a smooth field, blocks weighted by valid cells
+  shifted_windows: false          # candidate 2: windows shifted off the fixed positions, never into held-out blocks
+  ema: false                      # candidate 7: moving average of the weights, library default; the run keeps both
+
+stages:
+  development: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023], check_years: [2024]}
+  comparison: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], check_years: [2025], test_years: [2026]}
+  maps: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]}
+
+runs:
+  # Development: L1 and L4, candidates cumulative in fixed order, all hold out fold 0
+  # (point 3). Candidate 7 (ema) is a switch on the last pair, not a run of its own.
+  development:
+    - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0}
+    - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0}
+    - {name: development-l1-1-smooth, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true}}
+    - {name: development-l4-1-smooth, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true}}
+    - {name: development-l1-2-shifted, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
+    - {name: development-l4-2-shifted, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
+    - {name: development-l1-3-batch16, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
+    - {name: development-l4-3-batch16, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
+    - {name: development-l1-4-decay, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
+    - {name: development-l4-4-decay, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
+    - {name: development-l1-5-lr, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
+    - {name: development-l4-5-lr, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
+    - {name: development-l1-6-epochs80, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
+    - {name: development-l4-6-epochs80, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
+  # Comparison: every variant x every fold of patches.folds, seed = fold index (point 4);
+  # named comparison-<variant>-fold<k>
+  comparison:
+    variants: [l1, l2, l3, l4, l4_no_structure, l4_no_shadow]
+  # Map models: all positions, seeds 0, 1, 2 (point 18); maps-<variant>-seed<s>
+  maps:
+    variants: [l4, l1]
+    seeds: [0, 1, 2]
+
+reference:
+  coarse: {}                      # no refinement; with candidate 1 the same smooth field as the model
+  tsharp: {}                      # per overpass on the 1 km blocks; form after Agam 2007, p. 548, eq. 9
+  forest:
+    trees: 500                    # full depth
+    max_features_grid: [0.2, 0.33, 0.5, 1.0]  # share of inputs per split, chosen by out-of-bag error
+    cells: 500000                 # sample of training-year cells
+    variants: [l1, l4]            # every fold as the network: forest-<variant>-fold<k>
+
+evaluate:
+  min_cells: 2500                 # valid cells for an overpass day to count; decisions/eval_min_cells
+  bootstrap_draws: 10000          # paired, over overpass days, drawn within each check year
+  intervals: [0.95, 0.992]        # 0.992: six comparisons per area
+  min_difference_k: 0.01          # rule of adoption and of a counting difference
+  distance_classes_m: [500, 1600]  # distance to trained area: up to 500, up to 1600, beyond
+  seed: 0
+  jump_max_excess: 0.25           # candidate 1: steps at the 1 km lines at most 25 % above other cell borders (point 5)
+  shift_max_k: 0.01               # candidate 2: error on shifted windows at most this above fixed windows (point 5)
+
+maps:
+  min_valid_share: 0.55           # of the city for a day to count in the series; decisions/series_min_coverage
+  min_days: 2                     # per pixel and year; decisions/series_min_coverage
+  fit_min_days: 3                 # valid days of a 100 m cell to enter the joint day-level fit; decisions/series_min_coverage
+  extreme_share: 0.10             # warmest and coolest 10 %
+  batch_size: 16                  # tiles per pass through the network (memory only, no method value)
+
+reference_check:                  # stage 14, runs only if reference/scenes.csv exists
+  grid_m: 30                      # compared on the reference grid; the 10 m map is area-averaged there
+  local_window_m: 90              # fine pattern: deviation from the mean of this window
+  synthetic: false                # true: check a synthetic reference instead (demo only)

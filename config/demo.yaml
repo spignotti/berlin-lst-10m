@@ -1,0 +1,55 @@
+# Demo run: merged over full.yaml, holds only what differs. Same chain on four check blocks
+# of inner Berlin (Mitte, Kreuzberg, Friedrichshain, Neukoelln, Tempelhof), four years with
+# the role structure of the full run, tiny training.
+
+extends: full.yaml
+data: data-demo
+offline: true                     # reads the packed raw/ only; set false once to fill it
+
+area:
+  # The 2 x 2 check blocks [388390, 5812810, 401190, 5825610] (12.8 km square, 64 positions),
+  # widened to whole 1 km blocks: 6.4 km blocks and 1 km blocks share edges only every 32 km.
+  bounds: [388190, 5812410, 401190, 5826410]
+
+period:
+  years: [2023, 2024, 2025, 2026]
+  months: [6, 7]
+
+patches:
+  folds: 2
+
+training:
+  batch_size: 2
+  epochs: 2
+  warmup_epochs: 1
+  precision: 32-true              # CPU or MPS
+
+stages:
+  development: {train_years: [2023], check_years: [2024]}
+  comparison: {train_years: [2023, 2024], check_years: [2025], test_years: [2026]}
+  maps: {train_years: [2023, 2024]}
+
+runs:
+  development:
+    - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0}
+    - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0}
+    - {name: development-l1-1-candidates, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, ema: true}}
+    - {name: development-l4-1-candidates, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, ema: true}}
+  comparison:
+    variants: [l1, l4]
+  maps:
+    variants: [l4, l1]
+    seeds: [0, 1]
+
+reference:
+  forest:
+    trees: 20
+    max_features_grid: [0.33, 1.0]
+    cells: 5000
+
+evaluate:
+  min_cells: 500
+  bootstrap_draws: 1000
+
+reference_check:
+  synthetic: true                 # a synthetic reference on two demo days, results apart
