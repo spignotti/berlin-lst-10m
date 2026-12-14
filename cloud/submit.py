@@ -8,6 +8,7 @@ from the options or from BLST_PROJECT, BLST_REGION and BLST_BUCKET.
 """
 
 import hashlib
+import os
 import shlex
 import subprocess
 import tempfile
@@ -30,6 +31,9 @@ GPU_MACHINE = "g2-standard-8"  # one NVIDIA L4
 # A forest grows its trees on all cores, about 4 GB at peak: high-CPU N2, available for training
 # in every region with a quota of its own (Number of N2 CPUs for training).
 CPU_MACHINE = "n2-highcpu-32"
+
+# gcloud's download of a large file in slices can hang at the end (seen on macOS): one stream.
+os.environ.setdefault("CLOUDSDK_STORAGE_SLICED_OBJECT_DOWNLOAD_THRESHOLD", "0")
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 Project = Annotated[str | None, typer.Option(envvar="BLST_PROJECT", help="Project id.")]
