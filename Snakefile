@@ -49,9 +49,11 @@ rule all:
         report("evaluate"),
 
 
+# The development alone: its tables decide the frozen `training` block before the
+# comparison is trained.
 rule development:
     input:
-        predictions(DEV, cfg.stages.development.check_years),
+        report("evaluate-development"),
 
 
 rule test:
@@ -64,6 +66,11 @@ rule products:
         report("series"),
         report("map-checks"),
         report("reference-check") if REFERENCE_CHECK else [],
+
+
+# After a run: the stages, the values fixed by a check and what each stage counted.
+onsuccess:
+    shell(blst("overview"))
 
 
 # The whole chain in one go, for the demo run.
@@ -146,9 +153,17 @@ rule predict:
     shell: blst("predict {wildcards.name} {wildcards.year}")
 
 
-rule evaluate:
+rule evaluate_development:
     input:
         predictions(DEV, cfg.stages.development.check_years),
+        report("patches"),
+    output: report("evaluate-development")
+    shell: blst("evaluate --development")
+
+
+rule evaluate:
+    input:
+        report("evaluate-development"),
         predictions(COMPARISON + REFERENCE, CHECK),
         report("urban-structure"),
     output: report("evaluate")

@@ -61,9 +61,8 @@ static:
   horizon_directions: 36
   lod1_min_overlap: 0.50          # buildings 2017: a 2021 unit stands on the LoD1-2017 footprints if they cover half its area
   imperviousness_fill_m: 100      # codes 101/103 without a donor in their block: ring and nearest-block search
-  # Vintage of a layer for an acquisition: the latest not after it, else the earliest
-  # (decisions/static_vintages; blst.static.vintage.pick). Buildings 2017 are the 2021
-  # stock filtered to the 2017 footprints, with 2021 heights.
+  # vintage of a layer for an acquisition: the latest not after it, else the earliest (decisions/static_vintages)
+  # Buildings 2017 are the 2021 stock filtered to the 2017 footprints, with 2021 heights.
   vintages:
     buildings: [2017, 2021, 2022, 2024]
     vegetation: [2020]

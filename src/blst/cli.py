@@ -134,12 +134,18 @@ def predict(run: str, year: int, config: Configs = None, force: Force = False) -
 def evaluate(
     config: Configs = None,
     test: Annotated[bool, typer.Option("--test", help="Include the test years.")] = False,
+    development: Annotated[
+        bool, typer.Option("--development", help="The development stage alone.")
+    ] = False,
     force: Force = False,
 ) -> None:
-    """3.11 Evaluation tables and figures."""
+    """3.11 Evaluation tables."""
     from blst import evaluate as stage
 
-    stage.run(settings(config), test=test, force=force)
+    if development:
+        stage.run_development(settings(config), force=force)
+    else:
+        stage.run(settings(config), test=test, force=force)
 
 
 @app.command()
@@ -172,3 +178,16 @@ def reference_check(config: Configs = None, force: Force = False) -> None:
     from blst.maps import reference as stage
 
     stage.run(settings(config), force=force)
+
+
+@app.command()
+def overview(config: Configs = None) -> None:
+    """The chain at a glance: stages, values fixed by a check, what each stage counted."""
+    from blst import overview as chain
+
+    stages = [
+        (c.name or c.callback.__name__, c.callback.__doc__.strip())
+        for c in app.registered_commands
+        if c.callback is not overview
+    ]
+    chain.show(settings(config), stages)

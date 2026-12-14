@@ -80,8 +80,27 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
     }
 
 
+def save(out, tables: dict[str, pd.DataFrame]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    names = {"distance": "error_by_distance", "groups": "error_by_group", "moran": "morans_i"}
+    for key, table in tables.items():
+        table.to_csv(out / f"{names.get(key, key)}.csv", index=False, float_format="%.5g")
+
+
+def run_development(cfg: "Settings", force: bool = False) -> None:
+    """The development alone, before the comparison is trained: its result fixes `training`."""
+    if report.done(cfg, "evaluate-development", force):
+        return
+    tables = development.evaluate(cfg, pd.read_parquet(cfg.paths.positions))
+    save(cfg.paths.results, tables)
+    adopt = tables["development_adoption"]
+    adopted = dict(zip(adopt["step"], adopt["adopted"], strict=True))
+    counts = {"runs": len(tables["development_errors"]["run"].unique()), "adopted": adopted}
+    report.write(cfg, "evaluate-development", counts | {"results": str(cfg.paths.results)})
+
+
 def run(cfg: "Settings", test: bool = False, force: bool = False) -> None:
-    """Evaluate the comparison, the reference methods and (default run) the development."""
+    """Evaluate the comparison and the reference methods on the check years, or with the test."""
     stage = "evaluate-test" if test else "evaluate"
     if report.done(cfg, stage, force):
         return
@@ -116,17 +135,12 @@ def run(cfg: "Settings", test: bool = False, force: bool = False) -> None:
         "comparison_parts": pd.concat([parts, ref_parts]),
         "transfer": rule.transfer(days, variants, pairs, cfg),
     }
-    if not test:
-        tables |= development.evaluate(cfg, positions)
-    out.mkdir(parents=True, exist_ok=True)
-    names = {"distance": "error_by_distance", "groups": "error_by_group", "moran": "morans_i"}
-    for key, table in tables.items():
-        table.to_csv(out / f"{names.get(key, key)}.csv", index=False, float_format="%.5g")
+    save(out, tables)
     report.write(cfg, stage, counts(cfg, tables, years, rows) | {"results": str(out)})
 
 
 def counts(cfg, tables: dict, years: list[int], rows: pd.DataFrame) -> dict:
-    """Headline numbers of the stage: days and cells, MAE per method, verdicts, adoption."""
+    """Headline numbers of the stage: days and cells, MAE per method, verdicts."""
     mae, lv = tables["mae"], f"{cfg.evaluate.intervals[0]:g}"
     first = mae[(mae["method"] == mae["method"].iloc[0]) & (mae["area"] == "unseen")]
     overall = mae[mae["period"] == "all"]
@@ -139,7 +153,4 @@ def counts(cfg, tables: dict, years: list[int], rows: pd.DataFrame) -> dict:
         f"[{r[f'lo_{lv}']:+.3f}, {r[f'hi_{lv}']:+.3f}] {r['verdict']}"
         for _, r in rows.iterrows()
     }
-    if "development_adoption" in tables:
-        adopt = tables["development_adoption"]
-        out["development_adopted"] = dict(zip(adopt["step"], adopt["adopted"], strict=True))
     return out

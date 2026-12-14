@@ -9,17 +9,26 @@ repository is the chain that produces every number and map in it.
 ## Run
 
 ```bash
+./setup.sh demo
+```
+
+The script sets up the Python environment and starts the demo; `./setup.sh full` leads through
+the sources and the Google Cloud project of the full run. By hand:
+
+```bash
 uv sync
 uv run snakemake everything --configfile config/demo.yaml
 ```
 
 The demo runs the whole chain on a small part of Berlin with tiny settings, offline from the
 cache in `data-demo/raw/`. Its numbers mean nothing; it shows that every stage runs and what it
-writes. The full run uses `config/full.yaml` (the default) and has four targets:
+writes. A run ends with the chain at a glance: every stage, the values a check in `decisions/`
+fixed, and what the stage counted (`uv run blst overview` prints it again). The full run uses `config/full.yaml` (the default) and has four targets:
 
 | Target | What it produces |
 |---|---|
-| `snakemake` | data stages, development, comparison, evaluation of the check year |
+| `snakemake development` | data stages and the development stage with its tables |
+| `snakemake` | the same, the comparison and the evaluation of the check year |
 | `snakemake test` | the same evaluation with the test year added |
 | `snakemake products` | maps, time series, map checks, check against a fine reference |
 | `snakemake everything` | all of the above |
