@@ -47,7 +47,8 @@ def run(cfg: "Settings", force: bool = False) -> None:
         out = cfg.paths.results / f"reference_{synthetic.SENSOR}"
     scenes = read_scenes(cfg, table)
     done = out / "methods.csv"
-    if done.exists() and not force and set(pd.read_csv(done).scene) == {s.overpass for s in scenes}:
+    reported = done.exists() and cfg.paths.report("reference-check").exists()
+    if reported and not force and set(pd.read_csv(done).scene) == {s.overpass for s in scenes}:
         print(f"reference-check: {out} holds every scene, skipped (--force to recompute)")
         return
     berlin = landsat.berlin_mask(cfg, cfg.grid.cell_m)
