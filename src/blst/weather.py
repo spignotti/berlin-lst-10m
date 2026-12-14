@@ -1,0 +1,132 @@
+"""3.5 Five ERA5-Land values per overpass: overpasses, raw/ ERA5 -> weather.parquet.
+
+Each value is derived on the native 0.1 degree grid, interpolated bilinearly to the 100 m cells
+of the weather area (the whole of Berlin, also in the demo) and averaged over them.
+"""
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+import numpy as np
+import pandas as pd
+import xarray as xr
+from rasterio.warp import transform
+
+from blst import report
+from blst.paths import WEATHER_COLUMNS
+from blst.sources import era5
+
+if TYPE_CHECKING:
+    from blst.settings import Settings
+
+TIME = "valid_time"
+
+
+def overpass_hour(when: datetime) -> np.datetime64:
+    """The UTC hour nearest to an acquisition time (half past rounds up), timezone-naive."""
+    ts = pd.Timestamp(when)
+    ts = ts.tz_convert("UTC").tz_localize(None) if ts.tzinfo else ts
+    return np.datetime64((ts + pd.Timedelta(minutes=30)).floor("h"), "h")
+
+
+def join(months: list[xr.Dataset]) -> xr.Dataset:
+    """Hours of consecutive months as one dataset, joined whole before any differencing."""
+    return xr.concat(months, dim=TIME).sortby(TIME)
+
+
+def hourly(accumulated: xr.DataArray) -> xr.DataArray:
+    """Amounts per hour from ERA5-Land accumulations since 00 UTC; drops the first step.
+
+    The 01 UTC value is the first hour of its day; every other hour is the difference to the
+    hour before (00 UTC closes the previous day).
+    """
+    first_hour = accumulated[TIME].dt.hour[1:] == 1
+    return xr.where(first_hour, accumulated[1:], accumulated.diff(TIME))
+
+
+def derive(ds: xr.Dataset, hour: np.datetime64, precip_hours: int, mean_hours: int) -> dict:
+    """The five weather fields on the native grid for one overpass hour.
+
+    t2m (K), ssrd (W m-2, the hour ending at the overpass) and wind (m s-1) at the overpass,
+    precip_48h (mm, sum of the precip_hours before), ssrd_72h_mean (W m-2, mean of the
+    mean_hours before). Raises if the overpass hour or any hour of the window is missing.
+    """
+    hours = max(precip_hours, mean_hours)
+    if hour not in ds[TIME].values:
+        raise ValueError(f"ERA5 has no step at the overpass hour {hour}")
+    window = ds.sel({TIME: slice(hour - np.timedelta64(hours, "h"), hour)})
+    steps = np.diff(window[TIME].values.astype("datetime64[h]").astype(int))
+    if window.sizes[TIME] != hours + 1 or (steps != 1).any():
+        raise ValueError(f"ERA5 covers {window.sizes[TIME] - 1} of the {hours} hours before {hour}")
+    ssrd = hourly(window["ssrd"]) / 3600.0
+    precip = hourly(window["tp"]).clip(min=0) * 1000.0  # small negatives from differencing
+    now = window.sel({TIME: hour})
+    return {
+        "t2m": now["t2m"],
+        "ssrd": ssrd.sel({TIME: hour}),
+        "wind": np.hypot(now["u10"], now["v10"]),
+        "precip_48h": precip.isel({TIME: slice(-precip_hours, None)}).sum(TIME),
+        "ssrd_72h_mean": ssrd.isel({TIME: slice(-mean_hours, None)}).mean(TIME),
+    }
+
+
+def area_mean(cfg: "Settings", field: xr.DataArray) -> float:
+    """Mean of the field, bilinear at the centres of the 100 m cells of the weather area."""
+    west, south, east, north = cfg.weather.bounds
+    res = cfg.grid.cell_m
+    x, y = np.meshgrid(np.arange(west + res / 2, east, res), np.arange(south + res / 2, north, res))
+    lon, lat = transform(cfg.grid.crs, "EPSG:4326", x.ravel(), y.ravel())
+    points = {"latitude": xr.DataArray(lat, dims="p"), "longitude": xr.DataArray(lon, dims="p")}
+    values = field.sortby(["latitude", "longitude"]).interp(points).values
+    if np.isnan(values).all():
+        raise ValueError("ERA5 field has no value over the weather area")
+    return float(np.nanmean(values))
+
+
+def _open(cfg: "Settings", year: int, month: int) -> xr.Dataset:
+    ds = xr.open_dataset(era5.month(cfg, year, month))
+    ds = ds.rename({"time": TIME}) if "time" in ds.dims else ds
+    return ds[["t2m", "u10", "v10", "ssrd", "tp"]]
+
+
+def at(cfg: "Settings", when: datetime, months: dict) -> dict[str, float]:
+    """The five values at an acquisition time; months caches the opened ERA5 months."""
+    w = cfg.weather
+    hour = overpass_hour(when)
+    before = np.timedelta64(max(w.precip_hours, w.radiation_mean_hours), "h")
+    needed = sorted({(t.year, t.month) for t in pd.to_datetime([hour - before, hour])})
+    for key in needed:
+        if key not in months:
+            months[key] = _open(cfg, *key).load()
+    fields = derive(join([months[k] for k in needed]), hour, w.precip_hours, w.radiation_mean_hours)
+    return {k: area_mean(cfg, v) for k, v in fields.items()}
+
+
+def run(cfg: "Settings", force: bool = False) -> None:
+    """One row of WEATHER_COLUMNS per overpass."""
+    overpasses = pd.read_parquet(cfg.paths.overpasses)
+    if overpasses.empty:
+        raise ValueError(f"{cfg.paths.overpasses} has no overpass")
+    path = cfg.paths.weather
+    if path.exists() and not force:
+        done = pd.read_parquet(path)
+        if set(overpasses["overpass"]) <= set(done["overpass"]):
+            print(f"weather: {len(done)} overpasses exist")
+            return
+    months: dict[tuple[int, int], xr.Dataset] = {}
+    rows = []
+    for op in overpasses.sort_values("datetime_utc").itertuples():
+        rows.append({"overpass": op.overpass} | at(cfg, op.datetime_utc, months))
+        print(
+            f"{op.overpass} {overpass_hour(op.datetime_utc)}: "
+            + ", ".join(f"{k} {v:.4g}" for k, v in rows[-1].items() if k != "overpass")
+        )
+    table = pd.DataFrame(rows, columns=list(WEATHER_COLUMNS))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table.to_parquet(path, index=False)
+    counts = {"overpasses": len(table), "months": len(months)}
+    for name in WEATHER_COLUMNS[1:]:
+        counts[name] = {
+            k: round(float(getattr(table[name], k)()), 3) for k in ("min", "median", "max")
+        }
+    report.write(cfg, "weather", counts)
