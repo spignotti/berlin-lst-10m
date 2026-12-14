@@ -7,6 +7,7 @@ import pandas as pd
 import rasterio
 
 from blst import grid, report
+from blst.narrate import step
 from blst.patches import folds
 from blst.patches.index import NAMES, index_overpass, min_cells
 from blst.paths import INDEX_COLUMNS, POSITION_COLUMNS
@@ -30,7 +31,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         _write_valid(cfg, op, valid)
         rows += [{**r, "year": int(year)} for r in op_rows]
         lost += op_lost
-        print(f"patches: {op} {int(valid.sum())} valid cells, {len(op_rows)} positions with cells")
+        step(f"patches: {op} {int(valid.sum())} valid cells, {len(op_rows)} positions with cells")
     index = pd.DataFrame(rows)
     if index.empty:
         raise ValueError("no position has a valid cell in any overpass")

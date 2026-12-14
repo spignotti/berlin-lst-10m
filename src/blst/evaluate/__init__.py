@@ -11,6 +11,7 @@ import pandas as pd
 
 from blst import report
 from blst.evaluate import development, groups, merge, rule, spatial
+from blst.narrate import step
 from blst.patches import dataset
 
 if TYPE_CHECKING:
@@ -71,7 +72,7 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
         groups.by_group(cells, area[a][1], context["shares"], on[a]).assign(area=a)
         for a in rule.AREAS
     ]
-    print(f"  {method}: {len(names)} runs, {len(cells)} cells, {len(on['unseen'])} days count")
+    step(f"  {method}: {len(names)} runs, {len(cells)} cells, {len(on['unseen'])} days count")
     return {
         "days": days.assign(method=method),
         "distance": distance.assign(method=method),

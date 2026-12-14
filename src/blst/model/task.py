@@ -8,6 +8,7 @@ from torch import Tensor
 from torch.optim.lr_scheduler import LambdaLR
 
 from blst.model.unet import ResidualUNet
+from blst.narrate import step
 
 
 def pool(prediction: Tensor) -> Tensor:
@@ -77,8 +78,8 @@ class Task(L.LightningModule):
         row = {"epoch": self.current_epoch + 1, "lr": self._lr, "train_mae": mae["train"]}
         row |= {f"check_mae_{k}": mae.get(k, float("nan")) for k in ("known", "unseen")}
         self.curve.append(row)
-        checks = ", ".join(f"{k} {row[f'check_mae_{k}']:.3f}" for k in ("known", "unseen"))
-        print(f"epoch {row['epoch']}: lr {row['lr']:.2e}, train {row['train_mae']:.3f}, {checks} K")
+        checks = "".join(f", check {k} {mae[k]:.3f}" for k in self.checks if k in mae)
+        step(f"epoch {row['epoch']} of {self.epochs}: train {row['train_mae']:.3f}{checks} K")
 
     def configure_optimizers(self):
         optimizer = torch.optim.AdamW(

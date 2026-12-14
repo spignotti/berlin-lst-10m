@@ -19,6 +19,7 @@ from sklearn.ensemble import RandomForestRegressor
 
 from blst import grid, inputs
 from blst.channels import channels
+from blst.narrate import step
 from blst.patches import dataset
 from blst.reference import Method, Source
 
@@ -82,7 +83,7 @@ def choose(cfg: "Settings", name: str, run: "Run") -> None:
         if not count.all():
             raise ValueError(f"{name}: a cell is in the bag of every tree")
         oob[share] = round(float(np.abs(total / count - y).mean()), 4)
-        print(f"forest: {name} max_features {share}: out-of-bag MAE {oob[share]} K")
+        step(f"forest: {name} max_features {share}: out-of-bag MAE {oob[share]} K")
     best = min(oob, key=oob.get)
     config = {
         "variant": run.variant,
@@ -161,7 +162,7 @@ def sample(cfg: "Settings", run: "Run") -> pd.DataFrame:
         raise ValueError(f"{run.name}: no training cell")
     size = min(cfg.reference.forest.cells, total)
     if size < cfg.reference.forest.cells:
-        print(f"forest: only {total} training cells, all of them used")
+        step(f"forest: only {total} training cells, all of them used")
     take = np.sort(np.random.default_rng(run.fold).choice(total, size, replace=False))
     names, n = channels(run.variant), cfg.patches.cells
     ends = np.cumsum(table.valid_cells.to_numpy())

@@ -2,3 +2,5 @@
 # does not run on Apple silicon.
 scheduler: greedy
 cores: 1
+# The stages say what they do themselves; Snakemake's own record goes to .snakemake/log.
+quiet: all

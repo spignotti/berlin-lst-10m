@@ -20,6 +20,7 @@ from blst import grid, inputs, model
 from blst.channels import channels
 from blst.maps.checks import Lines, border_steps
 from blst.maps.infer import lattice
+from blst.narrate import step
 from blst.patches import dataset, folds
 
 if TYPE_CHECKING:
@@ -45,7 +46,7 @@ def run(cfg: "Settings", run_name: str, year: int, force: bool = False) -> None:
     path = cfg.paths.fine(run_name)
     old = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["year"])
     if (old["year"] == year).any() and not force:
-        print(f"fine: {run_name} {year} exists, skipped")
+        step(f"fine: {run_name} {year} exists, skipped")
         return
     spec = cfg.runs[run_name]
     table = dataset.patches(cfg, [year])
@@ -86,7 +87,7 @@ def run(cfg: "Settings", run_name: str, year: int, force: bool = False) -> None:
     row["shift_diff_k"] = row["mae_shifted_k"] - row["mae_fixed_k"]
     out = pd.concat([old[old["year"] != year], pd.DataFrame([row])], ignore_index=True)[list(row)]
     out.to_csv(path, index=False, float_format="%.6g")
-    print(
+    step(
         f"fine: {run_name} {year}: jump excess {row['jump_excess']:+.3f}, shifted - fixed "
         f"{row['shift_diff_k']:+.4f} K over {len(counted)} days"
     )

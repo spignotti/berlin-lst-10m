@@ -20,6 +20,7 @@ from rasterio.warp import reproject
 from scipy.ndimage import distance_transform_edt
 
 from blst import grid, report
+from blst.narrate import step
 from blst.sources import stac
 
 if TYPE_CHECKING:
@@ -228,7 +229,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             valid.append(int(np.isfinite(src.read(1)).sum()))
         share = valid[-1] / inside.sum()
         note = "" if r.overpass in todo else " (exists)"
-        print(f"{r.overpass}: {len(r.landsat_items)} scenes, valid {share:.1%}{note}")
+        step(f"{r.overpass}: {len(r.landsat_items)} scenes, valid {share:.1%}{note}")
     shares = np.array(valid) / inside.sum()
     scenes = overpasses.landsat_items.map(len)
     report.write(

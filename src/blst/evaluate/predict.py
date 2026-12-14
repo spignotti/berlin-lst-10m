@@ -8,6 +8,7 @@ import pandas as pd
 from blst import grid, inputs, model, report
 from blst.channels import channels
 from blst.evaluate import fine
+from blst.narrate import step
 from blst.patches import dataset, folds
 from blst.paths import PREDICTION_COLUMNS
 
@@ -20,7 +21,7 @@ def run(cfg: "Settings", run_name: str, year: int, force: bool = False) -> None:
     spec = cfg.runs[run_name]
     path = cfg.paths.predictions(run_name, year)
     if path.exists() and not force:
-        print(f"predict: {path} exists, skipped")
+        step(f"predict: {path} exists, skipped")
         return
     table = dataset.patches(cfg, [year])
     # Positions in a block without any training patch belong to no fold: neither known nor

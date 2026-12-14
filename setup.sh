@@ -59,9 +59,18 @@ if [[ $mode == demo ]]; then
     step "Demo run"
     echo "The plan, without computing anything:"
     echo "  uv run snakemake everything --configfile config/demo.yaml -n"
-    echo "The run (52 steps, about 15 minutes on a laptop with a GPU):"
+    echo "The run (53 steps, about 10 minutes on a laptop with a GPU). Every stage says what"
+    echo "it does, what it reads, which rule a check fixed, and what came out:"
     offer uv run snakemake everything --configfile config/demo.yaml
-    echo "Tables: data-demo/results/. What every stage counted: data-demo/reports/."
+
+    step "Tidy up"
+    echo "The run left about 3 GB of intermediate files in data-demo. The tables and the"
+    echo "reports of the stages (data-demo/results) are all the demo is for:"
+    if [[ -n $DEMO_DATA_URL ]]; then
+        offer uv run blst clean --config config/full.yaml --config config/demo.yaml --tables-only
+    else
+        offer uv run blst clean --config config/full.yaml --config config/demo.yaml --tables-only --keep-raw
+    fi
     exit 0
 fi
 

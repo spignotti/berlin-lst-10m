@@ -5,6 +5,7 @@
 import os
 import re
 
+from blst import narrate
 from blst.settings import load
 
 configfile: "config/full.yaml"
@@ -13,6 +14,7 @@ configfile: "config/full.yaml"
 # so the base file goes first and every file is passed once.
 CONFIGS = list(dict.fromkeys(os.path.abspath(f) for f in ["config/full.yaml", *workflow.overwrite_configfiles]))
 cfg = load(CONFIGS)
+narrate.banner(cfg)
 P = cfg.paths
 RUNS = cfg.runs.values()
 DEV = [r.name for r in RUNS if r.stage == "development"]
@@ -70,9 +72,9 @@ rule products:
         report("reference-check") if REFERENCE_CHECK else [],
 
 
-# After a run: the stages, the values fixed by a check and what each stage counted.
+# After a run: the errors of the methods and where the tables are.
 onsuccess:
-    shell(blst("overview"))
+    shell(blst("overview --result"))
 
 
 # The whole chain in one go, for the demo run.
@@ -123,7 +125,9 @@ rule urban_structure:
 
 
 rule describe:
-    input: report("landsat"), report("sentinel2"), report("static"), report("urban-structure")
+    input:
+        report("landsat"), report("sentinel2"), report("static"), report("urban-structure"),
+        report("patches"),
     output: report("describe")
     shell: blst("describe")
 

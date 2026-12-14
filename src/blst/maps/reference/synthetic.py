@@ -18,6 +18,7 @@ from affine import Affine
 from blst import grid
 from blst.maps import checks, infer
 from blst.maps.reference.compare import FEATURES, area_mean
+from blst.narrate import step
 from blst.paths import REFERENCE_SCENE_COLUMNS
 from blst.sources import stac
 
@@ -39,7 +40,7 @@ def write(cfg: "Settings", force: bool) -> None:
     folder = cfg.paths.reference_synthetic
     table = folder / "scenes.csv"
     if table.exists() and not force:
-        print(f"reference-check: {table} exists")
+        step(f"reference-check: {table} exists")
         return
     rng = np.random.default_rng(cfg.evaluate.seed)
     rows = []
@@ -57,7 +58,7 @@ def write(cfg: "Settings", force: bool) -> None:
             | {"datetime_utc": when.isoformat(), "sensor": SENSOR}
         )
         share = np.isfinite(values).mean()
-        print(f"reference-check: synthetic scene from {op.overpass}, {share:.1%} valid")
+        step(f"reference-check: synthetic scene from {op.overpass}, {share:.1%} valid")
     pd.DataFrame(rows, columns=list(REFERENCE_SCENE_COLUMNS)).to_csv(table, index=False)
 
 

@@ -33,6 +33,7 @@ from blst.maps.reference.scene import (
     read_scenes,
     reference_methods,
 )
+from blst.narrate import step
 
 if TYPE_CHECKING:
     from blst.settings import Settings
@@ -78,7 +79,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
                 rows[name] += part
         seconds = round(time.perf_counter() - start, 1)
         per_scene[scene.overpass] = {"comparisons": [c.name for c in cases], "seconds": seconds}
-        print(f"reference-check: {scene.overpass} {'+'.join(c.name for c in cases)}, {seconds} s")
+        step(f"reference-check: {scene.overpass} {'+'.join(c.name for c in cases)}, {seconds} s")
     out.mkdir(parents=True, exist_ok=True)
     for name, part in rows.items():
         pd.DataFrame(part).to_csv(out / f"{name}.csv", index=False, float_format="%.5g")

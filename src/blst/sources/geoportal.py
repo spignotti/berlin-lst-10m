@@ -24,6 +24,7 @@ from shapely import STRtree
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
+from blst.narrate import step
 from blst.sources.cache import fetch
 
 if TYPE_CHECKING:
@@ -159,7 +160,7 @@ def terrain(cfg: "Settings", vintage: int) -> Path:
                 block = np.full((rows.max() - r0 + 1, cols.max() - c0 + 1), np.nan, "float32")
                 block[rows - r0, cols - c0] = z
                 dst.write(block, 1, window=Window(c0, r0, block.shape[1], block.shape[0]))
-                print(f"  terrain tile {url.rsplit('/', 1)[-1]}")
+                step(f"  terrain tile {url.rsplit('/', 1)[-1]}")
 
     return fetch(cfg, f"geoportal/terrain_{vintage}.tif", download)
 
@@ -309,7 +310,7 @@ def _lod_tiles(cfg: "Settings", vintage: int) -> Iterator[bytes]:
             raise FileNotFoundError(f"{archive}: place the LoD archive of {vintage} there by hand")
         with zipfile.ZipFile(archive) as z:
             for name in sorted(n for n in z.namelist() if _intersects(n, bounds, 1000)):
-                print(f"  {name}")
+                step(f"  {name}")
                 yield z.read(name)
         return
     if vintage != max(cfg.static.vintages["buildings"]):
@@ -320,7 +321,7 @@ def _lod_tiles(cfg: "Settings", vintage: int) -> Iterator[bytes]:
             _download(url, archive)
             with zipfile.ZipFile(archive) as z:
                 for name in z.namelist():
-                    print(f"  {name}")
+                    step(f"  {name}")
                     yield z.read(name)
 
 

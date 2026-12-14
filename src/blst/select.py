@@ -18,6 +18,7 @@ import pandas as pd
 from rasterio.warp import transform
 
 from blst import grid, landsat, report, sentinel2
+from blst.narrate import step
 from blst.patches.folds import positions as patch_positions
 from blst.patches.index import min_cells
 from blst.paths import OVERPASS_COLUMNS, SENTINEL2_REFERENCE_COLUMNS, overpass_id
@@ -180,7 +181,7 @@ def pair(
             del clear_days[old]  # days out of reach of this and later overpasses
         if not candidates[(day, platform)]:
             dropped.append(name)
-            print(f"{name}: no Sentinel-2 acquisition within {gap} days, dropped")
+            step(f"{name}: no Sentinel-2 acquisition within {gap} days, dropped")
             continue
         valid = np.isfinite(landsat.overpass_target(cfg, items, inside[cfg.grid.cell_m]))
         for d in candidates[(day, platform)]:
@@ -189,7 +190,7 @@ def pair(
         options = {d: (times[d], clear_days[d]) for d in candidates[(day, platform)]}
         d, share, gap_days = partner(cfg, valid, when, options, inside[cfg.grid.fine_m])
         patches = possible_patches(cfg, valid, clear_days[d], positions)
-        print(
+        step(
             f"{name}: {len(items)} scenes, partner {d} ({gap_days:.1f} d), "
             f"joint clear {share:.1%}, possible patches {patches}"
         )

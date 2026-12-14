@@ -13,6 +13,7 @@ import rasterio
 from odc.geo.geobox import GeoBox
 
 from blst import grid, report
+from blst.narrate import step
 from blst.sources import geoportal
 from blst.static import buildings, horizon, imperviousness, svf, vegetation
 from blst.static.raster import crop, from_fine, profile, surface_geobox, write
@@ -72,7 +73,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     def todo(layers: tuple[str, ...], vintage: int) -> bool:
         missing = force or not all(paths.static(n, vintage).exists() for n in layers)
         if not missing:
-            print(f"{'/'.join(layers)} {vintage}: exists")
+            step(f"{'/'.join(layers)} {vintage}: exists")
         return missing
 
     def save(name: str, vintage: int, layer: np.ndarray) -> None:
@@ -103,7 +104,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             dsm = vegetation_dsm(vintage)
             path = paths.static("horizon_vegetation", vintage)
             counts[f"horizon_vegetation_{vintage}"] = write_horizon(cfg, path, dsm, area)
-            print(f"vegetation {vintage}: {time.perf_counter() - t0:.0f} s")
+            step(f"vegetation {vintage}: {time.perf_counter() - t0:.0f} s")
 
     for vintage in v["buildings"]:
         if todo(("building_height", "building_cover", "svf", "horizon_building"), vintage):
@@ -118,14 +119,14 @@ def run(cfg: "Settings", force: bool = False) -> None:
             path = paths.static("horizon_building", vintage)
             counts[f"horizon_building_{vintage}"] = write_horizon(cfg, path, building_dsm, area)
             counts[f"building_units_{vintage}"] = units
-            print(f"buildings {vintage}: {units} units, {time.perf_counter() - t0:.0f} s")
+            step(f"buildings {vintage}: {units} units, {time.perf_counter() - t0:.0f} s")
 
     for vintage in v["imperviousness"]:
         if todo(("imperviousness",), vintage):
             layer, filled = imperviousness.layer(cfg, vintage, area)
             write(paths.static("imperviousness", vintage), layer, area)
             counts[f"imperviousness_{vintage}"] = stats(layer) | filled
-            print(f"imperviousness {vintage}: written")
+            step(f"imperviousness {vintage}: written")
 
     counts["files"] = len(list((paths.root / "static").glob("*.tif")))
     report.write(cfg, "static", counts)

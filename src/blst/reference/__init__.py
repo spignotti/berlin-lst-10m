@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from blst import grid, inputs, report
+from blst.narrate import step
 from blst.patches import dataset, folds
 from blst.paths import PREDICTION_COLUMNS
 
@@ -47,7 +48,7 @@ def run(cfg: "Settings", name: str, year: int, force: bool = False) -> None:
         raise ValueError(f"{name!r} is not one of {cfg.reference_names}")
     path = cfg.paths.predictions(name, year)
     if path.exists() and not force:
-        print(f"reference: {path} exists, skipped")
+        step(f"reference: {path} exists, skipped")
         return
     start = time.perf_counter()
     method = {"coarse": coarse, "tsharp": tsharp}.get(name, forest).method(cfg, name, force)

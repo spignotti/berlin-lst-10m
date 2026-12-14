@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from blst.evaluate.merge import fold_of_cells, per_day, read_predictions
+from blst.narrate import step
 
 OWN_CRITERIA = ("smooth_coarse", "shifted_windows")  # candidates 1 and 2 (plan, point 5)
 
@@ -151,7 +152,7 @@ def evaluate(cfg, positions: pd.DataFrame) -> dict[str, pd.DataFrame]:
         e = run_errors(cfg, r, positions)
         errors += e
         final += final_state(cfg, r)
-        print(f"  {r.name}: " + ", ".join(f"{x['area']} {x['state']} {x['mae']:.3f} K" for x in e))
+        step(f"  {r.name}: " + ", ".join(f"{x['area']} {x['state']} {x['mae']:.3f} K" for x in e))
     errors = pd.DataFrame(errors)
     steps, adopt = adoption(errors, runs, cfg.evaluate.min_difference_k)
     adopt = join_fine(cfg, adopt, steps)

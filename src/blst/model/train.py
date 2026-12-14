@@ -1,5 +1,7 @@
 """3.9 Train one run: patches/ and inputs -> runs/<run>/."""
 
+import logging
+import math
 import os
 import time
 import warnings
@@ -17,6 +19,7 @@ from blst import report
 from blst.channels import channels
 from blst.model import build, save
 from blst.model.task import Task
+from blst.narrate import step
 from blst.patches import dataset, scaler
 from blst.paths import CURVE_COLUMNS
 
@@ -50,9 +53,11 @@ def run(cfg: "Settings", run_name: str, force: bool = False) -> None:
     t = spec.training
     folder = cfg.paths.run(run_name)
     if cfg.paths.model(run_name).exists() and not force:
-        print(f"train: {run_name} exists, skipped")
+        step(f"train: {run_name} exists, skipped")
         return
     warnings.filterwarnings("ignore", ".*does not have many workers.*")  # see `workers` below
+    warnings.filterwarnings("ignore", ".*no `val_dataloader`.*")  # map runs have no check
+    logging.getLogger("lightning.pytorch").setLevel(logging.ERROR)  # the device is in the report
     L.seed_everything(spec.seed, workers=True, verbose=False)
     norm = scaler.fit(cfg, spec)
     train_table, check_table = dataset.training(cfg, spec), dataset.checking(cfg, spec)
@@ -91,7 +96,7 @@ def run(cfg: "Settings", run_name: str, force: bool = False) -> None:
         enable_model_summary=False,
         num_sanity_val_steps=0,
     )
-    print(f"train: {run_name}, {len(train_table)} training and {len(check_table)} check patches")
+    step(f"{len(train_table)} training and {len(check_table)} check patches")
     start = time.time()
     trainer.fit(task, loader(train_table, t.shifted_windows, shuffle=True), check_loaders or None)
     seconds = time.time() - start
@@ -117,6 +122,10 @@ def run(cfg: "Settings", run_name: str, force: bool = False) -> None:
             "epochs": t.epochs,
             "seconds_per_epoch": round(seconds / t.epochs, 1),
             "device": str(trainer.strategy.root_device),
-            **{k: last[k] for k in ("train_mae", "check_mae_known", "check_mae_unseen")},
+            # None: the run has no check patches of this kind (map runs train on all years).
+            **{
+                k: None if math.isnan(last[k]) else last[k]
+                for k in ("train_mae", "check_mae_known", "check_mae_unseen")
+            },
         },
     )

@@ -16,6 +16,7 @@ from scipy.stats import spearmanr
 from blst import grid, report
 from blst.channels import BANDS, spectral_indices
 from blst.inputs import S2_NODATA, SOURCE
+from blst.narrate import step
 from blst.static.vintage import pick
 from blst.urban_structure import GROUPS
 
@@ -160,7 +161,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         features = {f: feature(cfg, f, op.overpass, op.year) for f in cfg.describe.features}
         for row in correlations(dev, features):
             rhos.append({"overpass": op.overpass, "year": op.year} | row)
-        print(f"{op.overpass}: {valid.sum()} valid cells, {len(groups)} group rows")
+        step(f"{op.overpass}: {valid.sum()} valid cells, {len(groups)} group rows")
     out.mkdir(parents=True, exist_ok=True)
     pd.concat(cells, ignore_index=True).to_parquet(paths["cells"], index=False)
     per_overpass = pd.DataFrame(groups)
@@ -190,5 +191,5 @@ def run(cfg: "Settings", force: bool = False) -> None:
         counts["folds"] = "written"
     else:
         counts["folds"] = f"skipped: {cfg.paths.positions} missing"
-        print(counts["folds"])
+        step(counts["folds"])
     report.write(cfg, "describe", counts)

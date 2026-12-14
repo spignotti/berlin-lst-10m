@@ -8,6 +8,7 @@ import pandas as pd
 import rioxarray
 
 from blst import grid, report
+from blst.narrate import step
 from blst.paths import HORIZON_LAYERS
 from blst.static.raster import write
 from blst.static.vintage import pick
@@ -51,7 +52,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     for op in overpasses.itertuples():
         path = cfg.paths.shadows(op.overpass)
         if path.exists() and not force:
-            print(f"{op.overpass}: exists")
+            step(f"{op.overpass}: exists")
             continue
         vintages = (pick(v["buildings"], op.year), pick(v["vegetation"], op.year))
         bands = []
@@ -62,7 +63,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         valid = bands[0] != NODATA
         shares.append([b[valid].mean() if valid.any() else np.nan for b in bands])
         written += 1
-        print(
+        step(
             f"{op.overpass}: sun {op.sun_azimuth:.1f}/{op.sun_elevation:.1f} deg, "
             f"shadow building {shares[-1][0]:.3f}, vegetation {shares[-1][1]:.3f}"
         )

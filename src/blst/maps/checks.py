@@ -19,6 +19,7 @@ import pandas as pd
 import rasterio
 
 from blst import grid, inputs, report
+from blst.narrate import step
 
 if TYPE_CHECKING:
     from blst.settings import Settings, Training
@@ -243,7 +244,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
                 | {"std": d[ok].std()}
                 | {f"p{q}": v for q, v in zip(PERCENTILES, p, strict=True)}
             )
-        print(f"map-checks: {op} {', '.join(maps)}")
+        step(f"map-checks: {op} {', '.join(maps)}")
     if not agree:
         raise ValueError("no map to check")
     tables = {

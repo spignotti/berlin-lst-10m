@@ -13,6 +13,7 @@ import yaml
 from blst import report
 from blst.channels import channels
 from blst.model.unet import ResidualUNet
+from blst.narrate import step
 from blst.patches.scaler import apply
 
 if TYPE_CHECKING:
@@ -87,5 +88,5 @@ def fetch(cfg: "Settings", force: bool = False) -> None:
             else:
                 shutil.copyfile(Path(source) / name / file, part)
             part.replace(target)
-        print(f"models: {name}")
+        step(f"models: {name}")
     report.write(cfg, "models", {"source": source, "runs": names})

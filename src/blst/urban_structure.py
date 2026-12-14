@@ -8,6 +8,7 @@ import pandas as pd
 import shapely
 
 from blst import grid, report
+from blst.narrate import step
 from blst.sources import geoportal
 from blst.static.buildings import cells
 
@@ -99,13 +100,13 @@ def run(cfg: "Settings", force: bool = False) -> None:
         no_type = blocks["typ"].isna()
         blocks = blocks[~no_type].assign(typ=lambda b: b["typ"].astype(int))
         if path.exists() and not force:
-            print(f"urban structure {vintage}: exists")
+            step(f"urban structure {vintage}: exists")
             table = pd.read_parquet(path)
         else:
             table = shares(cfg, blocks)
             path.parent.mkdir(parents=True, exist_ok=True)
             table.to_parquet(path, index=False)
-            print(f"urban structure {vintage}: {len(blocks)} blocks, {len(table)} cells")
+            step(f"urban structure {vintage}: {len(blocks)} blocks, {len(table)} cells")
         covered = table[list(GROUPS)].sum(axis=1)
         counts[str(vintage)] = {
             "blocks": len(blocks),

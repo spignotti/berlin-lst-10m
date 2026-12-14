@@ -13,6 +13,7 @@ import rasterio
 
 from blst import grid, inputs
 from blst.channels import BANDS
+from blst.narrate import step
 from blst.reference import Method, per_window
 
 if TYPE_CHECKING:
@@ -76,7 +77,7 @@ def regress(
         raise ValueError(f"{label}: {ok.sum()} blocks with valid cells, too few to fit")
     slope, a0 = np.polyfit(x[ok], coarse[ok], 1)
     residual = coarse - (a0 + slope * x)  # NaN for a block without a valid cell
-    print(f"tsharp: {label} a0 {a0:.2f} K, a1 {-slope:.2f} K on {ok.sum()} blocks")
+    step(f"tsharp: {label} a0 {a0:.2f} K, a1 {-slope:.2f} K on {ok.sum()} blocks")
     return float(a0), float(-slope), residual
 
 

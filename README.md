@@ -22,8 +22,13 @@ uv run snakemake everything --configfile config/demo.yaml
 
 The demo runs the whole chain on a small part of Berlin with tiny settings, offline from the
 cache in `data-demo/raw/`. Its numbers mean nothing; it shows that every stage runs and what it
-writes. A run ends with the chain at a glance: every stage, the values a check in `decisions/`
-fixed, and what the stage counted (`uv run blst overview` prints it again).
+writes. While it runs, every stage says what it does, what it reads, which rule a check in
+`decisions/` fixed and what came out; the run ends with the errors of the methods
+(`uv run blst overview` prints all of it again from the reports).
+
+A run keeps its downloads and intermediate files so that it can go on after an interruption.
+`uv run blst clean` deletes them once it is finished and keeps the products: the tables with
+the stages' reports, the maps and series, the map models (`--tables-only`: the tables alone).
 
 ### Maps of a year from the published models
 

@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from blst.channels import BY_NAME, transform
+from blst.narrate import step
 from blst.patches import folds
 from blst.patches.index import min_cells
 
@@ -42,7 +43,7 @@ def fit(cfg: "Settings", run: "Run") -> Scaler:
         mean = rows[f"sum_{name}"].sum() / n
         std = float(np.sqrt(max(rows[f"sumsq_{name}"].sum() / n - mean**2, 0.0)))
         if std <= 1e-6 * max(1.0, abs(mean)):  # constant in training (rounding aside)
-            print(f"scaler: {name} is constant over the training patches, only centred")
+            step(f"scaler: {name} is constant over the training patches, only centred")
             std = 1.0
         scaler[name] = (float(mean), std)
     return scaler

@@ -26,6 +26,7 @@ import rasterio
 from blst import grid, inputs, model, report
 from blst.channels import channels
 from blst.maps import checks
+from blst.narrate import step
 
 if TYPE_CHECKING:
     from blst.settings import Run, Settings, Training
@@ -166,9 +167,11 @@ def write(cfg: "Settings", path, bands: np.ndarray) -> None:
 def save_stability(cfg: "Settings", row: dict) -> None:
     """Replace the row of this model and overpass in results/maps/stability_overpasses.csv."""
     path = checks.folder(cfg) / "stability_overpasses.csv"
-    table = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=list(row))
-    keep = (table["model"] != row["model"]) | (table["overpass"] != row["overpass"])
-    table = pd.concat([table[keep], pd.DataFrame([row])], ignore_index=True)
+    table = pd.DataFrame([row])
+    if path.exists():
+        old = pd.read_csv(path)
+        keep = (old["model"] != row["model"]) | (old["overpass"] != row["overpass"])
+        table = pd.concat([old[keep], table], ignore_index=True)
     table.sort_values(["model", "overpass"]).to_csv(path, index=False, float_format="%.5g")
 
 
@@ -191,7 +194,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             valid = read_valid(cfg, op)
             if not valid.any():
                 empty.append(op)
-                print(f"maps: {variant} {op} has no valid cell, no map")
+                step(f"maps: {variant} {op} has no valid cell, no map")
                 continue
             seeds = predict_overpass(cfg, op, predictors, names, train, valid)
             year = int(overpasses.year[overpasses.overpass == op].iloc[0])
@@ -202,7 +205,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             write(cfg, cfg.paths.map(variant, op), np.stack([mean, spread]))
             seconds.append(time.time() - start)
             written += 1
-            print(f"maps: {variant} {op} {int(valid.sum())} cells, {seconds[-1]:.1f} s")
+            step(f"maps: {variant} {op} {int(valid.sum())} cells, {seconds[-1]:.1f} s")
         counts[variant] = {
             "seeds": [r.seed for r in runs],
             "shifted_tiles": train.shifted_windows,

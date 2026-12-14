@@ -1,4 +1,4 @@
-"""Print a stage's counts and write them to reports/<stage>.json."""
+"""A stage's counts in reports/<stage>.json: what it did, and the mark that it finished."""
 
 import json
 import os
@@ -6,6 +6,8 @@ import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+
+from blst import narrate
 
 if TYPE_CHECKING:
     from blst.settings import Settings
@@ -31,7 +33,7 @@ def done(cfg: "Settings", stage: str, force: bool) -> bool:
     """A stage with its report has finished: nothing to do unless forced."""
     if force or not cfg.paths.report(stage).exists():
         return False
-    print(f"[{stage}] exists, skipped (--force to recompute)")
+    narrate.step(f"{stage}: exists, skipped (--force to recompute)")
     return True
 
 
@@ -47,14 +49,11 @@ def fresh(cfg: "Settings", stage: str, force: bool) -> bool:
 
 
 def write(cfg: "Settings", stage: str, counts: dict[str, Any]) -> None:
-    """Print one line per count and store them with the code version and the time;
+    """Print what came out and store the counts with the code version and the time;
     Snakemake tracks the stage by this file."""
     path = cfg.paths.report(stage)
     path.parent.mkdir(parents=True, exist_ok=True)
     stamp = {"commit": commit(), "time": datetime.now(UTC).isoformat(timespec="seconds")}
     path.write_text(json.dumps(stamp | counts, indent=2, default=str) + "\n")
     path.with_suffix(".running").unlink(missing_ok=True)
-    print(f"[{stage}]")
-    for key, value in counts.items():
-        print(f"  {key}: {value}")
-    print(f"  -> {path}")
+    narrate.out(cfg, stage, counts)

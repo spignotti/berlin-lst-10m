@@ -27,6 +27,7 @@ from rasterio.windows import Window
 
 from blst import grid, landsat, report
 from blst.channels import BANDS
+from blst.narrate import step
 from blst.sources import stac
 
 if TYPE_CHECKING:
@@ -280,7 +281,7 @@ def write_year(
             "kept_only": reference_share(cfg, kept),
             "with_dropped": float(np.isfinite(median).mean()),
         }
-        print(
+        step(
             f"{len(days)} + {len(extra)} reference-only acquisition days, year median defined "
             f"on {shares['with_dropped']:.1%} (kept days alone {shares['kept_only']:.1%})"
         )
@@ -295,7 +296,7 @@ def write_year(
             has_reference = (np.isfinite(nir - median) & ~zone & inside).any()
             share = masked[inside].sum() / max(np.isfinite(nir)[inside].sum(), 1)
             removed.append(share if has_reference else np.nan)
-            print(
+            step(
                 f"{r.overpass}: S2 {r.s2_date}, shadow rule removed {share:.1%} of the clear pixels"
             )
     return removed, {k: round(v, 4) for k, v in shares.items()}
@@ -316,7 +317,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     removed, reference = [], {}
     for year, rows in overpasses.groupby("year"):
         todo = rows[[force or not cfg.paths.sentinel2(o).exists() for o in rows.overpass]]
-        print(f"{year}: {len(todo)} of {len(rows)} images to write")
+        step(f"{year}: {len(todo)} of {len(rows)} images to write")
         if not todo.empty:
             year_removed, reference[int(year)] = write_year(
                 cfg, rows, todo, extra[extra.year == year], inside

@@ -25,6 +25,7 @@ from blst import grid, inputs, landsat, select, sentinel2, weather
 from blst.channels import channels
 from blst.maps import checks, infer
 from blst.maps.reference.compare import area_mean, window_pixels
+from blst.narrate import step
 from blst.paths import REFERENCE_OVERPASS_COLUMNS, REFERENCE_SCENE_COLUMNS, WEATHER_COLUMNS
 from blst.reference import forest, tsharp
 from blst.sources import stac
@@ -150,7 +151,7 @@ def partner(cfg: "Settings", scene: Scene, cells: np.ndarray, inside: np.ndarray
     options = {d: (times[d], sentinel2.clear(cfg, sentinel2.donors(cfg, days[d])[2])) for d in near}
     day, share, gap_days = select.partner(cfg, np.isfinite(cells), scene.when, options, inside)
     azimuth, elevation = select.sun_position(scene.when, *select.area_centre(cfg))
-    print(f"{scene.overpass}: partner {day} ({gap_days:.1f} d), joint clear {share:.1%}")
+    step(f"{scene.overpass}: partner {day} ({gap_days:.1f} d), joint clear {share:.1%}")
     row = {"overpass": scene.overpass, "sensor": scene.sensor, "file": scene.file}
     row |= {"datetime_utc": pd.Timestamp(scene.when), "year": scene.when.year, "s2_date": day}
     row |= {"s2_items": sorted(it["id"] for it in days[day]), "gap_days": gap_days}

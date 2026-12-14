@@ -17,6 +17,7 @@ import rasterio
 
 from blst import grid, landsat, report
 from blst.describe import shares
+from blst.narrate import step
 from blst.static.vintage import pick
 from blst.urban_structure import GROUPS
 
@@ -175,7 +176,7 @@ def series(cfg: "Settings", model: str, overpasses: pd.DataFrame, inside: np.nda
         cool += cold
         weights = shares(cfg, pick(vintages, year))
         groups[f"deviation_{year}"] = by_group(dev, has, weights, f)
-        print(f"{model} {year}: {len(counted)} days, {has.sum()} pixels, cutoffs {cutoffs[year]}")
+        step(f"{model} {year}: {len(counted)} days, {has.sum()} pixels, cutoffs {cutoffs[year]}")
     if not years.any():
         raise ValueError(f"{model}: no year has a pixel with a yearly value")
 
@@ -220,7 +221,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         if done.exists() and not force:
             days = pd.read_csv(cfg.paths.results / "series" / f"{model}_day_levels.csv")
             counts[model] = {"skipped": "exists", "counted_days_per_year": day_counts(days)}
-            print(f"{model}: exists, skipped")
+            step(f"{model}: exists, skipped")
             continue
         counts[model] = series(cfg, model, overpasses, inside)
     report.write(cfg, "series", counts)

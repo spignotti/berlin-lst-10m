@@ -13,6 +13,7 @@ import xarray as xr
 from rasterio.warp import transform
 
 from blst import report
+from blst.narrate import step
 from blst.paths import WEATHER_COLUMNS
 from blst.sources import era5
 
@@ -114,7 +115,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     rows = []
     for op in overpasses.sort_values("datetime_utc").itertuples():
         rows.append({"overpass": op.overpass} | at(cfg, op.datetime_utc, months))
-        print(
+        step(
             f"{op.overpass} {overpass_hour(op.datetime_utc)}: "
             + ", ".join(f"{k} {v:.4g}" for k, v in rows[-1].items() if k != "overpass")
         )
