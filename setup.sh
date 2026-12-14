@@ -118,6 +118,11 @@ number=$(gcloud projects describe "$project" --format='value(projectNumber)')
 offer gcloud projects add-iam-policy-binding "$project" --condition=None \
     --member="serviceAccount:$number-compute@developer.gserviceaccount.com" \
     --role=roles/cloudbuild.builds.builder
+# The jobs read and write the bucket as Vertex AI's custom code account; a bucket with
+# folders needs the folder rights of this role. The account exists after the first job.
+offer gcloud storage buckets add-iam-policy-binding "gs://$bucket" \
+    --member="serviceAccount:service-$number@gcp-sa-aiplatform-cc.iam.gserviceaccount.com" \
+    --role=roles/storage.objectUser
 
 echo "Quota: a new project has no GPU for training. One run needs one NVIDIA L4, a random"
 echo "forest 32 N2 CPUs; the requests are decided by Google, often within hours."
