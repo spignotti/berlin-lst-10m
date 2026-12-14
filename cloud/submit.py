@@ -159,7 +159,11 @@ def job_spec(image: str, base: str, job: str, commands: list[str], pool: dict, s
     """CustomJobSpec of one job: one machine running cloud/job.sh on the mounted bucket."""
     args = [f"/gcs/{base.removeprefix('gs://')}", job, *commands]
     container = {"imageUri": image, "args": args}
-    container["env"] = [{"name": "BLST_COMMIT", "value": commit()}]  # no repository in the image
+    gpus = pool["machineSpec"].get("acceleratorCount", 0)  # job.sh stops if it sees fewer
+    container["env"] = [
+        {"name": "BLST_COMMIT", "value": commit()},  # no repository in the image
+        {"name": "BLST_GPUS", "value": str(gpus)},
+    ]
     return {
         "workerPoolSpecs": [pool | {"replicaCount": 1, "containerSpec": container}],
         "scheduling": {"strategy": "SPOT" if spot else "STANDARD"},

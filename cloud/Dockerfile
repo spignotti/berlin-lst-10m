@@ -22,5 +22,8 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 COPY config config
 COPY cloud/job.sh cloud/job.sh
 
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
+# Vertex AI mounts the GPU driver here; without the path torch sees no GPU.
+ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64 \
+    NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility
+ENV PATH=/app/.venv/bin:/usr/local/nvidia/bin:$PATH PYTHONUNBUFFERED=1
 ENTRYPOINT ["cloud/job.sh"]

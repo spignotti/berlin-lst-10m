@@ -18,6 +18,13 @@ if [[ -f $finished ]]; then
   exit 0
 fi
 
+# A run on a GPU machine that sees no GPU would train on the CPU for hours: stop instead.
+seen=$(python -c "import torch; print(torch.cuda.device_count())")
+echo "job: $seen of ${BLST_GPUS:-0} GPUs visible"
+if (( seen < ${BLST_GPUS:-0} )); then
+  exit 1
+fi
+
 # Random window reads on compressed rasters through the mount would be slow: copy first.
 export BLST_DATA=${TMPDIR:-/tmp}/blst-data
 mkdir -p "$BLST_DATA"
