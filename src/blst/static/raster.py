@@ -61,8 +61,10 @@ def write(path: Path, data: np.ndarray, gbox: GeoBox, nodata: float = np.nan) ->
     """One GeoTIFF (deflate, tiled) of a 2-D or band-first 3-D array on gbox."""
     bands = data[None] if data.ndim == 2 else data
     path.parent.mkdir(parents=True, exist_ok=True)
-    with rasterio.open(path, "w", **profile(gbox, bands.shape[0], bands.dtype, nodata)) as dst:
+    part = path.with_suffix(".part.tif")  # an interrupted stage must leave no half file
+    with rasterio.open(part, "w", **profile(gbox, bands.shape[0], bands.dtype, nodata)) as dst:
         dst.write(bands)
+    part.replace(path)
 
 
 def profile(gbox: GeoBox, count: int, dtype, nodata: float) -> dict:

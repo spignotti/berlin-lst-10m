@@ -83,8 +83,7 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
 def run(cfg: "Settings", test: bool = False, force: bool = False) -> None:
     """Evaluate the comparison, the reference methods and (default run) the development."""
     stage = "evaluate-test" if test else "evaluate"
-    if cfg.paths.report(stage).exists() and not force:
-        print(f"[{stage}] exists, skipped (--force to recompute)")
+    if report.done(cfg, stage, force):
         return
     comparison = cfg.stages.comparison
     years = comparison.check_years + (comparison.test_years if test else [])

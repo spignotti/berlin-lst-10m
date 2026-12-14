@@ -52,4 +52,4 @@ def run(cfg: "Settings", run_name: str, year: int, force: bool = False) -> None:
         counts[f"mae_{key}"] = round(float((out[key] - out.lst).abs().mean()), 4)
     report.write(cfg, f"predict-{run_name}-{year}", counts)
     if spec.stage == "development":  # the 10 m tests of candidates 1 and 2
-        fine.run(cfg, run_name, year, force=force)
+        fine.run(cfg, run_name, year, force=True)  # new predictions, so new tests

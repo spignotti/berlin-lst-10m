@@ -40,6 +40,9 @@ def shadow(horizon, azimuth: float, elevation: float) -> np.ndarray:
 
 def run(cfg: "Settings", force: bool = False) -> None:
     """Building and vegetation shadow of every overpass, from the horizon of its vintage."""
+    if report.done(cfg, "shadows", force):
+        return
+    force = report.fresh(cfg, "shadows", force)
     overpasses = pd.read_parquet(cfg.paths.overpasses)
     if overpasses.empty:
         raise ValueError(f"{cfg.paths.overpasses} has no overpass")

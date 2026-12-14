@@ -89,6 +89,9 @@ def shares(cfg: "Settings", blocks: gpd.GeoDataFrame) -> pd.DataFrame:
 
 def run(cfg: "Settings", force: bool = False) -> None:
     """One table per configured urban structure vintage."""
+    if report.done(cfg, "urban-structure", force):
+        return
+    force = report.fresh(cfg, "urban-structure", force)
     counts: dict = {}
     for vintage in cfg.static.vintages["urban_structure"]:
         path = cfg.paths.urban_structure(vintage)

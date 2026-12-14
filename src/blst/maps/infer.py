@@ -173,7 +173,10 @@ def save_stability(cfg: "Settings", row: dict) -> None:
 
 
 def run(cfg: "Settings", force: bool = False) -> None:
-    """Maps of every map model for every overpass of all years; existing maps are skipped."""
+    """Maps of every map model for every overpass of all years."""
+    if report.done(cfg, "maps", force):
+        return
+    force = report.fresh(cfg, "maps", force)
     overpasses = pd.read_parquet(cfg.paths.overpasses, columns=["overpass", "year"])
     if overpasses.empty:
         raise ValueError(f"{cfg.paths.overpasses} lists no overpass")

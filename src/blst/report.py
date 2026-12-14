@@ -27,6 +27,25 @@ def commit() -> str:
         return os.environ.get("BLST_COMMIT", "unknown")
 
 
+def done(cfg: "Settings", stage: str, force: bool) -> bool:
+    """A stage with its report has finished: nothing to do unless forced."""
+    if force or not cfg.paths.report(stage).exists():
+        return False
+    print(f"[{stage}] exists, skipped (--force to recompute)")
+    return True
+
+
+def fresh(cfg: "Settings", stage: str, force: bool) -> bool:
+    """Whether a stage of many files recomputes the files it finds. A stage that runs again
+    after it finished starts from nothing, so no file of an earlier state stays in place;
+    one that was interrupted keeps what it wrote. Marks the stage as running until write()."""
+    marker = cfg.paths.report(stage).with_suffix(".running")
+    interrupted = marker.exists()
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.touch()
+    return force or not interrupted
+
+
 def write(cfg: "Settings", stage: str, counts: dict[str, Any]) -> None:
     """Print one line per count and store them with the code version and the time;
     Snakemake tracks the stage by this file."""
@@ -34,6 +53,7 @@ def write(cfg: "Settings", stage: str, counts: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     stamp = {"commit": commit(), "time": datetime.now(UTC).isoformat(timespec="seconds")}
     path.write_text(json.dumps(stamp | counts, indent=2, default=str) + "\n")
+    path.with_suffix(".running").unlink(missing_ok=True)
     print(f"[{stage}]")
     for key, value in counts.items():
         print(f"  {key}: {value}")

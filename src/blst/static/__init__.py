@@ -48,16 +48,21 @@ def write_horizon(cfg: "Settings", path: Path, dsm: np.ndarray, area: GeoBox) ->
     radius = round(cfg.static.horizon_radius_m / cfg.grid.fine_m)
     total = np.zeros(area.shape, "float64")
     path.parent.mkdir(parents=True, exist_ok=True)
-    with rasterio.open(path, "w", **profile(area, n, "float32", np.nan)) as dst:
+    part = path.with_suffix(".part.tif")
+    with rasterio.open(part, "w", **profile(area, n, "float32", np.nan)) as dst:
         for i in range(n):
             band = crop(cfg, horizon.band(dsm, i * 360 / n, radius, cfg.grid.fine_m))
             dst.write(band, i + 1)
             total += band
+    part.replace(path)
     return stats(total / n)
 
 
 def run(cfg: "Settings", force: bool = False) -> None:
-    """Write every static layer of every configured vintage; skip complete vintages."""
+    """Write every static layer of every configured vintage."""
+    if report.done(cfg, "static", force):
+        return
+    force = report.fresh(cfg, "static", force)
     v, paths = cfg.static.vintages, cfg.paths
     surface, area = surface_geobox(cfg), grid.geobox(cfg, cfg.grid.fine_m)
     counts: dict = {"area_pixels": area.shape[0] * area.shape[1]}

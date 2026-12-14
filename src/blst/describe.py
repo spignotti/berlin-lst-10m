@@ -134,9 +134,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     """Write the describe tables for the comparison training years."""
     out = cfg.paths.results
     paths = {k: out / v for k, v in FILES.items()}
-    done = [cfg.paths.report("describe"), *(p for k, p in paths.items() if k != "folds")]
-    if not force and all(p.exists() for p in done):
-        print("describe: tables exist")
+    if report.done(cfg, "describe", force):
         return
     years = cfg.stages.comparison.train_years
     overpasses = pd.read_parquet(cfg.paths.overpasses)

@@ -200,8 +200,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     """All five checks over the maps of every overpass, one overpass at a time."""
     from blst.maps.infer import models, training, write  # infer imports this module
 
-    if cfg.paths.report("map-checks").exists() and not force:
-        print("[map-checks] exists, skipped (--force to recompute)")
+    if report.done(cfg, "map-checks", force):
         return
     runs = models(cfg)
     if len(runs) != 2:

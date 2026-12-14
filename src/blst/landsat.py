@@ -202,6 +202,9 @@ def items_by_id(cfg: "Settings", years: list[int]) -> dict[str, dict]:
 
 def run(cfg: "Settings", force: bool = False) -> None:
     """One 100 m LST image per overpass of overpasses.parquet."""
+    if report.done(cfg, "landsat", force):
+        return
+    force = report.fresh(cfg, "landsat", force)
     overpasses = pd.read_parquet(cfg.paths.overpasses)
     if overpasses.empty:
         raise ValueError(f"{cfg.paths.overpasses} has no overpass")

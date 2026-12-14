@@ -108,11 +108,8 @@ def run(cfg: "Settings", force: bool = False) -> None:
     if overpasses.empty:
         raise ValueError(f"{cfg.paths.overpasses} has no overpass")
     path = cfg.paths.weather
-    if path.exists() and cfg.paths.report("weather").exists() and not force:
-        done = pd.read_parquet(path)
-        if set(overpasses["overpass"]) <= set(done["overpass"]):
-            print(f"weather: {len(done)} overpasses exist")
-            return
+    if report.done(cfg, "weather", force):
+        return
     months: dict[tuple[int, int], xr.Dataset] = {}
     rows = []
     for op in overpasses.sort_values("datetime_utc").itertuples():

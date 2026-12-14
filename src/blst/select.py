@@ -226,8 +226,7 @@ def pair(
 def run(cfg: "Settings", force: bool = False) -> None:
     """Find the overpasses of every year and pair each with a Sentinel-2 acquisition day."""
     path = cfg.paths.overpasses
-    if path.exists() and cfg.paths.report("select").exists() and not force:
-        print(f"{path} exists; --force recomputes it")
+    if report.done(cfg, "select", force):
         return
     inside = {r: landsat.berlin_mask(cfg, r) for r in (cfg.grid.fine_m, cfg.grid.cell_m)}
     positions = patch_positions(cfg)

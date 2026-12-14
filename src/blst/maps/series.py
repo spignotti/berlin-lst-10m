@@ -206,6 +206,9 @@ def series(cfg: "Settings", model: str, overpasses: pd.DataFrame, inside: np.nda
 
 def run(cfg: "Settings", force: bool = False) -> None:
     """The series of every map model over the overpasses of the period."""
+    if report.done(cfg, "series", force):
+        return
+    force = report.fresh(cfg, "series", force)
     overpasses = pd.read_parquet(cfg.paths.overpasses)
     overpasses = overpasses[overpasses["year"].isin(cfg.period.years)].sort_values("overpass")
     if overpasses.empty:

@@ -303,6 +303,9 @@ def write_year(
 
 def run(cfg: "Settings", force: bool = False) -> None:
     """One 10 m six-band image per overpass of overpasses.parquet, year by year."""
+    if report.done(cfg, "sentinel2", force):
+        return
+    force = report.fresh(cfg, "sentinel2", force)
     if cfg.sentinel2.reflectance_scale != 1e-4:
         raise ValueError("sentinel2/<overpass>.tif stores reflectance x 10 000")
     overpasses = pd.read_parquet(cfg.paths.overpasses)

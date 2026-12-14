@@ -41,16 +41,14 @@ if TYPE_CHECKING:
 def run(cfg: "Settings", force: bool = False) -> None:
     """Both comparisons for every reference scene; tables under the results folder."""
     table, out = cfg.paths.reference_scenes, cfg.paths.results / "reference"
+    if report.done(cfg, "reference-check", force):
+        return
+    force = report.fresh(cfg, "reference-check", force)
     if cfg.reference_check.synthetic:
         synthetic.write(cfg, force)
         table = cfg.paths.reference_synthetic / "scenes.csv"
         out = cfg.paths.results / f"reference_{synthetic.SENSOR}"
     scenes = read_scenes(cfg, table)
-    done = out / "methods.csv"
-    reported = done.exists() and cfg.paths.report("reference-check").exists()
-    if reported and not force and set(pd.read_csv(done).scene) == {s.overpass for s in scenes}:
-        print(f"reference-check: {out} holds every scene, skipped (--force to recompute)")
-        return
     berlin = landsat.berlin_mask(cfg, cfg.grid.cell_m)
     cells = {s.overpass: measurement(cfg, s, berlin) for s in scenes}
     derived = prepare(cfg, scenes, cells, force)
