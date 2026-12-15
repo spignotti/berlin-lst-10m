@@ -1,4 +1,4 @@
-"""Stage 14 in the demo (reference_check.synthetic): a synthetic reference with a known pattern.
+"""The reference check of the demo (reference_check.synthetic): a synthetic reference.
 
 Never touches delivered data: the scenes go to reference/synthetic/ under the sensor name
 `synthetic`, their results to results/reference_synthetic/. A scene is the Landsat target of a

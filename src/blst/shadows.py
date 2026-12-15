@@ -64,8 +64,8 @@ def run(cfg: "Settings", force: bool = False) -> None:
         shares.append([b[valid].mean() if valid.any() else np.nan for b in bands])
         written += 1
         step(
-            f"{op.overpass}: sun {op.sun_azimuth:.1f}/{op.sun_elevation:.1f} deg, "
-            f"shadow building {shares[-1][0]:.3f}, vegetation {shares[-1][1]:.3f}"
+            f"{op.overpass}: sun {op.sun_elevation:.0f} deg above the horizon, in building "
+            f"shadow {shares[-1][0]:.1%}, in tree shadow {shares[-1][1]:.1%}"
         )
     counts = {"overpasses": len(overpasses), "written": written}
     if shares:

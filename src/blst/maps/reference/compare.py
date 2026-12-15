@@ -1,4 +1,4 @@
-"""Stage 14, the numbers: a 10 m field on the reference grid and its statistics against it.
+"""Reference check, the numbers: a 10 m field on the reference grid and its statistics against it.
 
 A field is brought to the reference grid as the exact area mean (NaN where any 10 m pixel under
 a reference pixel is invalid); the reference itself is never resampled. The fine pattern is the

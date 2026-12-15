@@ -1,4 +1,4 @@
-"""Stage 14, what a reference scene needs before it is compared.
+"""Reference check, what a reference scene needs before it is compared.
 
 Its raster and grid; the measurement on the 100 m cells (valid only where fully covered, inside
 Berlin, as the Landsat target), whose 1 km block means are the coarse input of comparison B;

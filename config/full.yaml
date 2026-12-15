@@ -84,7 +84,7 @@ patches:
   cells: 16                       # 1.6 km, 160 x 160 pixels at 10 m, on multiples of 16 cells from the origin
   min_valid_share: 0.95           # 244 of 256 cells, in every role
   count_shares: [0.90, 0.95, 0.99]  # patches that would remain, reported only
-  block_positions: 4              # check blocks of 4 x 4 positions (6.4 km); decisions/holdout_block_size
+  block_positions: 4              # check blocks of 4 x 4 positions (6.4 km); decisions/fold_geometry, range of likeness: decisions/holdout_block_size
   folds: 5                        # fixed assignment, no draw, no buffer; decisions/fold_geometry
 
 model:
@@ -113,7 +113,7 @@ stages:
 
 runs:
   # Development: L1 and L4, candidates cumulative in fixed order, all hold out fold 0
-  # (point 3). Candidate 7 (ema) is a switch on the last pair, not a run of its own.
+  #. Candidate 7 (ema) is a switch on the last pair, not a run of its own.
   development:
     - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0}
     - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0}
@@ -129,11 +129,11 @@ runs:
     - {name: development-l4-5-lr, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
     - {name: development-l1-6-epochs80, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
     - {name: development-l4-6-epochs80, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
-  # Comparison: every variant x every fold of patches.folds, seed = fold index (point 4);
+  # Comparison: every variant x every fold of patches.folds, seed = fold index;
   # named comparison-<variant>-fold<k>
   comparison:
     variants: [l1, l2, l3, l4, l4_no_structure, l4_no_shadow]
-  # Map models: all positions, seeds 0, 1, 2 (point 18); maps-<variant>-seed<s>
+  # Map models: all positions, seeds 0, 1, 2; maps-<variant>-seed<s>
   maps:
     variants: [l4, l1]
     seeds: [0, 1, 2]
@@ -154,8 +154,8 @@ evaluate:
   min_difference_k: 0.01          # rule of adoption and of a counting difference
   distance_classes_m: [500, 1600]  # distance to trained area: up to 500, up to 1600, beyond
   seed: 0
-  jump_max_excess: 0.25           # candidate 1: steps at the 1 km lines at most 25 % above other cell borders (point 5)
-  shift_max_k: 0.01               # candidate 2: error on shifted windows at most this above fixed windows (point 5)
+  jump_max_excess: 0.25           # candidate 1: steps at the 1 km lines at most 25 % above other cell borders
+  shift_max_k: 0.01               # candidate 2: error on shifted windows at most this above fixed windows
 
 maps:
   min_valid_share: 0.55           # of the city for a day to count in the series; decisions/series_min_coverage
@@ -164,7 +164,7 @@ maps:
   extreme_share: 0.10             # warmest and coolest 10 %
   batch_size: 16                  # tiles per pass through the network (memory only, no method value)
 
-reference_check:                  # stage 14, runs only if reference/scenes.csv exists
+reference_check:                  # runs only if reference/scenes.csv exists
   grid_m: 30                      # compared on the reference grid; the 10 m map is area-averaged there
   local_window_m: 90              # fine pattern: deviation from the mean of this window
   synthetic: false                # true: check a synthetic reference instead (demo only)

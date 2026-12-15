@@ -9,6 +9,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from typing import NoReturn
+from urllib.request import Request, urlopen
 
 import typer
 
@@ -19,7 +20,7 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 stage = typer.Typer()
 app.add_typer(stage, name="stage", hidden=True)
 
-DEMO, FULL = "config/demo.yaml", "config/full.yaml"
+DEMO, FULL, USE = "config/demo.yaml", "config/full.yaml", "config/use.yaml"
 # The parts of the full run: what it does, its Snakemake target, the stages whose runs
 # train in the cloud, the reports that mark it finished.
 PARTS = {
@@ -52,14 +53,27 @@ def stop(message: str) -> NoReturn:
     raise typer.Exit(1)
 
 
-def chain(config: str, target: str) -> None:
-    """Run the chain up to a target; the stages find their settings through BLST_CONFIG.
-    Snakemake's own log is muted (the stages say what they do; its record is in
-    .snakemake/log). greedy: the default scheduler ships a solver binary that does not run
-    on Apple silicon."""
-    command = [sys.executable, "-m", "snakemake", target]
-    command += ["--cores=1", "--scheduler=greedy", "--quiet=all"]
-    if subprocess.run(command, env=os.environ | {"BLST_CONFIG": config}).returncode:
+def use(config: str, year: int | None = None) -> Settings:
+    """Choose the settings of this command; the chain and its stages read the choice from
+    the environment."""
+    os.environ["BLST_CONFIG"] = config
+    if year:
+        os.environ["BLST_YEAR"] = str(year)
+    return load()
+
+
+def chain(target: str) -> None:
+    """Run the chain up to a target. Snakemake's own log is muted: the stages say what they
+    do. greedy: the default scheduler ships a solver binary that does not run on Apple
+    silicon."""
+    command = [sys.executable, "-m", "snakemake", "--cores=1", "--scheduler=greedy", "--quiet=all"]
+    try:
+        # A run that was stopped leaves its lock and half-written files behind.
+        subprocess.run([*command, "--unlock"], capture_output=True)
+        failed = subprocess.run([*command, "--rerun-incomplete", target]).returncode
+    except KeyboardInterrupt:
+        stop("\n\nStopped. The same command goes on where it stopped.")
+    if failed:
         stop("\nThe run stopped. The same command goes on where it stopped.")
 
 
@@ -88,14 +102,14 @@ def needs_weather_account() -> None:
 
 @app.command()
 def demo() -> None:
-    """The whole chain on a small part of Berlin, about ten minutes on a laptop."""
-    cfg = load([DEMO])
+    """The whole chain on a small part of Berlin, ten to fifteen minutes on a laptop."""
+    cfg = use(DEMO)
     if not cfg.paths.raw.exists():
         stop(f"{cfg.paths.raw} is missing: ./setup.sh fetches the demo data")
     if cfg.paths.report("tidy").exists():  # a finished run: this one starts from nothing
         shutil.rmtree(cfg.paths.results)
     narrate.banner(cfg)
-    chain(DEMO, "everything")
+    chain("everything")
     tidy(cfg)
     narrate.result(cfg)
 
@@ -103,19 +117,22 @@ def demo() -> None:
 @app.command()
 def maps() -> None:
     """Maps of one summer from the published models, without training."""
-    year = typer.prompt("Which summer (its September must be over)", type=int)
-    if date(year, 9, 30) >= date.today():
-        stop(f"the summer of {year} is not over")
-    config = f"config/year-{year}.yaml"
-    Path(config).write_text(
-        f"extends: use.yaml\ndata: data-{year}\nperiod:\n  years: [{year}]\n  end: {year}-09-30\n"
-    )
-    cfg = load([config])
+    first, last = load([FULL]).period.years[0], date.today().year
+    year = typer.prompt(f"Which summer ({first} or later, its September must be over)", type=int)
+    if not first <= year <= last or date(year, 9, 30) >= date.today():
+        stop(f"{year}: give a year from {first} on whose September is over")
+    cfg = use(USE, year)
     if cfg.paths.report("tidy").exists():
         stop(f"the maps of {year} are in {cfg.paths.root}/maps; delete the folder to start over")
+    source = str(cfg.models).rstrip("/")
+    run = next(r.name for r in cfg.runs.values() if r.stage == "maps")
+    try:
+        urlopen(Request(f"{source}/{run}/config.yaml", method="HEAD"), timeout=30)
+    except OSError:
+        stop(f"the trained models are not published yet ({source}): nothing was fetched")
     needs_weather_account()
     narrate.banner(cfg)
-    chain(config, "products")
+    chain("products")
     tidy(cfg)
     narrate.result(cfg)
 
@@ -123,7 +140,9 @@ def maps() -> None:
 @app.command()
 def full() -> None:
     """The run of the thesis, part by part: shows where it stands and asks before the next."""
-    cfg = load([FULL])
+    from blst.sources.geoportal import LOD_ARCHIVES
+
+    cfg = use(FULL)
     if cfg.paths.report("tidy").exists():
         print("  The run is finished and tidied.")
         return narrate.result(cfg)
@@ -131,48 +150,62 @@ def full() -> None:
     file = Path("cloud/env.sh")
     words = file.read_text().split() if file.exists() else []
     cloud = dict(w.split("=", 1) for w in words if "=" in w)
-    for name, (does, target, trained, marks) in PARTS.items():
-        if all(cfg.paths.report(m).exists() for m in marks):
-            print(f"  done   {name}")
-            continue
-        narrate.block("next", f"{name}: {does}")
-        if trained:
-            where = f"in the cloud project {cloud['BLST_PROJECT']}" if cloud else "on this machine"
-            narrate.block("", f"the runs train {where}")
-        if name == "comparison":
-            narrate.block(
-                "",
-                "it trains with the `training` block of config/full.yaml: set it first from "
-                f"{cfg.paths.results}/development_adoption.csv",
+    done = {n: all(cfg.paths.report(m).exists() for m in part[3]) for n, part in PARTS.items()}
+    name = next((n for n in PARTS if not done[n]), None)
+    print()
+    for n, part in PARTS.items():
+        narrate.block("done" if done[n] else "next" if n == name else "then", f"{n}: {part[0]}")
+    if cloud:
+        narrate.block("", f"training runs as jobs in the cloud project {cloud['BLST_PROJECT']}")
+    else:
+        narrate.block(
+            "", "no cloud project is set up (./setup.sh, choice 3): training runs on this machine"
+        )
+    if name is None:
+        tidy(cfg, ask=True)
+        return narrate.result(cfg)
+    _, target, trained, _ = PARTS[name]
+    if name == "data":
+        needs_weather_account()
+        archives = [a for v, a in LOD_ARCHIVES.items() if v in cfg.static.vintages["buildings"]]
+        if missing := [a for a in archives if not (cfg.paths.provided / a).exists()]:
+            stop(
+                f"missing in {cfg.paths.provided}: {', '.join(missing)} (README, Licence and data)"
             )
-        if not typer.confirm("  Start it?"):
-            return
-        if name == "data":
-            needs_weather_account()
-        if trained and cloud:
-            # Image, inputs up, one job per run (waits for them), results back.
-            jobs = ["submit", *(f"--stage={s}" for s in trained), "--watch=10"]
-            for step in (["image"], ["upload"], jobs, ["fetch"]):
-                command = [sys.executable, "cloud/submit.py", *step, "--yes"]
-                if subprocess.run(command, env=os.environ | cloud).returncode:
-                    stop("\nThe cloud step stopped. `uv run blst full` goes on where it stopped.")
-        chain(FULL, target)
-    tidy(cfg, ask=True)
-    narrate.result(cfg)
+    if name == "comparison":
+        narrate.block(
+            "",
+            "the comparison trains with the `training` block of config/full.yaml: set it "
+            f"first from {cfg.paths.results}/development_adoption.csv",
+        )
+    if not typer.confirm(f"\n  Start {name}?"):
+        return
+    if trained and cloud:
+        # Image, inputs up, one job per run (waits for them), results back.
+        jobs = ["submit", *(f"--stage={s}" for s in trained), "--watch=10"]
+        for step in (["image"], ["upload"], jobs, ["fetch"]):
+            command = [sys.executable, "cloud/submit.py", *step, "--yes"]
+            if subprocess.run(command, env=os.environ | cloud).returncode:
+                stop("\nThe cloud step stopped. `uv run blst full` goes on where it stopped.")
+    chain(target)
+    full()
 
 
 @app.command()
 def overview() -> None:
     """A finished run again: every stage with what it produced, and the result."""
-    runs = [load([f]) for f in sorted(Path("config").glob("*.yaml"))]
-    runs = [cfg for cfg in runs if cfg.paths.report("select").exists()]
+    choices = [(DEMO, None), (FULL, None)]
+    choices += [(USE, int(d.name[5:])) for d in sorted(Path().glob("data-[0-9][0-9][0-9][0-9]"))]
+    runs = [c for c in choices if use(*c).paths.report("select").exists()]
+    os.environ.pop("BLST_YEAR", None)
     if not runs:
         stop("no run yet: uv run blst demo")
     if len(runs) > 1:
-        for n, cfg in enumerate(runs, 1):
-            print(f"  {n}  {cfg.paths.root}")
-    n = typer.prompt("Which run", type=int, default=1) if len(runs) > 1 else 1
-    narrate.replay(runs[n - 1])
+        for n, choice in enumerate(runs, 1):
+            print(f"  {n}  {use(*choice).paths.root}")
+    cfg = use(*runs[typer.prompt("Which run", type=int, default=1) - 1 if len(runs) > 1 else 0])
+    narrate.banner(cfg)
+    narrate.replay(cfg)
 
 
 def begin(name: str, item: str = "") -> Settings:

@@ -1,4 +1,4 @@
-"""The two 10 m tests of the development (plan, point 5): one run, its check year -> fine.csv.
+"""The two 10 m tests of the development: one run, its check year -> fine.csv.
 
 Jump test (candidate 1, smooth coarse input): mean absolute step between neighbouring 10 m
 pixels of the prediction across the 1 km lines (block edges and lines through block centres)
@@ -88,8 +88,8 @@ def run(cfg: "Settings", run_name: str, year: int, force: bool = False) -> None:
     out = pd.concat([old[old["year"] != year], pd.DataFrame([row])], ignore_index=True)[list(row)]
     out.to_csv(path, index=False, float_format="%.6g")
     step(
-        f"fine: {run_name} {year}: jump excess {row['jump_excess']:+.3f}, shifted - fixed "
-        f"{row['shift_diff_k']:+.4f} K over {len(counted)} days"
+        f"{run_name} {year}: steps at the 1 km lines {row['jump_excess']:+.0%} above other cell "
+        f"borders, error on shifted windows {row['shift_diff_k']:+.4f} K above fixed ones"
     )
 
 

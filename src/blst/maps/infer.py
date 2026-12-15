@@ -120,7 +120,7 @@ def predict_overpass(
 ) -> np.ndarray:
     """(seeds, H, W) LST at 10 m of the area in K, NaN outside valid cells.
 
-    acquired and coarse as in inputs.compose (stage 14: a reference scene's pseudo-overpass).
+    acquired and coarse as in inputs.compose (reference check: a reference scene's pseudo-overpass).
 
     Tiles without a valid cell are skipped. That never thins out a written pixel: a pixel of
     a valid cell lies in one tile of each lattice, and both hold that cell.

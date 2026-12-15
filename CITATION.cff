@@ -3,7 +3,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 type: software
 title: "blst: Berlin land surface temperature at 10 m"
-abstract: "Residual U-Net that sharpens Landsat land surface temperature over Berlin from a 1 km prior to 10 m, with the data chain, training, evaluation and product code."
+abstract: "Residual U-Net that sharpens Landsat land surface temperature over Berlin from 100 m to 10 m (trained from 1 km to 100 m), with the data chain, training, evaluation and product code."
 authors:
   - family-names: "Pignotti"
     given-names: "Silas"

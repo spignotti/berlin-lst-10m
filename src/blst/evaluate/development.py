@@ -11,7 +11,7 @@ import pandas as pd
 from blst.evaluate.merge import fold_of_cells, per_day, read_predictions
 from blst.narrate import step
 
-OWN_CRITERIA = ("smooth_coarse", "shifted_windows")  # candidates 1 and 2 (plan, point 5)
+OWN_CRITERIA = ("smooth_coarse", "shifted_windows")  # candidates 1 and 2
 
 
 def run_errors(cfg, run, positions: pd.DataFrame) -> list[dict]:
@@ -115,7 +115,7 @@ def adoption(errors: pd.DataFrame, runs: list, min_diff: float):
 
 
 def join_fine(cfg, adopt: pd.DataFrame, steps: pd.DataFrame) -> pd.DataFrame:
-    """Fill the 10 m tests from runs/<run>/fine.csv and decide candidates 1 and 2 (point 5).
+    """Fill the 10 m tests from runs/<run>/fine.csv and decide candidates 1 and 2.
 
     Adopted if the error rises for neither variant and the test holds for every run of the
     step: jumps at the 1 km lines at most evaluate.jump_max_excess above other cell borders,

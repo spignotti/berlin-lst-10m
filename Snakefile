@@ -17,7 +17,7 @@ MAPS = [r.name for r in RUNS if r.stage == "maps"]
 TRAINED = DEV + COMPARISON + ([] if cfg.models else MAPS)
 REFERENCE = cfg.reference_names
 CHECK = cfg.stages.comparison.check_years
-# Stage 14 runs on delivered scenes, or in the demo on a synthetic reference it writes itself.
+# The reference check runs on delivered scenes, or in the demo on a synthetic reference it writes itself.
 REFERENCE_CHECK = cfg.reference_check.synthetic or P.reference_scenes.exists()
 TEST = cfg.stages.comparison.test_years
 

@@ -1,6 +1,6 @@
 # Use the trained map models: the data stages for the years below, then maps, series and
-# map checks, without any training. `blst maps` writes a file like this for the year it asks
-# for and runs it.
+# map checks, without any training. `blst maps` asks for the year and puts it in place of the
+# period below, with the data in data-<year>.
 
 extends: full.yaml
 data: data-use

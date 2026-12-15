@@ -210,6 +210,17 @@ Pairs above the threshold among the 22 channels in use are reported too; the
 measured Sentinel-2 bands are kept as measured, and whether a derived channel
 of such a pair stays is decided with the author.
 
+Supplement to `input_channels`, stated after its first result and before its
+own run. The first result: the vegetation index and the water index after
+McFeeters (green against near infrared) correlate at -0.97; by the criterion
+only the vegetation index stays. Question: does the modified water index
+(green against shortwave infrared, (B03 - B11) / (B03 + B11)), which the
+Berlin study of land surface temperature uses, carry information of its own?
+Same tiles, scenes and clear pixels as the first result. Criterion: it takes
+the place of the McFeeters index if its Pearson correlation with every other
+channel then in use stays below 0.95 in magnitude (median over scenes);
+otherwise no water index is used.
+
 ### s2_cloud_mask
 Question: does the Sentinel-2 scene classification leave cloud or cloud shadow
 in pixels it calls clear, how far around its mask, and does the projected
@@ -301,17 +312,6 @@ deciding nothing: the gain within each held-out year and with each year left
 out, the share of the gain that comes from the five days that reduce the
 squared error most, and the gain without those days (fixed predictions with
 its day interval, and refitted).
-
-Supplement to `input_channels`, stated after its first result and before its
-own run. The first result: the vegetation index and the water index after
-McFeeters (green against near infrared) correlate at -0.97; by the criterion
-only the vegetation index stays. Question: does the modified water index
-(green against shortwave infrared, (B03 - B11) / (B03 + B11)), which the
-Berlin study of land surface temperature uses, carry information of its own?
-Same tiles, scenes and clear pixels as the first result. Criterion: it takes
-the place of the McFeeters index if its Pearson correlation with every other
-channel then in use stays below 0.95 in magnitude (median over scenes);
-otherwise no water index is used.
 
 ### holdout_block_size
 

@@ -11,6 +11,8 @@ import textwrap
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, NamedTuple
 
+import yaml
+
 if TYPE_CHECKING:
     from blst.settings import Settings
 
@@ -46,8 +48,8 @@ STAGES = {
         "the 100 m grid of the thermal sensor: the target of the training",
         "Landsat Collection 2 Level 2 surface temperature and QA band of the kept overpasses",
         (
-            "{written} temperature grids, {berlin_cells} cells of 100 m each",
-            "cloud-free share per overpass: median {valid_share_median:.0%}, "
+            "{overpasses} temperature grids, {berlin_cells} cells of 100 m each",
+            "cloud-free share of the Landsat scene per overpass: median {valid_share_median:.0%}, "
             "lowest {valid_share_min:.0%}",
         ),
     ),
@@ -57,7 +59,7 @@ STAGES = {
         "and cloud shadow",
         "Sentinel-2 Level 2A bands and scene classification",
         (
-            "{written} images on 10 m from {acquisition_days} acquisition days",
+            "{overpasses} images on 10 m from {acquisition_days} acquisition days",
             "clear share per image: median {valid_share_median:.0%}, lowest {valid_share_min:.0%}",
         ),
     ),
@@ -84,7 +86,7 @@ STAGES = {
         "casts the shadow of buildings and trees for the sun position of each overpass",
         "horizon layers of the static stage, sun position at the overpass time",
         (
-            "{written} shadow maps",
+            "{overpasses} shadow maps",
             "mean share of the area in building shadow {mean_share_building:.1%}, "
             "in tree shadow {mean_share_vegetation:.1%}",
         ),
@@ -123,7 +125,7 @@ STAGES = {
         "network adds the detail it reads from the 10 m layers (variant l1: Sentinel-2 alone, "
         "l4: all layers). Development runs test "
         "training settings, comparison runs train one model per fold, map runs train on "
-        "all years",
+        "every block, with no fold held out",
         "patches, Sentinel-2, static layers, shadows, weather",
         (
             "{training_patches} patches, {epochs} epochs, {seconds_per_epoch} s each on {device}",
@@ -141,7 +143,7 @@ STAGES = {
     ),
     "reference": Stage(
         "the methods to beat",
-        "computes the same prediction with established methods: the coarse input unchanged, "
+        "computes the same prediction with established methods: the 1 km input not sharpened, "
         "TsHARP (a regression on vegetation) and a random forest on the same layers",
         "the same patches and layers as the network",
         ("error against Landsat {mae_pred:.2f} K on {cells} cells of {overpasses} overpasses",),
@@ -161,7 +163,7 @@ STAGES = {
         "compares the development runs on their check year; a candidate setting is adopted "
         "only if it lowers the error on unseen blocks",
         "predictions of the development runs",
-        ("{runs} runs compared; adopted: {adopted}",),
+        ("{runs} runs compared; candidate settings adopted: {adopted}",),
         (),
     ),
     "evaluate": Stage(
@@ -169,13 +171,21 @@ STAGES = {
         "measures every method against Landsat on the check year, separately for blocks "
         "seen in training and unseen blocks, with intervals from resampling days",
         "predictions of the comparison runs and the reference methods",
-        ("years {years}, {methods} methods, {n_days[all]} days count", "{comparisons}"),
+        (
+            "years {years}, {methods} methods; {n_days[all]} overpass days count, "
+            "{days_dropped[all]} dropped for too few valid cells",
+            "{comparisons}",
+        ),
     ),
     "evaluate-test": Stage(
         "the test year, opened once",
         "repeats the evaluation with the test year added",
         "predictions for the check and test years",
-        ("years {years}, {methods} methods, {n_days[all]} days count", "{comparisons}"),
+        (
+            "years {years}, {methods} methods; {n_days[all]} overpass days count, "
+            "{days_dropped[all]} dropped for too few valid cells",
+            "{comparisons}",
+        ),
         (),
     ),
     "maps": Stage(
@@ -190,7 +200,7 @@ STAGES = {
         "turns the maps into a season mean per pixel and year, as the deviation from the "
         "city's level of each day, and counts how persistently a place is hot or cool",
         "the maps and the urban structure groups",
-        ("tables per model in maps/<model>/series",),
+        ("season means per model with the maps, tables per model in results/series",),
         ("maps",),
     ),
     "map-checks": Stage(
@@ -233,15 +243,22 @@ def key_of(report: str) -> str:
     return max((k for k in STAGES if report == k or report.startswith(k + "-")), key=len)
 
 
-def decided(sections: tuple[str, ...]) -> list[str]:
-    """The lines of these sections of config/full.yaml that name a check in decisions/."""
-    lines, inside = [], False
+def decided(cfg: "Settings", sections: tuple[str, ...]) -> list[str]:
+    """The lines of these sections of config/full.yaml that name a check in decisions/, with
+    the value this run uses where its settings differ (the demo)."""
+    lines, section = [], ""
     for line in FULL.read_text().splitlines():
         if top := re.match(r"(\w+):", line):
-            inside = top[1] in sections
-        if inside and "decisions/" in line:
-            text = re.sub(r"\s+", " ", line.strip().lstrip("# "))
-            lines.append(re.sub(r":? # ", " · ", text).rstrip(";"))
+            section = top[1]
+        if section not in sections or "decisions/" not in line:
+            continue
+        text = re.sub(r"\s+", " ", line.strip().lstrip("# "))
+        if (pair := re.match(r"(\w+): (.+?) # ", text)) and line.startswith("  " + pair[1]):
+            used = getattr(getattr(cfg, section), pair[1])
+            full = yaml.safe_load(pair[2])
+            if used != full and json.dumps(used, default=str) != json.dumps(full, default=str):
+                text = text.replace(f": {pair[2]} #", f": {used} (full run: {pair[2]}) #", 1)
+        lines.append(re.sub(r":? # ", " · ", text).rstrip(";"))
     return lines
 
 
@@ -294,7 +311,7 @@ def header(cfg: "Settings", stage: str, item: str = "") -> None:
     block("does", s.does)
     block("reads", s.reads)
     sections = (stage.replace("-", "_"),) if s.sections is None else s.sections
-    for line in decided(sections):
+    for line in decided(cfg, sections):
         block("rule", line)
     if item:
         print(f"\n  {stage} · {item}")
@@ -304,8 +321,8 @@ class Plain(string.Formatter):
     """Numbers short, a table of values as `name value` pairs."""
 
     def format_field(self, value: Any, spec: str) -> str:
-        if value != value:
-            raise ValueError("not a number")
+        if value != value or value in ([], {}, None):
+            raise ValueError("nothing to say")
         if spec:
             return super().format_field(value, spec)
         if isinstance(value, dict):
@@ -366,10 +383,11 @@ def result(cfg: "Settings") -> None:
         note(
             "l1: the network with the Sentinel-2 bands alone; l4: with buildings, vegetation, "
             "sealing, shadow and weather as well; forest-l1, forest-l4: a random forest on the "
-            "same layers; tsharp: regression on vegetation; coarse: the 100 m input unchanged"
+            "same layers; tsharp: regression on vegetation; coarse: the 1 km input, not sharpened. "
+            "The networks and the methods all start from the scene coarsened to 1 km"
         )
         for name, text in counts["comparisons"].items():
-            print(f"  {name}: {text}")
+            print(f"  {name.replace('(known)', '(seen blocks)')}: {text}")
     elif cfg.models:
         print(f"  maps at 10 m, one per overpass: {cfg.paths.root / 'maps'}")
     else:

@@ -30,7 +30,7 @@ echo "  1  demo      the whole chain on a small part of Berlin, about 10 minutes
 echo "  2  maps      the maps of one summer from the published models, without training"
 echo "  3  full run  everything of the thesis, with training in the cloud"
 mode=
-while [[ $mode != [123] ]]; do read -r -p "[1/2/3] " mode; done
+while [[ $mode != [123] ]]; do read -r -p "Type 1, 2 or 3 and press Enter: " mode; done
 
 step "Python environment"
 if ! command -v uv >/dev/null; then
@@ -39,13 +39,17 @@ if ! command -v uv >/dev/null; then
     exit 1
 fi
 echo "uv installs Python $(cat .python-version) and the pinned packages of uv.lock into .venv/"
-offer uv sync
+if ! ask "Install it (uv sync)?"; then
+    echo "Nothing installed. Without the environment no command runs; start this script again."
+    exit 0
+fi
+uv sync
 uv run blst --help >/dev/null && echo "blst is ready."
 
 if [[ $mode == 1 ]]; then
     step "Demo data"
     if [[ -d data-demo/raw ]]; then
-        echo "data-demo/raw is there ($(du -sh data-demo/raw | cut -f1)): the demo runs offline."
+        echo "data-demo/raw is there ($(du -shL data-demo/raw | cut -f1)): the demo runs offline."
     elif [[ -n $DEMO_DATA_URL ]]; then
         echo "The demo reads a small package of the real sources (about 0.9 GB)."
         if ask "Download it to data-demo/raw?"; then
@@ -53,7 +57,9 @@ if [[ $mode == 1 ]]; then
             curl --fail --location "$DEMO_DATA_URL" | tar -xz -C data-demo
         fi
     else
-        echo "data-demo/raw is missing and the data release is not published yet."
+        echo "The demo data (0.9 GB, a small package of the real sources) is published with the"
+        echo "data release of the thesis, which is not out yet. Until then the author hands it"
+        echo "over on request; unpack it to data-demo/raw and start this script again."
         exit 1
     fi
 
@@ -86,7 +92,8 @@ if [[ $mode == 2 ]]; then
     step "Ready"
     echo "The models are fetched, nothing is trained; a GPU is used if there is one. The command"
     echo "asks for the year, fetches its sources and writes a map for every Landsat overpass with"
-    echo "a Sentinel-2 partner to data-<year>/maps. Start it with:"
+    echo "a Sentinel-2 partner to data-<year>/maps. The models are published with the thesis;"
+    echo "until then the command says so and stops. Start it with:"
     echo
     echo "  uv run blst maps"
     exit 0
@@ -100,7 +107,8 @@ done
 if ((${#missing[@]})); then
     echo "Missing in data/provided/: ${missing[*]}"
     echo "The earlier building models of Berlin are not on the geoportal; the Senate Department"
-    echo "for Urban Development, Building and Housing supplies them on request (README.md)."
+    echo "for Urban Development, Building and Housing supplies them on request (README.md,"
+    echo "Licence and data)."
 else
     echo "data/provided/ holds the three earlier building models."
 fi
@@ -125,6 +133,11 @@ if gcloud projects describe "$project" >/dev/null 2>&1; then
     echo "Project $project exists."
 else
     offer gcloud projects create "$project"
+    if ! gcloud projects describe "$project" >/dev/null 2>&1; then
+        echo "There is no project $project: nothing more to set up. Start this script again"
+        echo "when you want to create it."
+        exit 0
+    fi
 fi
 if [[ $(gcloud billing projects describe "$project" --format='value(billingEnabled)' 2>/dev/null) != True ]]; then
     echo "The project has no billing account yet. Your billing accounts:"

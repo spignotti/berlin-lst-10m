@@ -1,4 +1,4 @@
-"""Stage 14, maps against a fine reference: reference/, runs/, maps/, inputs -> results/reference/.
+"""Maps against a fine reference: reference/, runs/, maps/, inputs -> results/reference/.
 
 A reference scene (reference/scenes.csv; its raster in K on the provider's grid) is never
 resampled: every comparison is made on its grid (compare). Two comparisons per scene:

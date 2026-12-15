@@ -115,9 +115,11 @@ def run(cfg: "Settings", force: bool = False) -> None:
     rows = []
     for op in overpasses.sort_values("datetime_utc").itertuples():
         rows.append({"overpass": op.overpass} | at(cfg, op.datetime_utc, months))
+        w = rows[-1]
         step(
-            f"{op.overpass} {overpass_hour(op.datetime_utc)}: "
-            + ", ".join(f"{k} {v:.4g}" for k, v in rows[-1].items() if k != "overpass")
+            f"{op.overpass} {overpass_hour(op.datetime_utc)}: air {w['t2m']:.1f} K, radiation "
+            f"{w['ssrd']:.0f} W/m2, wind {w['wind']:.1f} m/s, rain of 48 h "
+            f"{w['precip_48h']:.1f} mm, mean radiation of 72 h {w['ssrd_72h_mean']:.0f} W/m2"
         )
     table = pd.DataFrame(rows, columns=list(WEATHER_COLUMNS))
     path.parent.mkdir(parents=True, exist_ok=True)

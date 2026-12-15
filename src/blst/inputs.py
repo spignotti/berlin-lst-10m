@@ -61,7 +61,7 @@ def compose(
     cells may be (rows, cols) for a rectangle. Cells outside the area are padded as invalid
     (NaN inputs, coarse input and target; valid False). smooth: the coarse input as the smooth
     field (training.smooth_coarse) instead of 1 km tiles. acquired and coarse replace the overpass
-    time and the Landsat image (stage 14): coarse is a 100 m LST image of the whole area (K,
+    time and the Landsat image (reference check): coarse is a 100 m LST image of the whole area (K,
     NaN invalid) from which target and coarse input are taken; the overpass is then a
     pseudo-overpass of a reference scene, its Sentinel-2 image and weather under reference/derived.
     """
@@ -171,7 +171,7 @@ def _planes(
 
 
 def _shadows_at(cfg: "Settings", when: datetime, window: RasterWindow) -> np.ndarray:
-    """Building and vegetation shadow at an arbitrary time (stage 14): blst.shadows.shadow."""
+    """Building and vegetation shadow at any time (reference check): blst.shadows.shadow."""
     from blst.select import area_centre, sun_position
     from blst.shadows import shadow
 

@@ -184,7 +184,7 @@ class Maps(Section):
 class ReferenceCheck(Section):
     grid_m: float
     local_window_m: float
-    synthetic: bool = False  # demo: write and check a synthetic reference (stage 14)
+    synthetic: bool = False  # demo: write and check a synthetic reference (reference check)
 
 
 class Settings(Section):
@@ -292,11 +292,15 @@ def read(file: str | Path) -> dict:
 
 def load(files: Iterable[str | Path] = ()) -> Settings:
     """Settings from YAML files, later files overriding earlier ones. Without files: the one
-    named by BLST_CONFIG (the commands of `blst` set it), else config/full.yaml."""
+    named by BLST_CONFIG (the commands of `blst` set it), else config/full.yaml. BLST_YEAR
+    replaces the period by that one summer."""
     files = list(files) or [os.environ.get("BLST_CONFIG", "config/full.yaml")]
     data: dict = {}
     for file in files:
         data = deep_merge(data, read(file))
+    if year := os.environ.get("BLST_YEAR"):  # `blst maps`: one summer, in its own data folder
+        period = data["period"] | {"years": [int(year)], "end": f"{year}-09-30"}
+        data |= {"data": f"data-{year}", "period": period}
     if root := os.environ.get("BLST_DATA"):
         data["data"] = root
     return Settings.model_validate(data)

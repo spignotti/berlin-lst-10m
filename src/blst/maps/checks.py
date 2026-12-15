@@ -1,4 +1,4 @@
-"""3.12 Map checks without a fine reference (point 10), descriptive, without thresholds.
+"""3.12 Map checks without a fine reference, descriptive, without thresholds.
 
 maps/, landsat/, inputs -> results/maps/*.csv (per model and year) and maps/difference.tif:
 1 agreement of the 10 x 10 mean of the map with the measurement at 100 m, beside the coarse
@@ -51,7 +51,7 @@ def expand(cells: np.ndarray, factor: int = 10) -> np.ndarray:
 def deviation(image: np.ndarray, factor: int = 10) -> np.ndarray:
     """Deviation of each 10 m pixel from the mean of its 100 m cell (last two axes).
 
-    factor: other blocks of factor x factor pixels as cells (stage 14 on the reference grid).
+    factor: other blocks of factor x factor pixels as cells (reference check: its own grid).
     """
     return image - expand(grid.block_mean(image, factor), factor)
 
