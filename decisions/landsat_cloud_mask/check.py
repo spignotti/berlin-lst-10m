@@ -85,12 +85,13 @@ def previous_mask(cfg, qa):
     return {0: passed, 2: passed & ~dilated}
 
 
-def one_scene(cfg, item):
-    """Cloud-free cell temperature, distance to cloud and the mask comparison of one scene."""
+def one_scene(cfg, item, berlin):
+    """Cloud-free cell temperature, distance to cloud and the mask comparison of one scene,
+    counted inside Berlin; a cloud outside the city counts for the distance."""
     kelvin, qa = landsat.read_scene(cfg, item)
-    free = ~L.any_cells(cfg, landsat.pixel_mask(cfg, kelvin, qa))
+    free = berlin & ~L.any_cells(cfg, landsat.pixel_mask(cfg, kelvin, qa))
     temp = np.where(free, L.to_cells(cfg, kelvin), np.nan)
-    prev = previous_mask(cfg, qa)
+    prev = {k: ok & berlin for k, ok in previous_mask(cfg, qa).items()}
     dilated_bit, cloud_bit = (L.any_cells(cfg, landsat.has_bits(qa, [b])) for b in (1, 3))
     stats = {
         f"prev_dilate{k}": [
@@ -108,7 +109,8 @@ def one_scene(cfg, item):
 def read_scenes(cfg):
     scenes = L.paired_scenes(cfg)
     print(f"{len(scenes)} scenes of the paired overpasses", flush=True)
-    results = [one_scene(cfg, item) for _, item in scenes]
+    berlin = L.berlin_cells(cfg)
+    results = [one_scene(cfg, item, berlin) for _, item in scenes]
     ids = [item["id"] for _, item in scenes]
     temp = np.stack([r[0] for r in results])  # scenes x rows x cols, NaN where not cloud-free
     dist = np.stack([r[1] for r in results])

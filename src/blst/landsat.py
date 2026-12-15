@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import rasterio
 from affine import Affine
+from odc.geo.geobox import GeoBox
 from rasterio.enums import Resampling
 from rasterio.warp import reproject
 from scipy.ndimage import distance_transform_edt
@@ -152,19 +153,24 @@ def merge(scenes: list[np.ndarray]) -> np.ndarray:
         return np.where(count > 0, total / count, np.nan).astype(np.float32)
 
 
-def berlin_mask(cfg: "Settings", res_m: int) -> np.ndarray:
-    """Pixels of the area at a grid resolution whose centre lies inside Berlin."""
+def inside_boundary(boundary: Path, box: GeoBox) -> np.ndarray:
+    """Pixels of a GeoBox whose centre lies inside the boundary."""
     import geopandas as gpd
     from rasterio.features import rasterize
 
-    from blst.sources import geoportal
-
-    shapes = gpd.read_file(geoportal.boundary(cfg)).to_crs(cfg.grid.crs).geometry
-    box = grid.geobox(cfg, res_m)
+    shapes = gpd.read_file(boundary).to_crs(str(box.crs)).geometry
     inside = rasterize(shapes, out_shape=tuple(box.shape), transform=box.transform, fill=0)
     if not inside.any():
         raise ValueError("the area does not overlap the Berlin boundary")
     return inside.astype(bool)
+
+
+def berlin_mask(cfg: "Settings", res_m: int) -> np.ndarray:
+    """Pixels of the area at a grid resolution whose centre lies inside Berlin: sources are
+    read for the whole box, every statistic counts these pixels only."""
+    from blst.sources import geoportal
+
+    return inside_boundary(geoportal.boundary(cfg), grid.geobox(cfg, res_m))
 
 
 def overpass_target(cfg: "Settings", items: list[dict], inside: np.ndarray) -> np.ndarray:

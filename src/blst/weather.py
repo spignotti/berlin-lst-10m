@@ -1,21 +1,25 @@
 """3.5 Five ERA5-Land values per overpass: overpasses, raw/ ERA5 -> weather.parquet.
 
 Each value is derived on the native 0.1 degree grid, interpolated bilinearly to the 100 m cells
-of the weather area (the whole of Berlin, also in the demo) and averaged over them.
+inside Berlin (the whole city, also in the demo) and averaged over them.
 """
 
 from datetime import datetime
+from functools import lru_cache
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
 import xarray as xr
+from affine import Affine
+from odc.geo.geobox import GeoBox
 from rasterio.warp import transform
 
-from blst import report
+from blst import landsat, report
 from blst.narrate import step
 from blst.paths import WEATHER_COLUMNS
-from blst.sources import era5
+from blst.sources import era5, geoportal
 
 if TYPE_CHECKING:
     from blst.settings import Settings
@@ -71,12 +75,20 @@ def derive(ds: xr.Dataset, hour: np.datetime64, precip_hours: int, mean_hours: i
     }
 
 
+@lru_cache
+def city_points(boundary: Path, bounds: tuple, res: int, crs: str) -> tuple[list, list]:
+    """Longitude and latitude of the centres of the cells of the bounds inside Berlin."""
+    west, south, east, north = bounds
+    shape = (round((north - south) / res), round((east - west) / res))
+    box = GeoBox(shape, Affine(res, 0, west, 0, -res, north), crs)
+    row, col = np.nonzero(landsat.inside_boundary(boundary, box))
+    return tuple(transform(crs, "EPSG:4326", west + (col + 0.5) * res, north - (row + 0.5) * res))
+
+
 def area_mean(cfg: "Settings", field: xr.DataArray) -> float:
-    """Mean of the field, bilinear at the centres of the 100 m cells of the weather area."""
-    west, south, east, north = cfg.weather.bounds
-    res = cfg.grid.cell_m
-    x, y = np.meshgrid(np.arange(west + res / 2, east, res), np.arange(south + res / 2, north, res))
-    lon, lat = transform(cfg.grid.crs, "EPSG:4326", x.ravel(), y.ravel())
+    """Mean of the field, bilinear at the centres of the 100 m cells inside Berlin."""
+    g = cfg.grid
+    lon, lat = city_points(geoportal.boundary(cfg), tuple(cfg.weather.bounds), g.cell_m, g.crs)
     points = {"latitude": xr.DataArray(lat, dims="p"), "longitude": xr.DataArray(lon, dims="p")}
     values = field.sortby(["latitude", "longitude"]).interp(points).values
     if np.isnan(values).all():

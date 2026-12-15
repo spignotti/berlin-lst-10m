@@ -26,7 +26,7 @@ Method
     pixel wins). A cell is eligible on the Landsat side when the pipeline's target
     of the scene has it valid (blst.landsat.scene_target: mask bits, 150 to 400 K,
     300 m buffer). The Sentinel-2 side of the eligibility is not judged. A patch
-    lies "in Berlin" when at least half of its cells lie at least half inside the
+    lies "in Berlin" when at least half of its cells have their centre inside the
     boundary.
 
 Criterion (fixed before the run)

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import rioxarray
 
-from blst import grid, report
+from blst import grid, landsat, report
 from blst.narrate import step
 from blst.paths import HORIZON_LAYERS
 from blst.static.raster import write
@@ -48,6 +48,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     if overpasses.empty:
         raise ValueError(f"{cfg.paths.overpasses} has no overpass")
     v, area = cfg.static.vintages, grid.geobox(cfg, cfg.grid.fine_m)
+    inside = landsat.berlin_mask(cfg, cfg.grid.fine_m)
     shares, written = [], 0
     for op in overpasses.itertuples():
         path = cfg.paths.shadows(op.overpass)
@@ -60,7 +61,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             horizon = rioxarray.open_rasterio(cfg.paths.static(layer, vintage), cache=False)
             bands.append(shadow(horizon, op.sun_azimuth, op.sun_elevation))
         write(path, np.stack(bands), area, nodata=NODATA)
-        valid = bands[0] != NODATA
+        valid = inside & (bands[0] != NODATA)
         shares.append([b[valid].mean() if valid.any() else np.nan for b in bands])
         written += 1
         step(

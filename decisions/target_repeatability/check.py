@@ -18,14 +18,15 @@ Method
     the exact area mean of the 30 m pixels on the 100 m grid; a cell is clear in a
     frame when none of the 30 m pixels that overlap it has a mask bit (fill,
     dilated cloud, cirrus, cloud, cloud shadow, snow) or lies outside 150 to 400 K,
-    and no pixel with a cloud bit lies within 300 m. On cells clear in both frames:
+    and no pixel with a cloud bit lies within 300 m. On cells inside Berlin clear in both
+    frames:
     the absolute difference of the temperature, and of the deviation from the mean
     of the clear cells of the 1 km block (blocks with at least 50 cells clear in
     both). Per day the median and the 95th percentile of the absolute difference and
     the mean signed difference (north minus south, row 023 minus row 024); then the
     median over days. Days with fewer than 100 such cells are left out of the
-    medians. Also per day the cells inside Berlin (at least half of the cell inside
-    the boundary) that are clear in both frames, only in the northern, only in the
+    medians. Also per day the cells inside Berlin (cell centre inside the
+    boundary) that are clear in both frames, only in the northern, only in the
     southern. Frame geometry from the STAC footprints (EPSG:25833): along-track
     extent of a footprint, distance of the two centres, overlap = extent minus
     distance, and the share of the area's grid inside both footprints.
@@ -132,7 +133,7 @@ def one_day(cfg, key, frames, shapes, berlin) -> dict:
     """Differences of the two frames of one day and the cells each frame alone keeps."""
     north, south = (landsat.scene_target(cfg, it).astype(np.float64) for it in frames)
     cn, cs = np.isfinite(north), np.isfinite(south)
-    both = cn & cs
+    both = cn & cs & berlin
     tn, ts = np.where(both, north, np.nan), np.where(both, south, np.nan)
     rn, rs = (
         _tree.block_residual(cfg, t, MIN_BLOCK_CELLS) for t in (tn, ts)
@@ -181,7 +182,7 @@ def summary(per_day: list[dict]) -> dict:
             for name in ("temperature", "block_residual")
         },
         "median_cells_per_day": {
-            "clear_in_both_all_grid": med(lambda d: d["temperature"]["n"]),
+            "clear_in_both": med(lambda d: d["temperature"]["n"]),
             **{k: med(lambda d, k=k: d[k]) for k in counts},
         },
         "total_berlin_cells": {k: int(sum(d[k] for d in per_day)) for k in counts},

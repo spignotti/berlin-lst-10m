@@ -12,7 +12,7 @@ import numpy as np
 import rasterio
 from odc.geo.geobox import GeoBox
 
-from blst import grid, report
+from blst import grid, landsat, report
 from blst.narrate import step
 from blst.sources import geoportal
 from blst.static import buildings, horizon, imperviousness, svf, vegetation
@@ -31,8 +31,9 @@ def terrain(cfg: "Settings", vintage: int, gbox: GeoBox) -> np.ndarray:
     return mean
 
 
-def stats(a: np.ndarray) -> dict:
-    """Min, median, max and NaN share of a layer, for the report."""
+def stats(a: np.ndarray, inside: np.ndarray) -> dict:
+    """Min, median, max and NaN share of a layer inside Berlin, for the report."""
+    a = a[inside]
     finite = a[np.isfinite(a)]
     q = np.percentile(finite, [0, 50, 100]) if finite.size else [np.nan] * 3
     return {
@@ -43,7 +44,9 @@ def stats(a: np.ndarray) -> dict:
     }
 
 
-def write_horizon(cfg: "Settings", path: Path, dsm: np.ndarray, area: GeoBox) -> dict:
+def write_horizon(
+    cfg: "Settings", path: Path, dsm: np.ndarray, area: GeoBox, inside: np.ndarray
+) -> dict:
     """Write the horizon of a surface model band by band; stats of the mean over directions."""
     n = cfg.static.horizon_directions
     radius = round(cfg.static.horizon_radius_m / cfg.grid.fine_m)
@@ -56,7 +59,7 @@ def write_horizon(cfg: "Settings", path: Path, dsm: np.ndarray, area: GeoBox) ->
             dst.write(band, i + 1)
             total += band
     part.replace(path)
-    return stats(total / n)
+    return stats(total / n, inside)
 
 
 def run(cfg: "Settings", force: bool = False) -> None:
@@ -66,6 +69,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     force = report.fresh(cfg, "static", force)
     v, paths = cfg.static.vintages, cfg.paths
     surface, area = surface_geobox(cfg), grid.geobox(cfg, cfg.grid.fine_m)
+    inside = landsat.berlin_mask(cfg, cfg.grid.fine_m)
     counts: dict = {"area_pixels": area.shape[0] * area.shape[1]}
     terrains: dict[int, np.ndarray] = {}
     vegetation_dsms: dict[int, np.ndarray] = {}
@@ -78,13 +82,13 @@ def run(cfg: "Settings", force: bool = False) -> None:
 
     def save(name: str, vintage: int, layer: np.ndarray) -> None:
         write(paths.static(name, vintage), crop(cfg, layer), area)
-        counts[f"{name}_{vintage}"] = stats(crop(cfg, layer))
+        counts[f"{name}_{vintage}"] = stats(crop(cfg, layer), inside)
 
     def terrain_for(vintage: int) -> np.ndarray:
         t = pick(v["terrain"], vintage)
         if t not in terrains:
             terrains[t] = terrain(cfg, t, surface)
-            counts[f"terrain_{t}"] = stats(crop(cfg, terrains[t]))
+            counts[f"terrain_{t}"] = stats(crop(cfg, terrains[t]), inside)
         return terrains[t]
 
     def vegetation_dsm(vintage: int) -> np.ndarray:
@@ -103,7 +107,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
             t0 = time.perf_counter()
             dsm = vegetation_dsm(vintage)
             path = paths.static("horizon_vegetation", vintage)
-            counts[f"horizon_vegetation_{vintage}"] = write_horizon(cfg, path, dsm, area)
+            counts[f"horizon_vegetation_{vintage}"] = write_horizon(cfg, path, dsm, area, inside)
             step(f"vegetation {vintage}: {time.perf_counter() - t0:.0f} s")
 
     for vintage in v["buildings"]:
@@ -117,7 +121,9 @@ def run(cfg: "Settings", force: bool = False) -> None:
             save("building_cover", vintage, cover)
             save("svf", vintage, svf.svf(cfg, combined))
             path = paths.static("horizon_building", vintage)
-            counts[f"horizon_building_{vintage}"] = write_horizon(cfg, path, building_dsm, area)
+            counts[f"horizon_building_{vintage}"] = write_horizon(
+                cfg, path, building_dsm, area, inside
+            )
             counts[f"building_units_{vintage}"] = units
             step(f"buildings {vintage}: {units} units, {time.perf_counter() - t0:.0f} s")
 
@@ -125,7 +131,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         if todo(("imperviousness",), vintage):
             layer, filled = imperviousness.layer(cfg, vintage, area)
             write(paths.static("imperviousness", vintage), layer, area)
-            counts[f"imperviousness_{vintage}"] = stats(layer) | filled
+            counts[f"imperviousness_{vintage}"] = stats(layer, inside) | filled
             step(f"imperviousness {vintage}: written")
 
     counts["files"] = len(list((paths.root / "static").glob("*.tif")))

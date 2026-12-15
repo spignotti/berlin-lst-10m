@@ -73,7 +73,5 @@ def nearest(cfg: "Settings", values: np.ndarray, res_m: int) -> np.ndarray:
 
 
 def berlin_cells(cfg: "Settings") -> np.ndarray:
-    """100 m cells of which at least half of the 10 m pixels lie inside Berlin."""
-    factor = cfg.grid.cell_m // cfg.grid.fine_m
-    inside = landsat.berlin_mask(cfg, cfg.grid.fine_m).astype(np.float64)
-    return grid.block_mean(inside, factor) >= 0.5
+    """100 m cells whose centre lies inside Berlin, the cells of the pipeline's target."""
+    return landsat.berlin_mask(cfg, cfg.grid.cell_m)

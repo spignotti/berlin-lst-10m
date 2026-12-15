@@ -64,11 +64,11 @@ def exact_area_mean(cfg, values: np.ndarray) -> np.ndarray:
     return (wy @ values @ wx.T) / (wy @ np.ones(shape) @ wx.T)
 
 
-def one_scene(cfg, item) -> dict:
-    """Absolute differences to the area mean on the valid cells of one scene."""
+def one_scene(cfg, item, berlin: np.ndarray) -> dict:
+    """Absolute differences to the area mean on the valid cells of one scene inside Berlin."""
     kelvin, _ = landsat.read_scene(cfg, item)
     area = landsat.scene_target(cfg, item).astype(np.float64)
-    ok = np.isfinite(area)
+    ok = np.isfinite(area) & berlin
     out = {"n_cells": int(ok.sum())}
     if not ok.any():
         return out
@@ -100,7 +100,8 @@ def over_scenes(per_scene: dict, name: str) -> dict:
 def main():
     cfg, out = _tree.setup(__file__, __doc__)
     scenes = L.paired_scenes(cfg)
-    res = {item["id"]: one_scene(cfg, item) for _, item in scenes}
+    berlin = L.berlin_cells(cfg)
+    res = {item["id"]: one_scene(cfg, item, berlin) for _, item in scenes}
     empty = [s for s, r in res.items() if r["n_cells"] == 0]
     used = {s: r for s, r in res.items() if r["n_cells"] > 0}
     if not used:
