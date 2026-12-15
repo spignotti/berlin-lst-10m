@@ -18,7 +18,7 @@ from rasterio.windows import Window
 from rasterio.windows import transform as window_transform
 
 from blst.channels import BANDS
-from blst.sources.cache import cached_json, fetch
+from blst.sources.cache import cached_json, fetch, patient
 
 if TYPE_CHECKING:
     from blst.settings import Settings
@@ -130,7 +130,11 @@ def read_asset(cfg: "Settings", item: dict, asset: str, margin_m: float = 0.0) -
     0 (nodata) for every other asset.
     """
     name = f"{item['collection']}/{item['id']}/{asset}.tif"
-    return fetch(cfg, name, lambda target: _download_window(cfg, item, asset, margin_m, target))
+    return fetch(
+        cfg,
+        name,
+        lambda target: patient(lambda: _download_window(cfg, item, asset, margin_m, target)),
+    )
 
 
 def read_many(cfg: "Settings", jobs: list[tuple[dict, str, float]], workers: int = 8) -> list[Path]:

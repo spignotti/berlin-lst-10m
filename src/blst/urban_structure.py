@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from blst import grid, report
+from blst import grid, landsat, report
 from blst.narrate import step
 from blst.sources import geoportal
 from blst.static.buildings import cells
@@ -68,7 +68,7 @@ TYPES = {
 
 
 def shares(cfg: "Settings", blocks: gpd.GeoDataFrame) -> pd.DataFrame:
-    """row, col (global 100 m grid) and the area share of each group per cell of the area."""
+    """row, col (global 100 m grid) and the area share of each group per cell in Berlin."""
     unknown = set(blocks["typ"]) - set(TYPES)
     if unknown:
         raise ValueError(f"area types without a group: {sorted(unknown)}")
@@ -81,7 +81,8 @@ def shares(cfg: "Settings", blocks: gpd.GeoDataFrame) -> pd.DataFrame:
     rows, cols = grid.shape(cfg, cfg.grid.cell_m)
     table = np.zeros((rows * cols, len(GROUPS)))
     np.add.at(table, (row * cols + col, group[unit]), area / cfg.grid.cell_m**2)
-    keep = table.sum(axis=1) > 0
+    inside = landsat.berlin_mask(cfg, cfg.grid.cell_m).ravel()
+    keep = inside & (table.sum(axis=1) > 0)
     r0, c0 = grid.offset(cfg, cfg.grid.cell_m)
     index = np.flatnonzero(keep)
     out = pd.DataFrame({"row": r0 + index // cols, "col": c0 + index % cols})

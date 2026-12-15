@@ -7,12 +7,12 @@ Question
 
 Data
     The Sentinel-2 mosaics of the paired overpasses 2017 to 2023: the stage's
-    images sentinel2/<overpass>.tif, one per Sentinel-2 acquisition day listed in
+    images sentinel2/<overpass>.tif, one per Sentinel-2 acquisition listed in
     overpasses.parquet, read as exact 10 x 10 means at 100 m. All pairs of mosaics
     of the same year at most 16 days apart. Per pair the median absolute
     difference of NDVI, red and near infrared over 100 m cells that are clear in
     both images. A 100 m cell counts only if all its 100 10 m pixels are valid in
-    both images and lie inside Berlin. Pairs with fewer than MIN_CELLS such cells
+    both images and its centre lies inside Berlin. Pairs with fewer than MIN_CELLS such cells
     are left out. Acquisition times, satellites and relative orbits come from the
     Sentinel-2 items of each day (the cached search).
 
@@ -57,20 +57,19 @@ N_BOOT = 2000
 
 # --- data ------------------------------------------------------------------------------------
 def mosaics(cfg) -> pd.DataFrame:
-    """One row per Sentinel-2 acquisition day paired in the check years: time, satellite, orbit."""
+    """One row per Sentinel-2 acquisition paired in the check years: time, satellite, orbit."""
     overpasses = _tree.overpasses(cfg)
-    days = overpasses.drop_duplicates("s2_date").sort_values("s2_date")
+    days = overpasses.drop_duplicates("s2_acquisition").sort_values("s2_acquisition")
     items = sentinel2.items_by_id(cfg, sorted(days.year.unique()))
     rows = []
     for r in days.itertuples():
         ids = list(r.s2_items)
         rows.append(
             {
-                "mosaic": str(r.s2_date),
+                "mosaic": r.s2_acquisition,
                 "overpass": r.overpass,
                 "year": int(r.year),
                 "t": pd.Timestamp(select.mean_time([items[i] for i in ids])),
-                # two satellites on one day give a combined label
                 "orbit": "+".join(sorted({i.split("_")[3][1:] for i in ids})),
                 "sat": "+".join(sorted({i[:3] for i in ids})),
             }
@@ -226,8 +225,7 @@ def main() -> None:
     cfg, out = _tree.setup(__file__, __doc__)
     s2 = mosaics(cfg)
     print(f"mosaics: {len(s2)}", s2.groupby("year").size().to_dict())
-    factor = cfg.grid.cell_m // cfg.grid.fine_m
-    inside = grid.block_mean(landsat.berlin_mask(cfg, cfg.grid.fine_m).astype(float), factor) == 1
+    inside = landsat.berlin_mask(cfg, cfg.grid.cell_m)
     cells = {r.mosaic: read_cells(cfg, r.overpass, inside) for r in s2.itertuples()}
     share = {k: float(v["clear"].sum() / inside.sum()) for k, v in cells.items()}
     plausibility(cells, share)

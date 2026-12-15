@@ -416,7 +416,7 @@ year for its yearly mean deviation to be stable?
 
 Data: the 10 m maps of the map model L4 of the overpasses 2025 and 2026,
 averaged to the 100 m grid; a 100 m cell is valid when all its 100 pixels are
-finite. City: the 100 m cells wholly inside Berlin, as the series stage takes
+finite. City: the 100 m cells whose centre lies inside Berlin, as the series stage takes
 them. Validity patterns: one per overpass 2017 to 2026, from the map where one
 exists, otherwise from its validity mask (`valid/<overpass>.tif`). The joint
 day level is the series stage's own (`blst.maps.series`).

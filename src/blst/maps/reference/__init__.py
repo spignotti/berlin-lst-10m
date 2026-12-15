@@ -85,7 +85,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         pd.DataFrame(part).to_csv(out / f"{name}.csv", index=False, float_format="%.5g")
     counts = {"synthetic": cfg.reference_check.synthetic, "scenes": per_scene}
     counts["partners"] = {
-        o: f"{r.s2_date} ({r.gap_days:.1f} d, joint clear {r.joint_clear_share:.1%})"
+        o: f"{r.s2_acquisition} ({r.gap_days:.1f} d, joint clear {r.joint_clear_share:.1%})"
         for o, r in derived.iterrows()
     }
     methods = pd.DataFrame(rows["methods"])

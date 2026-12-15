@@ -11,8 +11,9 @@ from pathlib import Path
 
 # overpasses.parquet, one row per overpass: overpass (id), date, datetime_utc (scene centre,
 # tz-aware), platform (LC08|LC09), landsat_items (list of STAC ids), sun_azimuth (deg clockwise
-# from north), sun_elevation (deg), s2_date, s2_items (list of STAC ids of the mosaic),
-# gap_days (float), joint_clear_share (0..1 of the area), year, possible_patches (positions
+# from north), sun_elevation (deg), s2_acquisition (id, e.g.
+# 20240612_S2B), s2_items (list of STAC ids of the mosaic),
+# gap_days (float), joint_clear_share (0..1 of Berlin), year, possible_patches (positions
 # that reach patches.min_valid_share on Landsat validity and Sentinel-2 SCL alone, >= 1).
 OVERPASS_COLUMNS = (
     "overpass",
@@ -22,7 +23,7 @@ OVERPASS_COLUMNS = (
     "landsat_items",
     "sun_azimuth",
     "sun_elevation",
-    "s2_date",
+    "s2_acquisition",
     "s2_items",
     "gap_days",
     "joint_clear_share",
@@ -30,10 +31,10 @@ OVERPASS_COLUMNS = (
     "possible_patches",
 )
 
-# sentinel2_reference.parquet, one row per Sentinel-2 partner day of an overpass dropped for
-# lack of a possible patch, with at least one clear pixel in the area: year, s2_date, s2_items,
-# clear_share (0..1 of the area). Only its B08 enters the yearly shadow reference.
-SENTINEL2_REFERENCE_COLUMNS = ("year", "s2_date", "s2_items", "clear_share")
+# sentinel2_reference.parquet, one row per Sentinel-2 partner of an overpass dropped for
+# lack of a possible patch, with at least one clear pixel in Berlin: year, s2_acquisition, s2_items,
+# clear_share (0..1 of Berlin). Only its B08 enters the yearly shadow reference.
+SENTINEL2_REFERENCE_COLUMNS = ("year", "s2_acquisition", "s2_items", "clear_share")
 
 # weather.parquet, one row per overpass, Berlin means from ERA5-Land: t2m (K), ssrd (W m-2),
 # wind (m s-1) at the overpass, precip_48h (mm, sum of the 48 h before),
@@ -87,7 +88,7 @@ REFERENCE_OVERPASS_COLUMNS = (
     "file",
     "datetime_utc",
     "year",
-    "s2_date",
+    "s2_acquisition",
     "s2_items",
     "gap_days",
     "joint_clear_share",

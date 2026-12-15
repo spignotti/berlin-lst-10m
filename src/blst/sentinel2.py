@@ -1,6 +1,6 @@
 """3.3 Reflectance, clouds, cloud shadow, mosaic: raw/ -> sentinel2/<overpass>.tif.
 
-The tiles of one acquisition day are mosaicked on the 10 m grid: tiles on the grid's own
+The tiles of one acquisition are mosaicked on the 10 m grid: tiles on the grid's own
 projection first, then by item id, the first tile with scene classification (SCL) at a
 pixel gives all of its values. Masked are the SCL mask classes, without buffer, and cloud
 shadow by rule (d) of decisions/s2_cloud_mask: a clear pixel inside the cloud mask shifted
@@ -120,7 +120,7 @@ def baseline_offset(cfg: "Settings", item: dict) -> int:
 
 
 def mosaic(cfg: "Settings", items: list[dict]) -> dict:
-    """Six bands (reflectance, NaN where masked), cloud mask and mean sun angles of a day."""
+    """Six bands (reflectance, NaN where masked), cloud mask and mean sun angles."""
     order, donor, classes = donors(cfg, items)
     # Bands only of the tiles that give pixels.
     used = [it for k, it in enumerate(order) if (donor == k).any()]
@@ -191,7 +191,7 @@ def yearly_median(
 ) -> np.ndarray:
     """Per-pixel median of B08 over the clear images of a year (NaN below min_clear).
 
-    sources: (file, 1-based band of B08), one per acquisition day.
+    sources: (file, 1-based band of B08), one per acquisition.
     """
     with rasterio.open(sources[0][0]) as src:
         height, width = src.height, src.width
@@ -207,10 +207,10 @@ def yearly_median(
     return out
 
 
-def reference_share(cfg: "Settings", sources: list[tuple[Path, int]]) -> float:
-    """Share of the area's pixels with at least min_clear clear B08 values among the sources."""
+def reference_share(cfg: "Settings", sources: list[tuple[Path, int]], inside: np.ndarray) -> float:
+    """Share of Berlin's pixels with at least min_clear clear B08 values among the sources."""
     count = sum(np.isfinite(read_band(cfg, path, band)).astype(np.int16) for path, band in sources)
-    return float((count >= cfg.sentinel2.shadow.min_clear).mean())
+    return float((count >= cfg.sentinel2.shadow.min_clear)[inside].mean())
 
 
 def read_band(cfg: "Settings", path: Path, band: int, window: Window | None = None) -> np.ndarray:
@@ -227,7 +227,7 @@ def encode(cfg: "Settings", bands: np.ndarray) -> np.ndarray:
 
 
 def first_pass(cfg: "Settings", items: list[dict], path: Path) -> None:
-    """Mosaic of one day with the SCL mask, plus its possible shadow zone as a seventh band."""
+    """SCL-masked mosaic of one acquisition, its possible shadow zone as a seventh band."""
     day = mosaic(cfg, items)
     zone = shadow_zone(cfg, day["cloud"], day["azimuth"], day["zenith"])
     stack = np.concatenate([encode(cfg, day["bands"]), zone[None]])
@@ -235,7 +235,7 @@ def first_pass(cfg: "Settings", items: list[dict], path: Path) -> None:
 
 
 def nir_pass(cfg: "Settings", items: list[dict], path: Path) -> None:
-    """B08 of a reference-only day (partner of a dropped overpass), SCL-masked, one band."""
+    """B08 of a reference-only image (partner of a dropped overpass), SCL-masked, one band."""
     order, donor, classes = donors(cfg, items)
     nir = np.full(donor.shape, np.nan, np.float32)
     used = [(k, it) for k, it in enumerate(order) if (donor == k).any()]
@@ -254,17 +254,17 @@ def write_year(
     inside: np.ndarray,
     target: Callable[[str], Path] | None = None,
 ) -> tuple[list[float], dict]:
-    """Both passes over one year's acquisition days.
+    """Both passes over one year's acquisitions.
 
-    The yearly B08 reference takes every partner day once: those of the kept overpasses
-    (rows) and the reference-only days of dropped ones (extra). The images of todo are written
+    The yearly B08 reference takes every partner once: those of the kept overpasses
+    (rows) and the reference-only images of dropped ones (extra). The images of todo are written
     to target(overpass), by default sentinel2/<overpass>.tif. Returns the share of clear
     pixels the shadow rule removes per written image (NaN: no reference pixel, nothing
-    masked) and the share of pixels with a reference, with and without the extra days.
+    masked) and the share of pixels with a reference, with and without the extra images.
     """
     items = items_by_id(cfg, [int(rows.year.iloc[0])])
-    days = rows.drop_duplicates("s2_date").set_index("s2_date").s2_items
-    extra = extra[~extra.s2_date.isin(days.index)].set_index("s2_date").s2_items
+    days = rows.drop_duplicates("s2_acquisition").set_index("s2_acquisition").s2_items
+    extra = extra[~extra.s2_acquisition.isin(days.index)].set_index("s2_acquisition").s2_items
     stac.read_many(cfg, [(items[i], "SCL", 0.0) for ids in [*days, *extra] for i in ids])
     removed = []
     cfg.paths.root.mkdir(parents=True, exist_ok=True)
@@ -278,17 +278,17 @@ def write_year(
         sources = kept + [(first[d], 1) for d in extra.index]
         median = yearly_median(cfg, sources)
         shares = {
-            "kept_only": reference_share(cfg, kept),
-            "with_dropped": float(np.isfinite(median).mean()),
+            "kept_only": reference_share(cfg, kept, inside),
+            "with_dropped": float(np.isfinite(median)[inside].mean()),
         }
         step(
-            f"{len(days)} + {len(extra)} reference-only acquisition days, year median defined "
-            f"on {shares['with_dropped']:.1%} (kept days alone {shares['kept_only']:.1%})"
+            f"{len(days)} + {len(extra)} reference-only acquisitions, year median defined "
+            f"on {shares['with_dropped']:.1%} (kept ones alone {shares['kept_only']:.1%})"
         )
         for r in todo.itertuples():
-            with rasterio.open(first[r.s2_date]) as src:
+            with rasterio.open(first[r.s2_acquisition]) as src:
                 stored, zone = src.read()[:-1], src.read(len(BANDS) + 1).astype(bool)
-            nir = read_band(cfg, first[r.s2_date], B08 + 1)
+            nir = read_band(cfg, first[r.s2_acquisition], B08 + 1)
             masked = shadow(cfg, nir, zone, median, inside)
             stored[:, masked] = NODATA
             path = (target or cfg.paths.sentinel2)(r.overpass)
@@ -297,7 +297,8 @@ def write_year(
             share = masked[inside].sum() / max(np.isfinite(nir)[inside].sum(), 1)
             removed.append(share if has_reference else np.nan)
             step(
-                f"{r.overpass}: S2 {r.s2_date}, shadow rule removed {share:.1%} of the clear pixels"
+                f"{r.overpass}: S2 {r.s2_acquisition}, shadow rule removed {share:.1%} of the "
+                "clear pixels"
             )
     return removed, {k: round(v, 4) for k, v in shares.items()}
 
@@ -331,7 +332,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     counts = {
         "overpasses": len(overpasses),
         "written": len(removed),
-        "acquisition_days": int(overpasses.s2_date.nunique()),
+        "acquisitions": int(overpasses.s2_acquisition.nunique()),
         "berlin_pixels": int(inside.sum()),
         "valid_share_min": round(float(shares.min()), 4),
         "valid_share_median": round(float(np.median(shares)), 4),

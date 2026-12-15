@@ -3,7 +3,9 @@
 On the Landsat target of the comparison training years: each valid 100 m cell's deviation from
 the mean of the overpass's valid cells, its mean per urban structure group (weighted by the
 group's area share), the spread within and between overpasses, and Spearman's rank
-correlation with surface features averaged to 100 m. Plus the group composition of the folds.
+correlation with surface features averaged to 100 m, over all cells and within each group
+(there a cell belongs to the group with its largest area share). Plus the group composition of
+the folds.
 """
 
 from typing import TYPE_CHECKING
@@ -13,15 +15,18 @@ import pandas as pd
 import rasterio
 from scipy.stats import spearmanr
 
-from blst import grid, report
+from blst import grid, landsat, report
 from blst.channels import BANDS, spectral_indices
 from blst.inputs import S2_NODATA, SOURCE
 from blst.narrate import step
+from blst.patches.folds import NO_FOLD
 from blst.static.vintage import pick
 from blst.urban_structure import GROUPS
 
 if TYPE_CHECKING:
     from blst.settings import Settings
+
+ALL = "all"  # the rank correlation over the cells of every group
 
 FILES = {
     "cells": "describe_cells.parquet",
@@ -101,29 +106,41 @@ def feature(cfg: "Settings", name: str, overpass: str, year: int) -> np.ndarray:
     return grid.block_mean(value.astype("float64"), cfg.grid.cell_m // cfg.grid.fine_m)
 
 
-def correlations(dev: np.ndarray, features: dict[str, np.ndarray]) -> list[dict]:
-    """Spearman's rho of the deviation with each feature over the cells where both exist."""
+def correlations(
+    dev: np.ndarray, features: dict[str, np.ndarray], weights: np.ndarray, min_cells: int
+) -> list[dict]:
+    """Spearman's rho of the deviation with each feature over the cells where both exist: over
+    all cells and within each group, where a cell belongs to the group with its largest share.
+
+    Given with at least min_cells cells and a feature that varies among them.
+    """
+    largest = np.where(weights.sum(0) > 0, weights.argmax(0), -1)
+    members = {ALL: np.ones(dev.shape, bool)} | {g: largest == i for i, g in enumerate(GROUPS)}
     rows = []
-    for name, values in features.items():
-        use = np.isfinite(dev) & np.isfinite(values)
-        rho = spearmanr(dev[use], values[use]).statistic if use.sum() > 2 else np.nan
-        rows.append({"feature": name, "rho": float(rho), "cells": int(use.sum())})
+    for group, member in members.items():
+        for name, values in features.items():
+            use = member & np.isfinite(dev) & np.isfinite(values)
+            if use.sum() < min_cells or np.ptp(values[use]) == 0:
+                continue
+            rho = float(spearmanr(dev[use], values[use]).statistic)
+            rows.append({"group": group, "feature": name, "rho": rho, "cells": int(use.sum())})
     return rows
 
 
 def fold_composition(cfg: "Settings", vintage: int) -> pd.DataFrame:
-    """Per fold: positions, cells and the area share of each group over the fold's cells."""
+    """Per fold: positions, cells in Berlin and the area share of each group over these cells."""
     positions = pd.read_parquet(cfg.paths.positions)
-    weights = shares(cfg, vintage)
+    positions = positions[positions["fold"] != NO_FOLD]
+    weights, inside = shares(cfg, vintage), landsat.berlin_mask(cfg, cfg.grid.cell_m)
     r0, c0 = grid.offset(cfg, cfg.grid.cell_m)
     n = cfg.patches.cells
     rows = []
     for fold, part in positions.groupby("fold"):
-        total = np.zeros(len(GROUPS))
+        total, cells = np.zeros(len(GROUPS)), 0
         for p in part.itertuples():
             r, c = p.row - r0, p.col - c0
             total += weights[:, r : r + n, c : c + n].sum(axis=(1, 2))
-        cells = len(part) * n * n
+            cells += int(inside[r : r + n, c : c + n].sum())
         rows.append(
             {"fold": fold, "positions": len(part), "cells": cells}
             | dict(zip(GROUPS, total / cells, strict=True))
@@ -156,10 +173,11 @@ def run(cfg: "Settings", force: bool = False) -> None:
             )
         )
         vintage = pick(vintages, op.year)
-        for row in group_stats(dev, shares(cfg, vintage), cfg.describe.min_cells):
+        weights = shares(cfg, vintage)
+        for row in group_stats(dev, weights, cfg.describe.min_cells):
             groups.append({"overpass": op.overpass, "year": op.year, "vintage": vintage} | row)
         features = {f: feature(cfg, f, op.overpass, op.year) for f in cfg.describe.features}
-        for row in correlations(dev, features):
+        for row in correlations(dev, features, weights, cfg.describe.min_cells):
             rhos.append({"overpass": op.overpass, "year": op.year} | row)
         step(f"{op.overpass}: {valid.sum()} valid cells, {len(groups)} group rows")
     out.mkdir(parents=True, exist_ok=True)
@@ -170,7 +188,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     summary.to_csv(paths["groups"], index=False)
     rho = pd.DataFrame(rhos)
     rho.to_csv(paths["spearman_overpass"], index=False)
-    g = rho.groupby("feature", sort=False)["rho"]
+    g = rho.groupby(["group", "feature"], sort=False)["rho"]
     median = pd.DataFrame(
         {
             "median": g.median(),
@@ -184,7 +202,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         "overpasses": len(overpasses),
         "valid_cells_mean": round(float(np.mean([len(c) for c in cells])), 1),
         "groups_reported": len(summary),
-        "spearman_median": {k: round(float(v), 3) for k, v in median["median"].items()},
+        "spearman_median": {k: round(float(v), 3) for k, v in median["median"][ALL].items()},
     }
     if cfg.paths.positions.exists():
         fold_composition(cfg, max(vintages)).to_csv(paths["folds"], index=False)

@@ -10,9 +10,10 @@ Data
     The 10 m maps of the map model L4 (maps/l4/<overpass>.tif) of the overpasses 2025 and
     2026 (the comparison's check and test years; a map exists for every overpass with a valid
     cell), averaged to the 100 m grid (blst.maps.series.read_map, blst.grid.block_mean); a
-    100 m cell is valid when all its 100 pixels are. City: the 100 m cells wholly inside
-    Berlin, as the series stage takes them. Validity patterns: one per overpass 2017 to 2026,
-    from the map where one exists, otherwise its validity mask (valid/<overpass>.tif).
+    100 m cell is valid when all its 100 pixels are. City: the 100 m cells whose
+    centre lies inside Berlin, as the series stage takes them. Validity patterns: one per
+    overpass 2017 to 2026, from the map where one exists, otherwise its validity mask
+    (valid/<overpass>.tif).
     Unit: the overpass day.
 
 Method and criterion (fixed before the run, decisions/README.md)
@@ -61,9 +62,8 @@ FIT_MIN_DAYS = 3
 
 
 def city(cfg) -> np.ndarray:
-    """100 m cells wholly inside Berlin (as blst.maps.series)."""
-    f = cfg.grid.cell_m // cfg.grid.fine_m
-    return grid.block_count(landsat.berlin_mask(cfg, cfg.grid.fine_m), f) == f * f
+    """100 m cells whose centre lies inside Berlin (as blst.maps.series)."""
+    return landsat.berlin_mask(cfg, cfg.grid.cell_m)
 
 
 def load_maps(cfg, town: np.ndarray) -> dict[str, np.ndarray]:

@@ -145,7 +145,7 @@ def day_counts(days: pd.DataFrame) -> dict[int, int]:
 def series(cfg: "Settings", model: str, overpasses: pd.DataFrame, inside: np.ndarray) -> dict:
     """All outputs of one map model; returns its counts."""
     f = cfg.grid.cell_m // cfg.grid.fine_m
-    city = grid.block_count(inside, f) == f * f  # 100 m cells wholly inside Berlin
+    city = landsat.berlin_mask(cfg, cfg.grid.cell_m)
     days, n_fit = day_levels(cfg, model, overpasses, city)
     tables = cfg.paths.results / "series"
     tables.mkdir(parents=True, exist_ok=True)

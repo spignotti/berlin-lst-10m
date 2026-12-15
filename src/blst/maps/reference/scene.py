@@ -141,20 +141,26 @@ def measurement(cfg: "Settings", scene: Scene, berlin: np.ndarray) -> np.ndarray
 def partner(cfg: "Settings", scene: Scene, cells: np.ndarray, inside: np.ndarray) -> dict:
     """The scene's Sentinel-2 partner by the rule of blst.select, with the measurement's valid
     cells in place of the Landsat target, and the sun at the acquisition time."""
-    days = select.acquisition_days(sentinel2.search(cfg, scene.when.year))
-    times = {d: select.mean_time(items) for d, items in days.items()}
+    images = select.acquisitions(sentinel2.search(cfg, scene.when.year))
+    times = {a: select.mean_time(items) for a, items in images.items()}
     gap = cfg.select.max_gap_days
-    near = [d for d, t in times.items() if abs((t - scene.when).total_seconds()) <= gap * 86400]
+    near = [a for a, t in times.items() if abs((t - scene.when).total_seconds()) <= gap * 86400]
     if not near:
         raise ValueError(f"{scene.overpass}: no Sentinel-2 acquisition within {gap} days")
-    stac.read_many(cfg, [(it, "SCL", 0.0) for d in near for it in days[d]])
-    options = {d: (times[d], sentinel2.clear(cfg, sentinel2.donors(cfg, days[d])[2])) for d in near}
-    day, share, gap_days = select.partner(cfg, np.isfinite(cells), scene.when, options, inside)
+    stac.read_many(cfg, [(it, "SCL", 0.0) for a in near for it in images[a]])
+    options = {
+        a: (times[a], sentinel2.clear(cfg, sentinel2.donors(cfg, images[a])[2])) for a in near
+    }
+    best, share, gap_days = select.partner(cfg, np.isfinite(cells), scene.when, options, inside)
     azimuth, elevation = select.sun_position(scene.when, *select.area_centre(cfg))
-    step(f"{scene.overpass}: partner {day} ({gap_days:.1f} d), joint clear {share:.1%}")
+    step(f"{scene.overpass}: partner {best} ({gap_days:.1f} d), joint clear {share:.1%}")
     row = {"overpass": scene.overpass, "sensor": scene.sensor, "file": scene.file}
-    row |= {"datetime_utc": pd.Timestamp(scene.when), "year": scene.when.year, "s2_date": day}
-    row |= {"s2_items": sorted(it["id"] for it in days[day]), "gap_days": gap_days}
+    row |= {
+        "datetime_utc": pd.Timestamp(scene.when),
+        "year": scene.when.year,
+        "s2_acquisition": best,
+    }
+    row |= {"s2_items": sorted(it["id"] for it in images[best]), "gap_days": gap_days}
     return row | {"joint_clear_share": share, "sun_azimuth": azimuth, "sun_elevation": elevation}
 
 

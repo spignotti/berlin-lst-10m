@@ -17,9 +17,9 @@ from blst.settings import Settings, load
 from blst.urban_structure import GROUPS
 
 
-def berlin(cfg: Settings) -> np.ndarray:
+def berlin(cfg: Settings, res_m: int = 10) -> np.ndarray:
     """A synthetic Berlin: the ellipse filling the area."""
-    h, w = grid.shape(cfg, cfg.grid.fine_m)
+    h, w = grid.shape(cfg, res_m)
     r, c = np.ogrid[:h, :w]
     return ((r + 0.5 - h / 2) / (0.48 * h)) ** 2 + ((c + 0.5 - w / 2) / (0.48 * w)) ** 2 <= 1
 
@@ -85,7 +85,7 @@ def tree(tmp_path_factory):
     cfg = load(["config/full.yaml", override])
     truth = write_tree(cfg, [2017, 2018, 2019], per_year=8)
     with pytest.MonkeyPatch.context() as mp:
-        mp.setattr(landsat, "berlin_mask", lambda cfg, res_m: berlin(cfg))
+        mp.setattr(landsat, "berlin_mask", lambda cfg, res_m: berlin(cfg, res_m))
         series.run(cfg)
     days = pd.read_csv(cfg.paths.results / "series" / "l4_day_levels.csv").merge(truth)
     return cfg, days

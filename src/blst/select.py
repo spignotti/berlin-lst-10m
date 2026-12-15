@@ -2,10 +2,11 @@
 
 An overpass is one Landsat pass over Berlin: the scenes of one date and platform (Berlin lies
 in the overlap of two consecutive scenes of a path). Its partner is the Sentinel-2 acquisition
-day within max_gap_days with the highest score, joint clear share of Berlin minus
-gap_penalty * gap_days / max_gap_days (decisions/pairing_time_gap). Clear is valid in the
-overpass's Landsat target (blst.landsat) and outside the mask classes of the day's mosaicked
-scene classification (blst.sentinel2). No minimum clear share, no minimum overlap.
+(the tiles of one satellite on one day) within max_gap_days with the highest score, joint clear
+share of Berlin minus gap_penalty * gap_days / max_gap_days (decisions/pairing_time_gap). Clear
+is valid in the overpass's Landsat target (blst.landsat) and outside the mask classes of the
+acquisition's mosaicked scene classification (blst.sentinel2). No minimum clear share, no minimum
+overlap.
 """
 
 import math
@@ -33,7 +34,7 @@ def acquired(item: dict) -> datetime:
 
 
 def mean_time(items: list[dict]) -> datetime:
-    """Mean acquisition time of some items (the scene centres of an overpass, tiles of a day)."""
+    """Mean time of some items (the scenes of an overpass, the tiles of an acquisition)."""
     times = [acquired(it) for it in items]
     return times[0] + sum((t - times[0] for t in times), timedelta()) / len(times)
 
@@ -46,12 +47,13 @@ def landsat_overpasses(items: list[dict]) -> dict[tuple[date, str], list[dict]]:
     return dict(sorted(groups.items()))
 
 
-def acquisition_days(items: list[dict]) -> dict[date, list[dict]]:
-    """Sentinel-2 items grouped by acquisition day (UTC; Berlin is passed near 10:00 UTC)."""
-    days = defaultdict(list)
+def acquisitions(items: list[dict]) -> dict[str, list[dict]]:
+    """Sentinel-2 items grouped by acquisition, `YYYYMMDD_<satellite>` (UTC). Two satellites can
+    pass Berlin on one day, minutes apart: two images with their own clouds, never mixed."""
+    groups = defaultdict(list)
     for it in items:
-        days[acquired(it).date()].append(it)
-    return dict(sorted(days.items()))
+        groups[overpass_id(acquired(it).date(), it["id"][:3])].append(it)
+    return dict(sorted(groups.items()))
 
 
 def area_centre(cfg: "Settings") -> tuple[float, float]:
@@ -108,22 +110,22 @@ def partner(
     cfg: "Settings",
     valid: np.ndarray,
     when: datetime,
-    options: dict[date, tuple[datetime, np.ndarray]],
+    options: dict[str, tuple[datetime, np.ndarray]],
     inside: np.ndarray,
-) -> tuple[date, float, float]:
-    """Day, joint clear share and gap (days) of the best-scoring Sentinel-2 day.
+) -> tuple[str, float, float]:
+    """Id, joint clear share and gap (days) of the best-scoring Sentinel-2 acquisition.
 
-    options maps each candidate day to its acquisition time and clear mask. Ties go to the
+    options maps each candidate to its acquisition time and clear mask. Ties go to the
     smaller gap.
     """
     scored = []
-    for d, (t, clear) in options.items():
+    for a, (t, clear) in options.items():
         share = joint_clear_share(valid, clear, inside)
         gap_days = abs((t - when).total_seconds()) / 86400
         score = share - cfg.select.gap_penalty * gap_days / cfg.select.max_gap_days
-        scored.append((-score, gap_days, d, share))
-    _, gap_days, d, share = min(scored)
-    return d, share, gap_days
+        scored.append((-score, gap_days, a, share))
+    _, gap_days, a, share = min(scored)
+    return a, share, gap_days
 
 
 def possible_patches(
@@ -142,66 +144,67 @@ def possible_patches(
     return int(sum(c >= min_cells(cfg) for c in counts))
 
 
-def prefetch(cfg: "Settings", overpasses: dict, days: dict) -> None:
-    """Download the Landsat scenes and the scene classification of every candidate day."""
+def prefetch(cfg: "Settings", overpasses: dict, images: dict) -> None:
+    """Download the Landsat scenes and the scene classification of every candidate."""
     jobs = [
         (it, asset, landsat.margin_m(cfg))
         for items in overpasses.values()
         for it in items
         for asset in stac.LANDSAT_ASSETS
     ]
-    stac.read_many(cfg, jobs + [(it, "SCL", 0.0) for items in days.values() for it in items])
+    stac.read_many(cfg, jobs + [(it, "SCL", 0.0) for items in images.values() for it in items])
 
 
 def pair(
     cfg: "Settings", year: int, inside: dict[int, np.ndarray], positions: pd.DataFrame
 ) -> tuple[list[dict], list[str], list[str], list[dict]]:
-    """Rows of the year's kept overpasses, ids of those without a Sentinel-2 day, ids of those
+    """Rows of the year's kept overpasses, ids of those without a Sentinel-2 image, ids of those
     whose chosen partner leaves no possible patch, and the partners of the latter that have a
     clear pixel (they still count for the yearly shadow reference of blst.sentinel2)."""
     overpasses = landsat_overpasses(stac.search_landsat(cfg, year))
-    days = acquisition_days(sentinel2.search(cfg, year))
-    times = {d: mean_time(items) for d, items in days.items()}
+    images = acquisitions(sentinel2.search(cfg, year))
+    times = {a: mean_time(items) for a, items in images.items()}
     gap = cfg.select.max_gap_days
     candidates = {
         key: [
-            d
-            for d, t in times.items()
+            a
+            for a, t in times.items()
             if abs((t - mean_time(items)).total_seconds()) <= gap * 86400
         ]
         for key, items in overpasses.items()
     }
-    prefetch(cfg, overpasses, {d: days[d] for ds in candidates.values() for d in ds})
+    prefetch(cfg, overpasses, {a: images[a] for near in candidates.values() for a in near})
     lat, lon = area_centre(cfg)
-    clear_days: dict[date, np.ndarray] = {}
+    berlin = inside[cfg.grid.fine_m]
+    clear: dict[str, np.ndarray] = {}
     rows, dropped, no_patch, reference = [], [], [], []
     for (day, platform), items in overpasses.items():
         name, when = overpass_id(day, platform), mean_time(items)
-        for old in [k for k in clear_days if k < day - timedelta(days=math.ceil(gap) + 1)]:
-            del clear_days[old]  # days out of reach of this and later overpasses
+        reach = day - timedelta(days=math.ceil(gap) + 1)
+        for old in [a for a in clear if times[a].date() < reach]:
+            del clear[old]  # images out of reach of this and later overpasses
         if not candidates[(day, platform)]:
             dropped.append(name)
             step(f"{name}: no Sentinel-2 acquisition within {gap} days, dropped")
             continue
         valid = np.isfinite(landsat.overpass_target(cfg, items, inside[cfg.grid.cell_m]))
-        for d in candidates[(day, platform)]:
-            if d not in clear_days:
-                clear_days[d] = sentinel2.clear(cfg, sentinel2.donors(cfg, days[d])[2])
-        options = {d: (times[d], clear_days[d]) for d in candidates[(day, platform)]}
-        d, share, gap_days = partner(cfg, valid, when, options, inside[cfg.grid.fine_m])
-        patches = possible_patches(cfg, valid, clear_days[d], positions)
+        for a in candidates[(day, platform)]:
+            if a not in clear:
+                clear[a] = sentinel2.clear(cfg, sentinel2.donors(cfg, images[a])[2])
+        options = {a: (times[a], clear[a]) for a in candidates[(day, platform)]}
+        a, share, gap_days = partner(cfg, valid, when, options, berlin)
+        patches = possible_patches(cfg, valid, clear[a], positions)
         step(
-            f"{name}: {len(items)} scenes, partner {d} ({gap_days:.1f} d), "
+            f"{name}: {len(items)} scenes, partner {a} ({gap_days:.1f} d), "
             f"joint clear {share:.1%}, possible patches {patches}"
         )
+        ids = sorted(it["id"] for it in images[a])
         if patches == 0:
             no_patch.append(name)
-            if clear_days[d].any():
-                ids = sorted(it["id"] for it in days[d])
-                clear_share = float(clear_days[d].mean())
-                reference.append(
-                    {"year": year, "s2_date": d, "s2_items": ids, "clear_share": clear_share}
-                )
+            clear_share = float(clear[a][berlin].mean())
+            if clear_share > 0:
+                row = {"year": year, "s2_acquisition": a, "s2_items": ids}
+                reference.append(row | {"clear_share": clear_share})
             continue
         azimuth, elevation = sun_position(when, lat, lon)
         rows.append(
@@ -213,8 +216,8 @@ def pair(
                 "landsat_items": sorted(it["id"] for it in items),
                 "sun_azimuth": azimuth,
                 "sun_elevation": elevation,
-                "s2_date": d,
-                "s2_items": sorted(it["id"] for it in days[d]),
+                "s2_acquisition": a,
+                "s2_items": ids,
                 "gap_days": gap_days,
                 "joint_clear_share": share,
                 "year": year,
@@ -225,7 +228,7 @@ def pair(
 
 
 def run(cfg: "Settings", force: bool = False) -> None:
-    """Find the overpasses of every year and pair each with a Sentinel-2 acquisition day."""
+    """Find the overpasses of every year and pair each with a Sentinel-2 acquisition."""
     path = cfg.paths.overpasses
     if report.done(cfg, "select", force):
         return
@@ -244,11 +247,13 @@ def run(cfg: "Settings", force: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     table.to_parquet(path, index=False)
     extra = pd.DataFrame(reference, columns=list(SENTINEL2_REFERENCE_COLUMNS))
-    extra = extra.drop_duplicates("s2_date")
+    extra = extra.drop_duplicates("s2_acquisition")
     extra.to_parquet(cfg.paths.sentinel2_reference, index=False)
     result = counts(table, no_partner, no_patch, cfg.period.years)
     result["dropped_with_clear_partner"] = len(reference)
-    result["reference_days_not_among_kept"] = int((~extra.s2_date.isin(table.s2_date)).sum())
+    result["reference_images_not_among_kept"] = int(
+        (~extra.s2_acquisition.isin(table.s2_acquisition)).sum()
+    )
     report.write(cfg, "select", result)
 
 
@@ -264,7 +269,7 @@ def counts(table: pd.DataFrame, no_partner: list[str], no_patch: list[str], year
         "dropped": {"without_sentinel2_in_window": no_partner, "without_possible_patch": no_patch},
         "scenes": int(scenes.sum()),
         "kept_with_one_scene": int((scenes == 1).sum()),
-        "sentinel2_days": int(table.s2_date.nunique()),
+        "sentinel2_acquisitions": int(table.s2_acquisition.nunique()),
         "possible_patches": int(table.possible_patches.sum()),
         "gap_days_median": round(float(gaps.median()), 2),
         "gap_days_max": round(float(gaps.max()), 2),

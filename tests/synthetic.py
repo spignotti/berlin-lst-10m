@@ -166,7 +166,7 @@ def _overpass_row(op: str, day: date, platform: str, year: int, cloud: bool) -> 
         ],
         "sun_azimuth": 150.0,
         "sun_elevation": 55.0,
-        "s2_date": day + timedelta(days=1),
+        "s2_acquisition": f"{day + timedelta(days=1):%Y%m%d}_S2B",
         "s2_items": [f"S2B_MSIL2A_{day:%Y%m%d}_T33UUU"],
         "gap_days": 1.0,
         "joint_clear_share": 0.8 if cloud else 1.0,

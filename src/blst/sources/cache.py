@@ -1,8 +1,12 @@
 """The single door to the network: a resource is fetched once into raw/ and read from there."""
 
 import json
+import time
 from collections.abc import Callable
+from http.client import HTTPException
 from typing import TYPE_CHECKING, Any
+
+from blst.narrate import step
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -10,8 +14,24 @@ if TYPE_CHECKING:
     from blst.settings import Settings
 
 
+WAITS_S = (10, 60, 300)  # before the second, third and fourth attempt
+
+
 class OfflineError(RuntimeError):
     pass
+
+
+def patient(request: Callable[[], Any]) -> Any:
+    """Result of a request; after a dropped connection or a server error it is tried again."""
+    for wait in WAITS_S:
+        try:
+            return request()
+        except (OSError, HTTPException) as error:  # URLError, timeouts and rasterio's are OSError
+            if getattr(error, "code", 500) < 500:
+                raise  # the server answered: the address or the request is wrong
+            step(f"download failed ({type(error).__name__}), next attempt in {wait} s")
+            time.sleep(wait)
+    return request()
 
 
 def fetch(cfg: "Settings", name: str, download: "Callable[[Path], None]") -> "Path":

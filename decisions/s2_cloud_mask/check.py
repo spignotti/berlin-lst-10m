@@ -7,14 +7,14 @@ Question
 
 Data
     Sentinel-2 L2A items (Planetary Computer, cached under raw/ by blst.sources)
-    of the acquisition days paired with the overpasses 2017 to 2023
+    of the acquisitions paired with the overpasses 2017 to 2023
     (overpasses.parquet, one mosaic per day). The tiles of a day are mosaicked
     and read by the pipeline (blst.sentinel2.donors, .reflectance) on the 10 m
     grid; the analysis runs on 60 m pixels aligned with the Sentinel-2 20 m and
     60 m lattice: B04 and B08 as means of their 6 x 6 10 m pixels, a 60 m pixel
     in M (or cloud) if any of its 10 m pixels is. Sun azimuth (clockwise from
     north) and zenith: item properties, weighted by donor share as the pipeline
-    does. The unit is the acquisition day (mosaic).
+    does. The unit is the acquisition (mosaic).
 
 Definitions
     M = SCL classes 0, 1, 3, 8, 9, 10, 11 (0 also where no tile gives a pixel).
@@ -154,13 +154,13 @@ def to60(cfg, a: np.ndarray, how) -> np.ndarray:
 
 
 def acquisitions(cfg) -> pd.DataFrame:
-    """One row per paired Sentinel-2 acquisition day of the check years: mosaic id, year, items."""
+    """One row per paired Sentinel-2 acquisition of the check years: mosaic id, year, items."""
     overpasses = _tree.overpasses(cfg)
-    days = overpasses.drop_duplicates("s2_date").sort_values("s2_date")
+    days = overpasses.drop_duplicates("s2_acquisition").sort_values("s2_acquisition")
     items = sentinel2.items_by_id(cfg, sorted(days.year.unique()))
     return pd.DataFrame(
         {
-            "mosaic": days.s2_date.astype(str).to_numpy(),
+            "mosaic": days.s2_acquisition.to_numpy(),
             "year": days.year.astype(int).to_numpy(),
             "items": [[items[i] for i in ids] for ids in days.s2_items],
         }

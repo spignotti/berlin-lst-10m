@@ -59,7 +59,7 @@ STAGES = {
         "and cloud shadow",
         "Sentinel-2 Level 2A bands and scene classification",
         (
-            "{overpasses} images on 10 m from {acquisition_days} acquisition days",
+            "{overpasses} images on 10 m from {acquisitions} acquisitions",
             "clear share per image: median {valid_share_median:.0%}, lowest {valid_share_min:.0%}",
         ),
     ),
@@ -115,7 +115,7 @@ STAGES = {
         "Landsat target, static layers, urban structure, folds",
         (
             "{overpasses} overpasses described, {groups_reported} groups",
-            "rank correlation with temperature: {spearman_median}",
+            "rank correlation with temperature over all cells: {spearman_median}",
         ),
     ),
     "train": Stage(

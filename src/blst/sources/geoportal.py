@@ -25,7 +25,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from blst.narrate import step
-from blst.sources.cache import fetch
+from blst.sources.cache import fetch, patient
 
 if TYPE_CHECKING:
     from blst.settings import Settings
@@ -178,15 +178,25 @@ def urban_structure(cfg: "Settings", vintage: int) -> Path:
 
 
 def _download(url: str, target: Path) -> None:
-    request = Request(url, headers={"User-Agent": "blst"})
-    with urlopen(request, timeout=600) as response, open(target, "wb") as file:
-        shutil.copyfileobj(response, file, 1 << 20)
+    def download() -> None:
+        request = Request(url, headers={"User-Agent": "blst"})
+        with urlopen(request, timeout=600) as response, open(target, "wb") as file:
+            shutil.copyfileobj(response, file, 1 << 20)
+
+    patient(download)
+
+
+def _read(url: str) -> bytes:
+    def read() -> bytes:
+        with urlopen(url, timeout=300) as response:
+            return response.read()
+
+    return patient(read)
 
 
 def _feed_tiles(feed: str, bounds: tuple[float, ...], size_m: int) -> list[str]:
     """Download links of an ATOM feed whose tiles intersect the bounds."""
-    with urlopen(feed, timeout=120) as response:
-        root = ET.fromstring(response.read())
+    root = ET.fromstring(_read(feed))
     links = [link.get("href", "") for link in root.iter("{http://www.w3.org/2005/Atom}link")]
     urls = [u for u in links if u.endswith(".zip") and _intersects(u, bounds, size_m)]
     if not urls:
@@ -220,8 +230,7 @@ def _wfs(service: str, type_name: str, bounds: tuple[float, ...]) -> dict:
                 "startIndex": len(features),
             }
         )
-        with urlopen(f"{service}?{query}", timeout=300) as response:
-            page = json.load(response)
+        page = json.loads(_read(f"{service}?{query}"))
         features += page["features"]
         if not page["features"] or len(features) >= page["numberMatched"]:
             break
