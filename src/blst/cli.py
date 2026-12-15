@@ -65,12 +65,24 @@ def use(config: str, year: int | None = None) -> Settings:
 def chain(target: str) -> None:
     """Run the chain up to a target. Snakemake's own log is muted: the stages say what they
     do. greedy: the default scheduler ships a solver binary that does not run on Apple
-    silicon."""
-    command = [sys.executable, "-m", "snakemake", "--cores=1", "--scheduler=greedy", "--quiet=all"]
+    silicon. The run gives way to everything else on the machine: low priority, and half the
+    cores where a stage would take them all (the horizon)."""
+    env = os.environ | {"NUMBA_NUM_THREADS": str(max(1, (os.cpu_count() or 2) // 2))}
+    command = [
+        "nice",
+        "-n",
+        "10",
+        sys.executable,
+        "-m",
+        "snakemake",
+        "--cores=1",
+        "--scheduler=greedy",
+        "--quiet=all",
+    ]
     try:
         # A run that was stopped leaves its lock and half-written files behind.
         subprocess.run([*command, "--unlock"], capture_output=True)
-        failed = subprocess.run([*command, "--rerun-incomplete", target]).returncode
+        failed = subprocess.run([*command, "--rerun-incomplete", target], env=env).returncode
     except KeyboardInterrupt:
         stop("\n\nStopped. The same command goes on where it stopped.")
     if failed:
@@ -173,6 +185,12 @@ def full() -> None:
             stop(
                 f"missing in {cfg.paths.provided}: {', '.join(missing)} (README, Licence and data)"
             )
+    if done["data"] and cfg.paths.raw.exists() and not cfg.offline:
+        files = [f for f in cfg.paths.raw.rglob("*") if f.is_file()]
+        gb = sum(f.stat().st_size for f in files) / 1e9
+        narrate.block("", f"the downloads in {cfg.paths.raw} ({gb:.0f} GB) are no longer needed")
+        if typer.confirm("  Delete them? A data stage that runs again fetches its part again"):
+            shutil.rmtree(cfg.paths.raw)
     if name == "comparison":
         narrate.block(
             "",
