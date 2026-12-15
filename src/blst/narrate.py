@@ -232,7 +232,8 @@ def decided(sections: tuple[str, ...]) -> list[str]:
         if top := re.match(r"(\w+):", line):
             inside = top[1] in sections
         if inside and "decisions/" in line:
-            lines.append(re.sub(r"\s+", " ", line.strip().lstrip("# ")).replace(" # ", " · "))
+            text = re.sub(r"\s+", " ", line.strip().lstrip("# "))
+            lines.append(re.sub(r":? # ", " · ", text).rstrip(";"))
     return lines
 
 
@@ -241,6 +242,10 @@ def block(label: str, text: str) -> None:
         width=width(), initial_indent=f"  {label:<7}", subsequent_indent=" " * 9
     )
     print(wrap.fill(text))
+
+
+def note(text: str) -> None:
+    print("\n" + textwrap.fill(text, width(), initial_indent="  ", subsequent_indent="  "))
 
 
 def clear() -> None:
@@ -275,7 +280,8 @@ def header(cfg: "Settings", stage: str, item: str = "") -> None:
     if item and any(key_of(p.stem) == stage for p in reports.glob(f"{stage}-*.json")):
         print(f"\n  {stage} · {item}")
         return
-    head = f"-- {ORDER.index(stage) + 1}/{len(ORDER)}  {stage} · {s.title} "
+    order = [o for o in ORDER if o != "models" or cfg.models]
+    head = f"-- {order.index(stage) + 1}/{len(order)}  {stage} · {s.title} "
     print("\n" + head + "-" * max(0, width() - len(head)))
     block("does", s.does)
     block("reads", s.reads)
@@ -294,7 +300,13 @@ class Plain(string.Formatter):
             return super().format_field(value, spec)
         if isinstance(value, dict):
             return ", ".join(f"{k}: {self.format_field(v, '')}" for k, v in value.items())
+        if isinstance(value, list):
+            return ", ".join(self.format_field(v, "") for v in value)
+        if isinstance(value, bool):
+            return "yes" if value else "no"
         if isinstance(value, float):
+            if value != value:
+                raise ValueError("not a number")
             return f"{value:.3g}"
         return str(value)
 
@@ -338,26 +350,26 @@ def result(cfg: "Settings") -> None:
     if found := next((p for p in reports if p.exists()), None):
         counts = json.loads(found.read_text())
         mae = counts["mae_k"]
-        print(f"  mean absolute error against Landsat at 100 m, years {counts['years']}\n")
+        years = ", ".join(map(str, counts["years"]))
+        print(f"  mean absolute error against Landsat at 100 m, years {years}\n")
         print(f"  {'method':<14}{'unseen blocks':>15}{'seen blocks':>14}")
         for method in dict.fromkeys(k.rsplit(" ", 1)[0] for k in mae):
             print(
                 f"  {method:<14}{mae[f'{method} unseen']:>13.2f} K{mae[f'{method} known']:>12.2f} K"
             )
-        print(
-            "\n  l1: the network with the Sentinel-2 bands alone; l4: with buildings, vegetation,"
+        note(
+            "l1: the network with the Sentinel-2 bands alone; l4: with buildings, vegetation, "
+            "sealing, shadow and weather as well; forest-l1, forest-l4: a random forest on the "
+            "same layers; tsharp: regression on vegetation; coarse: the 100 m input unchanged"
         )
-        print("  sealing, shadow and weather as well; forest-l1, forest-l4: a random forest on the")
-        print("  same layers; tsharp: regression on vegetation; coarse: the 100 m input unchanged")
         for name, text in counts["comparisons"].items():
             print(f"  {name}: {text}")
     else:
         print("  no evaluation yet")
     if cfg.reference_check.synthetic:
-        block(
-            " ",
+        note(
             "demo: two epochs on a small excerpt. The numbers show that the chain runs, "
-            "not how good the method is.",
+            "not how good the method is."
         )
     print(f"\n  tables   {cfg.paths.results}")
     print(f"  reports  {cfg.paths.report('x').parent}")
