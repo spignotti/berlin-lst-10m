@@ -67,7 +67,8 @@ if [[ $mode == 1 ]]; then
     echo "The demo runs every stage on real data of inner Berlin, with training cut to two"
     echo "epochs: it shows what the chain does, its numbers say nothing about the method."
     echo "Each stage says what it does, what it reads and what came out. At the end the run"
-    echo "tidies up: the result tables stay in data-demo/results, next to the demo data."
+    echo "tidies up: the result tables (data-demo/results) and the season-mean maps"
+    echo "(data-demo/maps) stay, next to the demo data."
     echo "Start it with:"
     echo
     echo "  uv run blst demo"

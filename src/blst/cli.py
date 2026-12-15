@@ -84,7 +84,8 @@ def tidy(cfg: Settings, ask: bool = False) -> None:
     delete, keep = narrate.leftovers(cfg)
     files = [f for d in delete for f in ([d] if d.is_file() else d.rglob("*")) if f.is_file()]
     gb = sum(f.stat().st_size for f in files) / 1e9
-    kept, removed = (", ".join(str(p.relative_to(root)) for p in ps) for ps in (keep, delete))
+    kept = ", ".join(str(p.relative_to(root)) for p in keep)
+    removed = ", ".join(dict.fromkeys(p.relative_to(root).parts[0] for p in delete))
     if ask:
         narrate.block("keeps", kept)
         narrate.block("deletes", removed)

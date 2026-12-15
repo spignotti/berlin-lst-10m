@@ -347,7 +347,7 @@ def out(report: str, counts: dict[str, Any]) -> None:
             text = Plain().vformat(line, (), counts)
         except (KeyError, TypeError, ValueError):
             continue
-        block(label, text)
+        block(label, text.replace("(known)", "(seen blocks)"))
         label = ""
 
 
@@ -388,9 +388,7 @@ def result(cfg: "Settings") -> None:
         )
         for name, text in counts["comparisons"].items():
             print(f"  {name.replace('(known)', '(seen blocks)')}: {text}")
-    elif cfg.models:
-        print(f"  maps at 10 m, one per overpass: {cfg.paths.root / 'maps'}")
-    else:
+    elif not cfg.models:
         print("  no evaluation yet")
     if cfg.reference_check.synthetic:
         note(
@@ -398,23 +396,30 @@ def result(cfg: "Settings") -> None:
             "not how good the method is."
         )
     print(f"\n  tables, and what every stage counted: {cfg.paths.results}")
+    if (maps := cfg.paths.root / "maps").exists():
+        only = " (season means; in the demo they show the format only)"
+        print(f"  maps at 10 m, GeoTIFF: {maps}{only if cfg.reference_check.synthetic else ''}")
     print("  the run again from its records: uv run blst overview")
 
 
 def leftovers(cfg: "Settings") -> tuple[list[Path], list[Path]]:
     """What a finished run deletes and what it keeps. Kept: the tables, sources placed by
-    hand and, where the downloads cannot be fetched again (offline), the downloads; outside
-    the demo also the maps with their series and the trained map models."""
+    hand and, where the downloads cannot be fetched again (offline), the downloads. Of the
+    maps the demo keeps the season means alone; a real run keeps all maps and, where it
+    trained them, the map models."""
     p = cfg.paths
+    models = [r for r in cfg.runs.values() if r.stage == "maps"]
     keep = [p.results, p.provided] + ([p.raw] if cfg.offline else [])
-    if not cfg.reference_check.synthetic:
-        keep.append(p.root / "maps")
-        if not cfg.models:
-            keep += [p.run(r.name) for r in cfg.runs.values() if r.stage == "maps"]
-    delete = []
-    for path in sorted(p.root.iterdir()):
+    if cfg.reference_check.synthetic:
+        keep += [p.series(variant) for variant in dict.fromkeys(r.variant for r in models)]
+    else:
+        keep += [p.root / "maps"] + ([] if cfg.models else [p.run(r.name) for r in models])
+
+    def beside(path: Path) -> list[Path]:
         if path in keep:
-            continue
-        inside = [k for k in keep if path in k.parents]
-        delete += [c for c in sorted(path.iterdir()) if c not in inside] if inside else [path]
-    return delete, [k for k in keep if k.exists()]
+            return []
+        if any(path in k.parents for k in keep):
+            return [x for child in sorted(path.iterdir()) for x in beside(child)]
+        return [path]
+
+    return beside(p.root), [k for k in keep if k.exists()]

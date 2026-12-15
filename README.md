@@ -33,7 +33,9 @@ The demo runs every stage on real data of inner Berlin (four summers, June and J
 offline from `data-demo/raw/`, with training cut to two epochs and two folds. It shows what
 the chain does and what it writes; its numbers say nothing about the method. The fine
 reference of the last check is synthetic. What stays: the tables and what every stage
-counted, in `data-demo/results/`.
+counted, in `data-demo/results/`, and the season-mean maps at 10 m in
+`data-demo/maps/<model>/series/` (GeoTIFF; after two epochs they show the format of the
+product, not its content).
 
 The demo data (0.9 GB) is published with the data release of the thesis; until then the
 author hands it over on request, to be unpacked to `data-demo/raw/`.
