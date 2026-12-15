@@ -296,6 +296,8 @@ class Plain(string.Formatter):
     """Numbers short, a table of values as `name value` pairs."""
 
     def format_field(self, value: Any, spec: str) -> str:
+        if value != value:
+            raise ValueError("not a number")
         if spec:
             return super().format_field(value, spec)
         if isinstance(value, dict):
@@ -305,8 +307,6 @@ class Plain(string.Formatter):
         if isinstance(value, bool):
             return "yes" if value else "no"
         if isinstance(value, float):
-            if value != value:
-                raise ValueError("not a number")
             return f"{value:.3g}"
         return str(value)
 
