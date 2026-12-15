@@ -212,6 +212,14 @@ STAGES = {
         ("scenes: {partners}",),
         ("reference_check",),
     ),
+    "tidy": Stage(
+        "what stays",
+        "deletes what the finished run no longer needs: downloads and intermediate files. "
+        "The products stay",
+        "the data folder of the run",
+        ("kept: {kept}", "removed: {removed_gb:.1f} GB the run no longer needs"),
+        (),
+    ),
 }
 ORDER = list(STAGES)
 
@@ -280,7 +288,7 @@ def header(cfg: "Settings", stage: str, item: str = "") -> None:
     if item and any(key_of(p.stem) == stage for p in reports.glob(f"{stage}-*.json")):
         print(f"\n  {stage} · {item}")
         return
-    order = [o for o in ORDER if o != "models" or cfg.models]
+    order = [o for o in ORDER if o != "models" or cfg.models]  # fetched only in `blst maps`
     head = f"-- {order.index(stage) + 1}/{len(order)}  {stage} · {s.title} "
     print("\n" + head + "-" * max(0, width() - len(head)))
     block("does", s.does)
@@ -311,7 +319,7 @@ class Plain(string.Formatter):
         return str(value)
 
 
-def out(cfg: "Settings", report: str, counts: dict[str, Any]) -> None:
+def out(report: str, counts: dict[str, Any]) -> None:
     """What the stage produced, from the counts of its report."""
     clear()
     stage = key_of(report)
@@ -324,8 +332,6 @@ def out(cfg: "Settings", report: str, counts: dict[str, Any]) -> None:
             continue
         block(label, text)
         label = ""
-    if report == stage:
-        block(label, f"all numbers: {cfg.paths.report(report)}")
 
 
 def replay(cfg: "Settings") -> None:
@@ -339,7 +345,7 @@ def replay(cfg: "Settings") -> None:
         for path in found:
             if path.stem != stage:
                 print(f"\n  {stage} · {path.stem.removeprefix(stage + '-')}")
-            out(cfg, path.stem, json.loads(path.read_text()))
+            out(path.stem, json.loads(path.read_text()))
     result(cfg)
 
 
@@ -364,6 +370,8 @@ def result(cfg: "Settings") -> None:
         )
         for name, text in counts["comparisons"].items():
             print(f"  {name}: {text}")
+    elif cfg.models:
+        print(f"  maps at 10 m, one per overpass: {cfg.paths.root / 'maps'}")
     else:
         print("  no evaluation yet")
     if cfg.reference_check.synthetic:
@@ -371,21 +379,23 @@ def result(cfg: "Settings") -> None:
             "demo: two epochs on a small excerpt. The numbers show that the chain runs, "
             "not how good the method is."
         )
-    print(f"\n  tables   {cfg.paths.results}")
-    print(f"  reports  {cfg.paths.report('x').parent}")
-    print("  again    blst overview    tidy up    blst clean")
+    print(f"\n  tables, and what every stage counted: {cfg.paths.results}")
+    print("  the run again from its records: uv run blst overview")
 
 
-def clean(cfg: "Settings", tables_only: bool, keep_raw: bool) -> tuple[list[Path], list[Path]]:
-    """What `blst clean` deletes and what it keeps: the products stay (tables, maps and
-    series, map models), or the tables alone; sources placed by hand always stay."""
+def leftovers(cfg: "Settings") -> tuple[list[Path], list[Path]]:
+    """What a finished run deletes and what it keeps. Kept: the tables, sources placed by
+    hand and, where the downloads cannot be fetched again (offline), the downloads; outside
+    the demo also the maps with their series and the trained map models."""
     p = cfg.paths
-    keep = [p.results, p.provided] + ([p.raw] if keep_raw else [])
-    if not tables_only:
-        keep += [p.root / "maps", *(p.run(r.name) for r in cfg.runs.values() if r.stage == "maps")]
+    keep = [p.results, p.provided] + ([p.raw] if cfg.offline else [])
+    if not cfg.reference_check.synthetic:
+        keep.append(p.root / "maps")
+        if not cfg.models:
+            keep += [p.run(r.name) for r in cfg.runs.values() if r.stage == "maps"]
     delete = []
     for path in sorted(p.root.iterdir()):
-        if path in keep or path == p.report("x").parent:
+        if path in keep:
             continue
         inside = [k for k in keep if path in k.parents]
         delete += [c for c in sorted(path.iterdir()) if c not in inside] if inside else [path]

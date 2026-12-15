@@ -1,4 +1,4 @@
-"""A stage's counts in reports/<stage>.json: what it did, and the mark that it finished."""
+"""A stage's counts in results/reports/<stage>.json: what it did, and the mark that it finished."""
 
 import json
 import os
@@ -33,7 +33,7 @@ def done(cfg: "Settings", stage: str, force: bool) -> bool:
     """A stage with its report has finished: nothing to do unless forced."""
     if force or not cfg.paths.report(stage).exists():
         return False
-    narrate.step(f"{stage}: exists, skipped (--force to recompute)")
+    narrate.step(f"{stage}: exists, skipped")
     return True
 
 
@@ -56,4 +56,4 @@ def write(cfg: "Settings", stage: str, counts: dict[str, Any]) -> None:
     stamp = {"commit": commit(), "time": datetime.now(UTC).isoformat(timespec="seconds")}
     path.write_text(json.dumps(stamp | counts, indent=2, default=str) + "\n")
     path.with_suffix(".running").unlink(missing_ok=True)
-    narrate.out(cfg, stage, counts)
+    narrate.out(stage, counts)

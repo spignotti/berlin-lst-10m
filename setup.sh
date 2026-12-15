@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Guided setup: ./setup.sh [demo|use|full]
-# demo: the Python environment and the demo run on a small part of Berlin.
-# use:  the environment and the maps of a year from the published models, without training.
-# full: the environment, the sources that need an account or a file, and the Google Cloud
-#       project that trains the networks and the random forests.
+# Guided setup: ./setup.sh asks what you want to do, prepares it and names the one command
+# that runs it.
+#   1 demo      the whole chain on a small part of Berlin
+#   2 maps      the maps of one summer from the published models, without training
+#   3 full run  everything of the thesis; prepares the sources that need an account or a
+#               file and the Google Cloud project that trains the networks
 # Nothing is installed or created without a question first.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -24,12 +25,12 @@ offer() {
     if ask "  Run it?"; then "$@"; else echo "  skipped"; fi
 }
 
-mode=${1:-}
-while [[ $mode != demo && $mode != use && $mode != full ]]; do
-    echo "demo: the chain on a small part of Berlin; use: maps of a year from the published"
-    echo "models; full: the whole thesis run with training in the cloud."
-    read -r -p "[demo/use/full] " mode
-done
+echo "What do you want to do?"
+echo "  1  demo      the whole chain on a small part of Berlin, about 10 minutes"
+echo "  2  maps      the maps of one summer from the published models, without training"
+echo "  3  full run  everything of the thesis, with training in the cloud"
+mode=
+while [[ $mode != [123] ]]; do read -r -p "[1/2/3] " mode; done
 
 step "Python environment"
 if ! command -v uv >/dev/null; then
@@ -39,9 +40,9 @@ if ! command -v uv >/dev/null; then
 fi
 echo "uv installs Python $(cat .python-version) and the pinned packages of uv.lock into .venv/"
 offer uv sync
-uv run blst --help >/dev/null && echo "blst is ready: uv run blst --help lists the stages"
+uv run blst --help >/dev/null && echo "blst is ready."
 
-if [[ $mode == demo ]]; then
+if [[ $mode == 1 ]]; then
     step "Demo data"
     if [[ -d data-demo/raw ]]; then
         echo "data-demo/raw is there ($(du -sh data-demo/raw | cut -f1)): the demo runs offline."
@@ -53,24 +54,17 @@ if [[ $mode == demo ]]; then
         fi
     else
         echo "data-demo/raw is missing and the data release is not published yet."
-        echo "Without it the demo fetches its sources itself and needs what the full run needs."
+        exit 1
     fi
 
-    step "Demo run"
-    echo "The plan, without computing anything:"
-    echo "  uv run snakemake everything --configfile config/demo.yaml -n"
-    echo "The run (53 steps, about 10 minutes on a laptop with a GPU). Every stage says what"
-    echo "it does, what it reads, which rule a check fixed, and what came out:"
-    offer uv run snakemake everything --configfile config/demo.yaml
-
-    step "Tidy up"
-    echo "The run left about 3 GB of intermediate files in data-demo. The tables and the"
-    echo "reports of the stages (data-demo/results) are all the demo is for:"
-    if [[ -n $DEMO_DATA_URL ]]; then
-        offer uv run blst clean --config config/full.yaml --config config/demo.yaml --tables-only
-    else
-        offer uv run blst clean --config config/full.yaml --config config/demo.yaml --tables-only --keep-raw
-    fi
+    step "Ready"
+    echo "The demo runs every stage on real data of inner Berlin, with training cut to two"
+    echo "epochs: it shows what the chain does, its numbers say nothing about the method."
+    echo "Each stage says what it does, what it reads and what came out. At the end the run"
+    echo "tidies up: the result tables stay in data-demo/results, next to the demo data."
+    echo "Start it with:"
+    echo
+    echo "  uv run blst demo"
     exit 0
 fi
 
@@ -85,21 +79,16 @@ cds() {
     echo "Free disk space here: $(df -h . | awk 'NR==2 {print $4}')."
 }
 
-if [[ $mode == use ]]; then
+if [[ $mode == 2 ]]; then
     step "Sources"
     cds
-    step "Maps of a year from the published models"
-    echo "The models are fetched, nothing is trained; a GPU is used if there is one. The sources"
-    echo "of the year are fetched, the maps are written for every Landsat overpass with a"
-    echo "Sentinel-2 partner, and the map checks say how far the maps agree with Landsat."
-    read -r -p "Year (May to September must be over): " year
-    [[ $year =~ ^20[0-9]{2}$ ]] || { echo "Not a year: $year"; exit 1; }
-    file=config/year-$year.yaml
-    printf 'extends: use.yaml\ndata: data-%s\nperiod:\n  years: [%s]\n  end: %s-09-30\n' \
-        "$year" "$year" "$year" > "$file"
-    echo "Wrote $file (years before 2024: see the note on building models in config/use.yaml)."
-    offer uv run snakemake products --configfile "$file"
-    echo "Maps: data-$year/maps/. Series and checks: data-$year/results/."
+
+    step "Ready"
+    echo "The models are fetched, nothing is trained; a GPU is used if there is one. The command"
+    echo "asks for the year, fetches its sources and writes a map for every Landsat overpass with"
+    echo "a Sentinel-2 partner to data-<year>/maps. Start it with:"
+    echo
+    echo "  uv run blst maps"
     exit 0
 fi
 
@@ -173,23 +162,13 @@ request CustomModelTrainingPreemptibleL4GPUsPerProjectPerRegion "$gpus" l4-spot
 request CustomModelTrainingN2CPUsPerProjectPerRegion 96 n2-cpus
 
 cat >cloud/env.sh <<EOF
-export BLST_PROJECT=$project BLST_REGION=$region BLST_BUCKET=$bucket
+export BLST_PROJECT=$project BLST_REGION=$region BLST_BUCKET=$bucket BLST_JOBS=$gpus
 EOF
-echo "Wrote cloud/env.sh with project, region and bucket."
+echo "Wrote cloud/env.sh with project, region, bucket and runs at once."
 
-step "The full run, in this order"
-cat <<EOF
-  uv run snakemake data/reports/patches.json     # data stages, local
-  source cloud/env.sh
-  uv run cloud/submit.py image --yes             # build the training image
-  uv run cloud/submit.py upload --yes            # what training reads, into the bucket
-  uv run cloud/submit.py submit --stage development --jobs $gpus --watch 10 --yes
-  uv run cloud/submit.py fetch --yes             # models and curves back
-  uv run snakemake development                   # results/development_*.csv decide the training block
-  # the same three lines for --stage comparison, maps and reference, then:
-  uv run snakemake                               # evaluation of the check year
-  uv run snakemake test                          # the test year, once
-  uv run snakemake products                      # maps, series, checks
-  uv run cloud/submit.py clean --yes             # empty the bucket
-Every cloud step prints what it would do when --yes is left out.
-EOF
+step "Ready"
+echo "The full run goes part by part: data, development, comparison, test year, maps. The"
+echo "command shows where the run stands and asks before it starts the next part; training"
+echo "runs as jobs in the project above. Start it, and go on later, with:"
+echo
+echo "  uv run blst full"

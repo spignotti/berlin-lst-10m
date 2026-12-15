@@ -9,58 +9,62 @@ repository is the chain that produces every number and map in it.
 ## Run
 
 ```bash
-./setup.sh demo
+./setup.sh
 ```
 
-The script sets up the Python environment and starts the demo; `./setup.sh full` leads through
-the sources and the Google Cloud project of the full run. By hand:
+asks what you want to do, prepares it and names the one command that runs it. No command
+takes an option; what is open is asked.
 
-```bash
-uv sync
-uv run snakemake everything --configfile config/demo.yaml
-```
+| Command | What it does |
+|---|---|
+| `uv run blst demo` | the whole chain on a small part of Berlin, about ten minutes on a laptop |
+| `uv run blst maps` | the maps of one summer from the published models, without training |
+| `uv run blst full` | the run of the thesis, part by part |
+| `uv run blst overview` | a finished run again, from its records |
 
-The demo runs the whole chain on a small part of Berlin with tiny settings, offline from the
-cache in `data-demo/raw/`. Its numbers mean nothing; it shows that every stage runs and what it
-writes. While it runs, every stage says what it does, what it reads, which rule a check in
-`decisions/` fixed and what came out; the run ends with the errors of the methods
-(`uv run blst overview` prints all of it again from the reports).
+While a run works, every stage says what it does, what it reads, which rule a check in
+`decisions/` fixed and what came out. The last stage tidies up: downloads and intermediate
+files go, the products stay. The run ends with the errors of the methods.
 
-A run keeps its downloads and intermediate files so that it can go on after an interruption.
-`uv run blst clean` deletes them once it is finished and keeps the products: the tables with
-the stages' reports, the maps and series, the map models (`--tables-only`: the tables alone).
+### Demo
 
-### Maps of a year from the published models
+The demo runs every stage on real data of inner Berlin (four summers, June and July),
+offline from `data-demo/raw/`, with training cut to two epochs and two folds. It shows what
+the chain does and what it writes; its numbers say nothing about the method. The fine
+reference of the last check is synthetic. What stays: the tables and what every stage
+counted, in `data-demo/results/`.
 
-```bash
-./setup.sh use
-```
+### Maps of a summer
 
-asks for a year and runs the data stages, the maps, the series and the map checks for it with
-the trained models of the thesis (`config/use.yaml`): nothing is trained, a laptop is enough,
-a GPU is used if there is one. Landsat, Sentinel-2 and ERA5-Land of the year are fetched
-like in the full run; building, vegetation and imperviousness layers take the latest vintage
-Berlin has published (`static.vintages`, to be extended when a new one appears). The map
-checks say how far the year's maps agree with Landsat at 100 m, how stable they are over the
-seeds and whether they show steps at the tile borders; without a fine reference there is no
-error at 10 m.
+`uv run blst maps` asks for the year and runs the data stages, the maps, the series and the
+map checks with the trained models of the thesis (`config/use.yaml`): nothing is trained, a
+laptop is enough, a GPU is used if there is one. Landsat, Sentinel-2 and ERA5-Land of the
+year are fetched like in the full run; building, vegetation and imperviousness layers take
+the latest vintage Berlin has published (`static.vintages`, to be extended when a new one
+appears). The map checks say how far the year's maps agree with Landsat at 100 m, how stable
+they are over the seeds and whether they show steps at the tile borders; without a fine
+reference there is no error at 10 m. What stays: `data-<year>/maps/` and
+`data-<year>/results/`.
 
 ### The full run
 
-The full run uses `config/full.yaml` (the default); `./setup.sh full` leads through it. Its
-targets:
+`uv run blst full` shows which parts are done and asks before it starts the next:
 
-| Target | What it produces |
+| Part | What it does |
 |---|---|
-| `snakemake development` | data stages and the development stage with its tables |
-| `snakemake` | the same, the comparison and the evaluation of the check year |
-| `snakemake test` | the same evaluation with the test year added |
-| `snakemake products` | maps, time series, map checks, check against a fine reference |
-| `snakemake everything` | all of the above |
+| data | fetches the sources and cuts the training patches |
+| development | trains the development runs; its tables decide the `training` block of `config/full.yaml` |
+| comparison | trains one network per variant and fold and the random forests, evaluates the check year |
+| test | repeats the evaluation with the test year, once |
+| maps | trains the map models, writes the maps, their series and checks |
 
-Every stage is also a command of its own: `uv run blst --help`. Training and the random
-forest can run as jobs on Google Cloud (`uv run python cloud/submit.py --help`); they run the
-same commands as the local chain.
+With the Google Cloud project that `./setup.sh` prepares, training and the random forests run
+there as jobs (`cloud/submit.py`), with the same stage commands as on a laptop; the command
+waits for them and fetches their results. It can be stopped and started again at any point.
+At the end it asks before it deletes downloads and intermediate files; tables, maps and the
+map models stay.
+
+The chain itself is the `Snakefile`: one rule per stage, each stage one `blst stage <name>`.
 
 ## Where things are
 
@@ -81,7 +85,7 @@ anywhere else. The data root is `data/` (`data-demo/` for the demo).
 | `predictions/<name>/<year>.parquet` | measurement and prediction per valid 100 m cell, for every run and reference method | `predict`, `reference` |
 | `results/` | every table of the thesis as CSV (see below) | `describe`, `evaluate`, `map-checks`, `series`, `reference-check` |
 | `maps/<model>/` | one map per overpass at 10 m (mean and spread over three networks), season means and persistence under `series/` | `maps`, `series` |
-| `reports/<stage>.json` | what a stage counted and dropped, with code version and time | every stage |
+| `results/reports/<stage>.json` | what a stage counted and dropped, with code version and time | every stage |
 
 ## Results
 

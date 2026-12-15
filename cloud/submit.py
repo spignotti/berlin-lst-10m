@@ -1,10 +1,11 @@
 """Training and the random forests in the cloud: one Vertex AI custom job per run (GPU) or per
 forest (CPU, its years one after the other), each running cloud/job.sh.
 
-Run from the repository root, `uv run cloud/submit.py <step> ...`, the steps in this order:
-image, upload, submit (again to top up, or with --watch), status, fetch, clean. Every step
+`uv run blst full` runs the steps in this order: image, upload, submit --watch, fetch. By hand,
+from the repository root: `uv run cloud/submit.py <step>`, also status and clean. Every step
 prints its gcloud commands and runs them only with --yes. Project, region and bucket come
-from the options or from BLST_PROJECT, BLST_REGION and BLST_BUCKET.
+from BLST_PROJECT, BLST_REGION and BLST_BUCKET (cloud/env.sh), the settings file from
+BLST_CONFIG like for blst.
 """
 
 import hashlib
@@ -39,10 +40,6 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 Project = Annotated[str | None, typer.Option(envvar="BLST_PROJECT", help="Project id.")]
 Region = Annotated[str | None, typer.Option(envvar="BLST_REGION", help="Region of all parts.")]
 Bucket = Annotated[str | None, typer.Option(envvar="BLST_BUCKET", help="Bucket, no gs://.")]
-Configs = Annotated[
-    list[Path] | None,
-    typer.Option("--config", "-c", help="Files in config/, as for blst (default: full.yaml)."),
-]
 Prefix = Annotated[str | None, typer.Option(help="Bucket folder (default: data root's name).")]
 Yes = Annotated[bool, typer.Option("--yes", help="Run the commands, not only print them.")]
 
@@ -59,12 +56,12 @@ def required(**values: str | None) -> None:
         stop(f"missing: {', '.join(missing)}")
 
 
-def settings(configs: list[Path] | None) -> tuple[Settings, list[str]]:
-    """Settings, and the config files as paths inside the image (relative to the repository)."""
-    files = configs or [Path("config/full.yaml")]
-    if any(not f.resolve().is_relative_to(REPO / "config") for f in files):
-        stop("config files must lie in config/, which the image holds")
-    return load(files), [f.resolve().relative_to(REPO).as_posix() for f in files]
+def settings() -> tuple[Settings, str]:
+    """Settings, and their file as a path inside the image (relative to the repository)."""
+    file = Path(os.environ.get("BLST_CONFIG", "config/full.yaml")).resolve()
+    if not file.is_relative_to(REPO / "config"):
+        stop("the settings file must lie in config/, which the image holds")
+    return load([file]), file.relative_to(REPO).as_posix()
 
 
 def folder(cfg: Settings, bucket: str, prefix: str | None) -> tuple[str, str]:
@@ -137,12 +134,11 @@ def forest_years(cfg: Settings) -> list[int]:
     return [*cfg.stages.comparison.check_years, *cfg.stages.comparison.test_years]
 
 
-def commands(cfg: Settings, job: str, configs: list[str]) -> list[str]:
+def commands(cfg: Settings, job: str) -> list[str]:
     """blst's arguments for each command of a job: a run's training or a forest's years."""
-    flags = " ".join(f"--config {c}" for c in configs)
     if job in cfg.runs:
-        return [f"train {job} {flags}"]
-    return [f"reference {job} {year} {flags}" for year in forest_years(cfg)]
+        return [f"stage train {job}"]
+    return [f"stage reference {job} {year}" for year in forest_years(cfg)]
 
 
 def targets(cfg: Settings, job: str) -> list[Path]:
@@ -159,13 +155,16 @@ def finished(base: str) -> set[str]:
     }
 
 
-def job_spec(image: str, base: str, job: str, commands: list[str], pool: dict, spot: bool) -> dict:
+def job_spec(
+    image: str, base: str, job: str, commands: list[str], config: str, pool: dict, spot: bool
+) -> dict:
     """CustomJobSpec of one job: one machine running cloud/job.sh on the mounted bucket."""
     args = [f"/gcs/{base.removeprefix('gs://')}", job, *commands]
     container = {"imageUri": image, "args": args}
     gpus = pool["machineSpec"].get("acceleratorCount", 0)  # job.sh stops if it sees fewer
     container["env"] = [
         {"name": "BLST_COMMIT", "value": commit()},  # no repository in the image
+        {"name": "BLST_CONFIG", "value": config},
         {"name": "BLST_GPUS", "value": str(gpus)},
     ]
     return {
@@ -179,6 +178,10 @@ def image(project: Project = None, region: Region = None, yes: Yes = False) -> N
     """Build the training image with Cloud Build and push it to Artifact Registry."""
     required(project=project, region=region)
     uri = image_uri(project, region)
+    describe = ["gcloud", "artifacts", "docker", "images", "describe", uri, f"--project={project}"]
+    if yes and not subprocess.run(describe, capture_output=True).returncode:
+        print(f"image: {uri} is built")
+        return
     step = {"name": "gcr.io/cloud-builders/docker", "env": ["DOCKER_BUILDKIT=1"]}
     step["args"] = ["build", "-f", "cloud/Dockerfile", "-t", uri, "."]
     config = spec_file({"steps": [step], "images": [uri]})
@@ -188,12 +191,10 @@ def image(project: Project = None, region: Region = None, yes: Yes = False) -> N
 
 
 @app.command()
-def upload(
-    config: Configs = None, bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False
-) -> None:
+def upload(bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False) -> None:
     """Mirror the jobs' inputs of the data tree into <prefix>/data/ of the bucket."""
     required(bucket=bucket)
-    cfg, _ = settings(config)
+    cfg, _ = settings()
     inputs = job_inputs(cfg)
     if missing := [str(p) for p in inputs if not p.exists()]:
         stop(f"run the stages up to patches first, missing: {missing}")
@@ -217,9 +218,9 @@ def upload(
 def submit(
     names: Annotated[list[str] | None, typer.Argument(help="Runs or forests.")] = None,
     stage: Annotated[
-        str | None, typer.Option(help="Instead of names: development, comparison, maps, reference.")
+        list[str] | None,
+        typer.Option(help="Instead of names: development, comparison, maps, reference."),
     ] = None,
-    config: Configs = None,
     project: Project = None,
     region: Region = None,
     bucket: Bucket = None,
@@ -231,17 +232,18 @@ def submit(
     gpus: Annotated[int, typer.Option(help="GPUs per run; 0 for a CPU-only test.")] = 1,
     spot: Annotated[bool, typer.Option(help="Spot VMs: cheaper, may restart.")] = True,
     disk_gb: Annotated[int, typer.Option(help="Boot disk (GB), holds the copied inputs.")] = 100,
-    jobs: Annotated[int, typer.Option(help="Jobs at once, within the quota.")] = 4,
+    jobs: Annotated[
+        int, typer.Option(envvar="BLST_JOBS", help="Jobs at once, within the quota.")
+    ] = 4,
     watch: Annotated[int, typer.Option(help="Top up every this many minutes; 0: once.")] = 0,
     yes: Yes = False,
 ) -> None:
     """One job per run or forest whose outputs are missing, locally and in the bucket."""
     required(project=project, region=region, bucket=bucket)
-    cfg, configs = settings(config)
-    if stage == "reference":
-        names = forests(cfg)
-    elif not names:
-        names = [r.name for r in cfg.runs.values() if r.stage == stage]
+    cfg, config = settings()
+    if stage:
+        names = [r.name for r in cfg.runs.values() if r.stage in stage]
+        names += forests(cfg) if "reference" in stage else []
     if not names or not set(names) <= {*cfg.runs, *forests(cfg)}:
         stop(f"name runs or forests, or a --stage, not {names or stage}")
     names = [n for n in names if not all(p.exists() for p in targets(cfg, n))]
@@ -275,17 +277,18 @@ def submit(
         for name in pending[: max(jobs - len(active), 0) if yes else None]:
             cmd = ["gcloud", "ai", "custom-jobs", "create", *where, f"--display-name=blst-{name}"]
             cmd += [f"--labels=blst_prefix={label},blst_job={name}"]
-            spec = job_spec(uri, base, name, commands(cfg, name, configs), pool(name), spot)
+            spec = job_spec(uri, base, name, commands(cfg, name), config, pool(name), spot)
             run([*cmd, f"--config={spec_file(spec)}"], yes)
             submitted.add(name)
         if not (yes and watch and (pending or active)):
             break
         time.sleep(watch * 60)
+    if yes and watch and (left := sorted(set(names) - finished(base))):
+        stop(f"not finished, see `status`: {left}; submit again sends them again")
 
 
 @app.command()
 def status(
-    config: Configs = None,
     project: Project = None,
     region: Region = None,
     bucket: Bucket = None,
@@ -294,7 +297,7 @@ def status(
 ) -> None:
     """The jobs of this bucket folder and their states."""
     required(project=project, region=region, bucket=bucket)
-    cfg, _ = settings(config)
+    cfg, _ = settings()
     label = folder(cfg, bucket, prefix)[0]
     cmd = ["gcloud", "ai", "custom-jobs", "list", f"--project={project}", f"--region={region}"]
     fields = "table(labels.blst_job,state,createTime,endTime,name.basename():label=ID)"
@@ -302,12 +305,10 @@ def status(
 
 
 @app.command()
-def fetch(
-    config: Configs = None, bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False
-) -> None:
+def fetch(bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False) -> None:
     """Copy the outputs of finished jobs into the local data tree, Snakemake's targets last."""
     required(bucket=bucket)
-    cfg, _ = settings(config)
+    cfg, _ = settings()
     base = folder(cfg, bucket, prefix)[1]
     root = cfg.paths.root
     if not yes:
@@ -327,16 +328,14 @@ def fetch(
             for local, sources in by_folder.items():
                 local.mkdir(parents=True, exist_ok=True)
                 run(["gcloud", "storage", "cp", *sources, f"{local}/"], yes)
-    print(f"fetch: {len(names)} jobs; `snakemake` goes on from their outputs")
+    print(f"fetch: {len(names)} jobs; the chain goes on from their outputs")
 
 
 @app.command()
-def clean(
-    config: Configs = None, bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False
-) -> None:
+def clean(bucket: Bucket = None, prefix: Prefix = None, yes: Yes = False) -> None:
     """Delete the bucket folder, inputs and results; refuses while a finished job is not fetched."""
     required(bucket=bucket)
-    cfg, _ = settings(config)
+    cfg, _ = settings()
     base = folder(cfg, bucket, prefix)[1]
     if yes:
         jobs = finished(base) & {*cfg.runs, *forests(cfg)}

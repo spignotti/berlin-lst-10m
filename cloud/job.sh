@@ -4,7 +4,8 @@
 # Usage: job.sh <bucket folder> <job> <command> [<command> ...]
 #   bucket folder: /gcs/<bucket>/<prefix>, inputs in data/, outputs go to out/ (same layout)
 #   job: the run or forest the job is named after
-#   command: blst's arguments as one string, e.g. "train comparison-l1-fold0 --config config/full.yaml"
+#   command: blst's arguments as one string, e.g. "stage train comparison-l1-fold0"; the
+#   settings file is the one BLST_CONFIG names
 set -euo pipefail
 
 remote=$1 job=$2

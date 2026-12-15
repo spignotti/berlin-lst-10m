@@ -1,20 +1,13 @@
-# The chain, one rule per stage. Each stage writes reports/<stage>.json last, so a report is
-# the stage's output here.
-# Demo: snakemake everything --configfile config/demo.yaml --cores 1
+# The chain, one rule per stage. Each stage writes results/reports/<stage>.json last, so a
+# report is the stage's output here. `blst demo`, `blst maps` and `blst full` run it; the
+# settings file is the one BLST_CONFIG names (default config/full.yaml).
 
-import os
 import re
 
-from blst import narrate
+from blst.narrate import ORDER
 from blst.settings import load
 
-configfile: "config/full.yaml"
-
-# Snakemake lists --configfile files before the one above; blst merges in the given order,
-# so the base file goes first and every file is passed once.
-CONFIGS = list(dict.fromkeys(os.path.abspath(f) for f in ["config/full.yaml", *workflow.overwrite_configfiles]))
-cfg = load(CONFIGS)
-narrate.banner(cfg)
+cfg = load()
 P = cfg.paths
 RUNS = cfg.runs.values()
 DEV = [r.name for r in RUNS if r.stage == "development"]
@@ -30,7 +23,7 @@ TEST = cfg.stages.comparison.test_years
 
 
 def blst(command):
-    return f"blst {command} " + " ".join(f"--config {f}" for f in CONFIGS)
+    return f"blst stage {command}"
 
 
 def report(stage):
@@ -53,6 +46,13 @@ rule all:
         report("evaluate"),
 
 
+# The data stages alone: everything before the first training.
+rule data:
+    input:
+        report("patches"),
+        report("describe"),
+
+
 # The development alone: its tables decide the frozen `training` block before the
 # comparison is trained.
 rule development:
@@ -72,12 +72,7 @@ rule products:
         report("reference-check") if REFERENCE_CHECK else [],
 
 
-# After a run: the errors of the methods and where the tables are.
-onsuccess:
-    shell(blst("overview --result"))
-
-
-# The whole chain in one go, for the demo run.
+# The whole chain in one go: the demo run.
 rule everything:
     input:
         rules.all.input,
@@ -170,7 +165,7 @@ rule evaluate_development:
         predictions(DEV, cfg.stages.development.check_years),
         report("patches"),
     output: report("evaluate-development")
-    shell: blst("evaluate --development")
+    shell: blst("evaluate-development")
 
 
 rule evaluate:
@@ -187,7 +182,7 @@ rule evaluate_test:
         report("evaluate"),
         predictions(COMPARISON + REFERENCE, TEST),
     output: report("evaluate-test")
-    shell: blst("evaluate --test")
+    shell: blst("evaluate-test")
 
 
 rule maps:
@@ -212,6 +207,13 @@ rule reference_check:
     input:
         [] if cfg.reference_check.synthetic else str(P.reference_scenes),
         report("maps"),
+        report("urban-structure"),
         predictions(REFERENCE, CHECK),
     output: report("reference-check")
     shell: blst("reference-check")
+
+
+# Of the jobs that can run, the earlier stage of the chain goes first.
+for rule_ in workflow.rules:
+    if (name := rule_.name.replace("_", "-")) in ORDER:
+        rule_.priority = len(ORDER) - ORDER.index(name)

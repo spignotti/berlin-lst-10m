@@ -232,4 +232,4 @@ class DataTree:
 
     def report(self, stage: str) -> Path:
         # Counts of a stage, JSON; written by blst.report.
-        return self.root / "reports" / f"{stage}.json"
+        return self.results / "reports" / f"{stage}.json"

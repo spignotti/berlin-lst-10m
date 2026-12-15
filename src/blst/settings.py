@@ -290,8 +290,10 @@ def read(file: str | Path) -> dict:
     return data
 
 
-def load(files: Iterable[str | Path]) -> Settings:
-    """Settings from one or more YAML files, later files overriding earlier ones."""
+def load(files: Iterable[str | Path] = ()) -> Settings:
+    """Settings from YAML files, later files overriding earlier ones. Without files: the one
+    named by BLST_CONFIG (the commands of `blst` set it), else config/full.yaml."""
+    files = list(files) or [os.environ.get("BLST_CONFIG", "config/full.yaml")]
     data: dict = {}
     for file in files:
         data = deep_merge(data, read(file))
