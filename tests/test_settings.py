@@ -15,7 +15,7 @@ def test_full_runs():
     }
     run = cfg.runs["comparison-l4-fold2"]
     assert (run.variant, run.fold, run.seed) == ("l4", 2, 2)
-    assert all(r.fold == 0 for r in cfg.runs.values() if r.stage == "development")
+    assert all(r.fold == 2 for r in cfg.runs.values() if r.stage == "development")
     assert cfg.runs["development-l4-6-epochs80"].training.ema
 
 
