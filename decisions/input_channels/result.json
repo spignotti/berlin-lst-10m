@@ -379,8 +379,7 @@
   "t2m": 0.0,
   "ssrd": 0.0,
   "wind": 0.0,
-  "precip_48h": 0.0,
-  "ssrd_72h_mean": 0.0
+  "precip_48h": 0.0
  },
  "image_channels": {
   "names": [
