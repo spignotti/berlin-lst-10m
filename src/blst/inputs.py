@@ -247,6 +247,14 @@ def _static(cfg: "Settings", layer: str, year: int) -> np.ndarray:
     return _CACHE[key]
 
 
+def preload(cfg: "Settings", years: list[int]) -> None:
+    """Read the static layers of the years now. Worker processes forked afterwards share them;
+    otherwise each worker reads and holds its own copy (73 MB per layer and vintage)."""
+    for layer in STATIC_LAYERS:
+        for year in years:
+            _static(cfg, layer, year)
+
+
 def _table(path: Path) -> pd.DataFrame:
     key = ("table", path)
     if key not in _CACHE:

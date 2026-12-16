@@ -25,5 +25,7 @@ COPY cloud/job.sh cloud/job.sh
 # Vertex AI mounts the GPU driver here; without the path torch sees no GPU.
 ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64 \
     NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility
+# Every data loader process has its own GDAL block cache, by default 5 % of the memory each.
+ENV GDAL_CACHEMAX=64
 ENV PATH=/app/.venv/bin:/usr/local/nvidia/bin:$PATH PYTHONUNBUFFERED=1
 ENTRYPOINT ["cloud/job.sh"]

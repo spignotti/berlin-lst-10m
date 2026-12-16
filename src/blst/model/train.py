@@ -15,7 +15,7 @@ from lightning.pytorch.callbacks import WeightAveraging
 from torch.optim.swa_utils import get_ema_avg_fn
 from torch.utils.data import DataLoader
 
-from blst import report
+from blst import inputs, report
 from blst.channels import channels
 from blst.model import build, save
 from blst.model.task import Task
@@ -64,6 +64,8 @@ def run(cfg: "Settings", run_name: str, force: bool = False) -> None:
     if train_table.empty:
         raise ValueError(f"{run_name}: no training patch")
     workers = min(8, os.cpu_count() or 1) if torch.cuda.is_available() else 0
+    if workers:
+        inputs.preload(cfg, sorted({*train_table.year, *check_table.year}))
 
     def loader(table: pd.DataFrame, shift: bool, shuffle: bool) -> DataLoader:
         data = dataset.Windows(cfg, spec, table, norm, shift)
