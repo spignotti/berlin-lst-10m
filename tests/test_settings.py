@@ -9,7 +9,7 @@ DEMO = ["config/full.yaml", "config/demo.yaml"]
 def test_full_runs():
     cfg = load(FULL)
     assert Counter(r.stage for r in cfg.runs.values()) == {
-        "development": 14,
+        "development": 16,
         "comparison": 30,
         "maps": 6,
     }

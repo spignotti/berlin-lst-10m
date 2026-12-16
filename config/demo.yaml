@@ -31,8 +31,8 @@ stages:
 
 runs:
   development:
-    - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0}
-    - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0}
+    - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: false, shifted_windows: false}}
+    - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: false, shifted_windows: false}}
     - {name: development-l1-1-candidates, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, ema: true}}
     - {name: development-l4-1-candidates, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, ema: true}}
   comparison:

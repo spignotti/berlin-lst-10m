@@ -154,7 +154,8 @@ def evaluate(cfg, positions: pd.DataFrame) -> dict[str, pd.DataFrame]:
         final += final_state(cfg, r)
         step(f"  {r.name}: " + ", ".join(f"{x['area']} {x['state']} {x['mae']:.3f} K" for x in e))
     errors = pd.DataFrame(errors)
-    steps, adopt = adoption(errors, runs, cfg.evaluate.min_difference_k)
+    candidates = [r for r in runs if r.training != cfg.training]  # the frozen state is no step
+    steps, adopt = adoption(errors, candidates, cfg.evaluate.min_difference_k)
     adopt = join_fine(cfg, adopt, steps)
     return {
         "development_errors": errors,
