@@ -32,6 +32,7 @@ GPU_MACHINE = "g2-standard-8"  # one NVIDIA L4
 # A forest grows its trees on all cores, about 4 GB at peak: high-CPU N2, available for training
 # in every region with a quota of its own (Number of N2 CPUs for training).
 CPU_MACHINE = "n2-highcpu-32"
+TIMEOUT = "43200s"  # 12 hours: ends a job that hangs; Vertex AI alone would wait 7 days
 
 # gcloud's download of a large file in slices can hang at the end (seen on macOS): one stream.
 os.environ.setdefault("CLOUDSDK_STORAGE_SLICED_OBJECT_DOWNLOAD_THRESHOLD", "0")
@@ -169,7 +170,7 @@ def job_spec(
     ]
     return {
         "workerPoolSpecs": [pool | {"replicaCount": 1, "containerSpec": container}],
-        "scheduling": {"strategy": "SPOT" if spot else "STANDARD"},
+        "scheduling": {"strategy": "SPOT" if spot else "STANDARD", "timeout": TIMEOUT},
     }
 
 
