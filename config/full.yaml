@@ -92,8 +92,8 @@ model:
   coarse_offset_k: 270            # coarse input channel = (K - 270) / 130, a fixed affine
   coarse_scale_k: 130
 
-# Training of the comparison and map runs: the state frozen after the development, checked by
-# its runs 7 (results/development_adoption.csv; rules in blst.evaluate.development).
+# Training of the comparison and map runs: the state adopted in the development
+# (results/development_adoption.csv; rules in blst.evaluate.development).
 training:
   batch_size: 16
   lr: 3.0e-4
@@ -111,10 +111,11 @@ stages:
   maps: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]}
 
 runs:
-  # Development: L1 and L4, candidates cumulative in fixed order, all hold out fold 2, the one
+  # Development: L1 and L4, candidates in fixed order, each on top of those
+  # adopted before it. All hold out fold 2, the one
   # whose urban structure is closest to all folds together (results/describe_folds.csv).
   # Candidate 7 (ema) is a switch on the pair with 80 epochs, not a run of its own. `start`
-  # holds the starting values; the last pair trains with the frozen `training` block.
+  # holds the starting values.
   development:
     - {name: development-l1-0-baseline, variant: l1, fold: 2, seed: 0, training: &start {batch_size: 4, lr: 1.0e-3, smooth_coarse: false, shifted_windows: false}}
     - {name: development-l4-0-baseline, variant: l4, fold: 2, seed: 0, training: *start}
@@ -126,12 +127,10 @@ runs:
     - {name: development-l4-3-batch16, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16}}
     - {name: development-l1-4-decay, variant: l1, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
     - {name: development-l4-4-decay, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
-    - {name: development-l1-5-lr, variant: l1, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
-    - {name: development-l4-5-lr, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
-    - {name: development-l1-6-epochs80, variant: l1, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
-    - {name: development-l4-6-epochs80, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
-    - {name: development-l1-7-frozen, variant: l1, fold: 2, seed: 0}
-    - {name: development-l4-7-frozen, variant: l4, fold: 2, seed: 0}
+    - {name: development-l1-5-lr, variant: l1, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, lr: 3.0e-4}}
+    - {name: development-l4-5-lr, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, lr: 3.0e-4}}
+    - {name: development-l1-6-epochs80, variant: l1, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, lr: 3.0e-4, epochs: 80, ema: true}}
+    - {name: development-l4-6-epochs80, variant: l4, fold: 2, seed: 0, training: {<<: *start, smooth_coarse: true, shifted_windows: true, batch_size: 16, lr: 3.0e-4, epochs: 80, ema: true}}
   # Comparison: every variant x every fold of patches.folds, seed = fold index;
   # named comparison-<variant>-fold<k>
   comparison:

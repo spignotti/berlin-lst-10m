@@ -98,7 +98,7 @@ def fine(cfg, run: str) -> pd.Series:
 
 
 def adoption(cfg, errors: pd.DataFrame, runs: list):
-    """Each step of the run list against the step before, and EMA against the final state.
+    """Each step of the run list against the last adopted one, and EMA against the final state.
 
     A step is a set of runs with the same training settings (one per variant).
     """
@@ -108,10 +108,11 @@ def adoption(cfg, errors: pd.DataFrame, runs: list):
     mae = errors.set_index(["run", "state", "area"])["mae"]
     diffs, rows = [], []
     keys = list(steps)
+    base = 0  # the last adopted step
     for i in range(1, len(keys)):
-        before, now = dict(keys[i - 1]), dict(keys[i])
+        before, now = dict(keys[base]), dict(keys[i])
         changed = [k for k in now if now[k] != before[k]]
-        previous = {r.variant: r.name for r in steps[keys[i - 1]]}
+        previous = {r.variant: r.name for r in steps[keys[base]]}
         if lacking := [r.name for r in steps[keys[i]] if r.variant not in previous]:
             raise ValueError(f"development runs {lacking} have no run of their variant before them")
         step = pd.DataFrame(
@@ -123,6 +124,7 @@ def adoption(cfg, errors: pd.DataFrame, runs: list):
         )
         diffs.append(step)
         rows.append(decide(cfg, f"step{i}", changed, step))
+        base = i if rows[-1]["adopted"] else base
     ema = errors[errors["state"] == "ema"]
     if len(ema):
         step = pd.DataFrame(
@@ -145,8 +147,7 @@ def evaluate(cfg, positions: pd.DataFrame) -> dict[str, pd.DataFrame]:
         final += final_state(cfg, r)
         step(f"  {r.name}: " + ", ".join(f"{x['area']} {x['state']} {x['mae']:.3f} K" for x in e))
     errors = pd.DataFrame(errors)
-    candidates = [r for r in runs if r.training != cfg.training]  # the frozen state is no step
-    steps, adopt = adoption(cfg, errors, candidates)
+    steps, adopt = adoption(cfg, errors, runs)
     return {
         "development_errors": errors,
         "development_steps": steps,

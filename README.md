@@ -99,7 +99,7 @@ anywhere else. The data root is `data/` (`data-demo/` for the demo).
 | Table in `results/` | Content |
 |---|---|
 | `describe_*` | thermal structure of the training data: by urban structure group, correlations, folds |
-| `development_*` | development stage: errors per run, each candidate against the step before, adoption |
+| `development_*` | development stage: errors per run, each candidate against the last adopted step, adoption |
 | `mae.csv`, `day_errors.csv` | error per method, area (known, unseen) and year; per overpass day |
 | `comparisons.csv`, `comparison_parts.csv` | paired differences between variants and against the reference methods, with intervals and verdict |
 | `transfer.csv`, `error_by_distance.csv`, `error_by_group.csv`, `morans_i.csv` | error on unseen area, by distance to trained area, by urban structure group; spatial pattern of the residuals |
