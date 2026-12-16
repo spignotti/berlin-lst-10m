@@ -169,7 +169,6 @@ class Evaluate(Section):
     distance_classes_m: list[float]
     seed: int
     jump_max_excess: float
-    shift_max_k: float
 
 
 class Maps(Section):

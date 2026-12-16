@@ -1,8 +1,11 @@
 """Development: error per run on the check year, adoption of each candidate, final state, EMA.
 
-The candidates' own 10 m tests (jumps at the 1 km lines for the smooth coarse input,
-shifted against fixed windows) are computed elsewhere and joined into the empty columns
-`jump_test` and `shifted_window_test` of the adoption table.
+Rules of adoption, each for both variants; min_diff is evaluate.min_difference_k:
+general            error on the known area lower by min_diff, unseen at most min_diff higher
+smooth_coarse      error on neither area more than min_diff higher, steps at the 1 km lines
+                   at most evaluate.jump_max_excess above those at other cell borders
+shifted_windows    error on shifted windows lower by min_diff, unseen at most min_diff higher
+The last two also read the 10 m tests of their runs (blst.evaluate.fine).
 """
 
 import numpy as np
@@ -11,7 +14,7 @@ import pandas as pd
 from blst.evaluate.merge import fold_of_cells, per_day, read_predictions
 from blst.narrate import step
 
-OWN_CRITERIA = ("smooth_coarse", "shifted_windows")  # candidates 1 and 2
+OWN_RULES = ("smooth_coarse", "shifted_windows")  # candidates 1 and 2
 
 
 def run_errors(cfg, run, positions: pd.DataFrame) -> list[dict]:
@@ -58,25 +61,43 @@ def final_state(cfg, run) -> list[dict]:
     return rows
 
 
-def decide(step: str, changed: list[str], diffs: pd.DataFrame, min_diff: float) -> dict:
+def decide(cfg, step: str, changed: list[str], diffs: pd.DataFrame) -> dict:
     """Adoption of one candidate from the error changes of both variants on both areas."""
+    ev, least = cfg.evaluate, cfg.evaluate.min_difference_k
     known = diffs[diffs["area"] == "known"]["diff"]
     unseen = diffs[diffs["area"] == "unseen"]["diff"]
-    row = {"step": step, "changed": " ".join(changed)}
-    row["known_lower"] = bool((known <= -min_diff).all())
-    row["unseen_not_worse"] = bool((unseen <= min_diff).all())
-    row["error_not_rising"] = bool((diffs["diff"] <= 0).all())
-    row["jump_test"] = row["shifted_window_test"] = np.nan  # joined from the 10 m tests
-    own = [c for c in changed if c in OWN_CRITERIA]
-    row["rule"] = "own: " + " ".join(own) if own else "general"
-    if own:  # error must not rise; adopted only once the 10 m test is joined
-        row["adopted"] = None if row["error_not_rising"] else False
-    else:
-        row["adopted"] = row["known_lower"] and row["unseen_not_worse"]
-    return row
+    own = [c for c in changed if c in OWN_RULES]
+    row = {"step": step, "changed": " ".join(changed), "rule": " ".join(own) or "general"}
+    row["known_lower"] = bool((known <= -least).all())
+    row["known_not_worse"] = bool((known <= least).all())
+    row["unseen_not_worse"] = bool((unseen <= least).all())
+    row["no_jumps"] = row["shifted_lower"] = np.nan
+    needed = {"unseen_not_worse"}
+    if "smooth_coarse" in own:
+        excess = [fine(cfg, run)["jump_excess"] for run in diffs["candidate"].unique()]
+        row["no_jumps"] = max(excess) <= ev.jump_max_excess
+        needed |= {"known_not_worse", "no_jumps"}
+    if "shifted_windows" in own:
+        pairs = diffs[["candidate", "predecessor"]].drop_duplicates().to_numpy()
+        change = [fine(cfg, c)["mae_shifted_k"] - fine(cfg, p)["mae_shifted_k"] for c, p in pairs]
+        row["shifted_lower"] = max(change) <= -least
+        needed |= {"shifted_lower"}
+    if not own:
+        needed |= {"known_lower"}
+    return row | {"adopted": all(row[n] for n in needed)}
 
 
-def adoption(errors: pd.DataFrame, runs: list, min_diff: float):
+def fine(cfg, run: str) -> pd.Series:
+    """The 10 m tests of one run, averaged over the check years."""
+    years = cfg.stages.development.check_years
+    table = pd.read_csv(cfg.paths.fine(run))
+    table = table[table["year"].isin(years)]
+    if len(table) != len(years):
+        raise ValueError(f"{run}: fine.csv lacks a check year")
+    return table[["jump_excess", "mae_shifted_k"]].mean()
+
+
+def adoption(cfg, errors: pd.DataFrame, runs: list):
     """Each step of the run list against the step before, and EMA against the final state.
 
     A step is a set of runs with the same training settings (one per variant).
@@ -101,7 +122,7 @@ def adoption(errors: pd.DataFrame, runs: list, min_diff: float):
             for a in ("known", "unseen")
         )
         diffs.append(step)
-        rows.append(decide(f"step{i}", changed, step, min_diff))
+        rows.append(decide(cfg, f"step{i}", changed, step))
     ema = errors[errors["state"] == "ema"]
     if len(ema):
         step = pd.DataFrame(
@@ -110,38 +131,8 @@ def adoption(errors: pd.DataFrame, runs: list, min_diff: float):
             for r, a, m in ema[["run", "area", "mae"]].itertuples(index=False)
         )
         diffs.append(step)
-        rows.append(decide("ema", ["ema"], step, min_diff))
+        rows.append(decide(cfg, "ema", ["ema"], step))
     return pd.concat(diffs, ignore_index=True), pd.DataFrame(rows)
-
-
-def join_fine(cfg, adopt: pd.DataFrame, steps: pd.DataFrame) -> pd.DataFrame:
-    """Fill the 10 m tests from runs/<run>/fine.csv and decide candidates 1 and 2.
-
-    Adopted if the error rises for neither variant and the test holds for every run of the
-    step: jumps at the 1 km lines at most evaluate.jump_max_excess above other cell borders,
-    error on shifted windows at most evaluate.shift_max_k above that on fixed windows.
-    """
-    ev, years = cfg.evaluate, cfg.stages.development.check_years
-    tests = {
-        "smooth_coarse": ("jump_test", lambda f: f["jump_excess"] <= ev.jump_max_excess),
-        "shifted_windows": ("shifted_window_test", lambda f: f["shift_diff_k"] <= ev.shift_max_k),
-    }
-    adopt = adopt.astype({"jump_test": object, "shifted_window_test": object})
-    for i, row in adopt.iterrows():
-        own = [c for c in row["changed"].split() if c in tests]
-        runs = steps.loc[steps["step"] == row["step"], "candidate"].unique()
-        for candidate in own:
-            column, holds = tests[candidate]
-            fine = pd.concat([pd.read_csv(cfg.paths.fine(r)) for r in runs])
-            fine = fine[fine["year"].isin(years)]
-            if len(fine) != len(runs) * len(years):
-                raise ValueError(f"{row['step']}: fine.csv lacks a run or check year")
-            adopt.at[i, column] = bool(holds(fine).all())
-        if own:
-            adopt.at[i, "adopted"] = row["error_not_rising"] and all(
-                adopt.at[i, tests[c][0]] for c in own
-            )
-    return adopt
 
 
 def evaluate(cfg, positions: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -155,8 +146,7 @@ def evaluate(cfg, positions: pd.DataFrame) -> dict[str, pd.DataFrame]:
         step(f"  {r.name}: " + ", ".join(f"{x['area']} {x['state']} {x['mae']:.3f} K" for x in e))
     errors = pd.DataFrame(errors)
     candidates = [r for r in runs if r.training != cfg.training]  # the frozen state is no step
-    steps, adopt = adoption(errors, candidates, cfg.evaluate.min_difference_k)
-    adopt = join_fine(cfg, adopt, steps)
+    steps, adopt = adoption(cfg, errors, candidates)
     return {
         "development_errors": errors,
         "development_steps": steps,

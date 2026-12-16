@@ -93,9 +93,7 @@ model:
   coarse_scale_k: 130
 
 # Training of the comparison and map runs: the state frozen after the development, checked by
-# its runs 7. smooth_coarse and shifted_windows are adopted against the rule of
-# results/development_adoption.csv: they remove the steps at the 1 km lines and most of the
-# dependence on the fixed windows.
+# its runs 7 (results/development_adoption.csv; rules in blst.evaluate.development).
 training:
   batch_size: 16
   lr: 3.0e-4
@@ -160,7 +158,6 @@ evaluate:
   distance_classes_m: [500, 1600]  # distance to trained area: up to 500, up to 1600, beyond
   seed: 0
   jump_max_excess: 0.25           # candidate 1: steps at the 1 km lines at most 25 % above other cell borders
-  shift_max_k: 0.01               # candidate 2: error on shifted windows at most this above fixed windows
 
 maps:
   min_valid_share: 0.55           # of the city for a day to count in the series; decisions/series_min_coverage

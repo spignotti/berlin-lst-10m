@@ -161,7 +161,7 @@ STAGES = {
     "evaluate-development": Stage(
         "which training settings to keep",
         "compares the development runs on their check year; a candidate setting is adopted "
-        "only if it lowers the error on unseen blocks",
+        "only if it passes its rule for both variants",
         "predictions of the development runs",
         ("{runs} runs compared; candidate settings adopted: {adopted}",),
         (),
