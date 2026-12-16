@@ -58,7 +58,7 @@ def by_distance(cells, ae, dist_grid, edges, counted: set[str]) -> pd.DataFrame:
 def morans_i(rows: np.ndarray, cols: np.ndarray, values: np.ndarray) -> float:
     """Global Moran's I on grid cells, queen neighbours, row-standardised weights.
 
-    Ported from the earlier evaluation: cells without a present neighbour stay in mean and
+    Cells without a present neighbour stay in mean and
     variance with zero weight.
     """
     r, c = rows - rows.min() + 1, cols - cols.min() + 1

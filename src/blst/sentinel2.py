@@ -99,7 +99,7 @@ def reflectance(cfg: "Settings", item: dict, band: str) -> np.ndarray:
     """Bottom-of-atmosphere reflectance of one band of one tile on the 10 m grid, NaN = none.
 
     20 m bands are masked with the tile's SCL at 20 m before the bilinear step to 10 m, so a
-    masked sample never enters a clear pixel (as in the earlier pipeline).
+    masked sample never enters a clear pixel.
     """
     data, transform, crs = stac.open_window(cfg, stac.read_asset(cfg, item, band))
     offset = baseline_offset(cfg, item)

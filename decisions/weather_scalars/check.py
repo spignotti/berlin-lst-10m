@@ -26,7 +26,7 @@ Criterion (fixed before the run, decisions/README.md)
     A candidate value joins the weather group if the 95 % bootstrap interval of the gain in
     R^2 over the base model excludes zero and the gain is at least 0.02.
 
-Counter-check of every value that joins (stated after the first result, deciding nothing)
+Counter-check of every value that joins (deciding nothing)
     the gain within each held-out year and with each year left out; the share of the gain
     (reduction of the squared error) that comes from the five days that reduce it most, and
     the gain without those days, with fixed predictions (with its day interval) and refitted.

@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 STAC_URL = "https://planetarycomputer.microsoft.com/api/stac/v1"
 LANDSAT_ASSETS = ("lwir11", "qa_pixel")
 SENTINEL2_ASSETS = (*BANDS, "SCL")
-# Most scenes come in WGS 84 / UTM 33N; as in the earlier pipeline they are read as
+# Most scenes come in WGS 84 / UTM 33N; they are read as
 # EPSG:25833 without a datum shift (the two differ by under a metre).
 SAME_AS_GRID = "EPSG:32633"
 GDAL_ENV = {

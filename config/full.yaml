@@ -45,7 +45,7 @@ sentinel2:                        # bands: channels.BANDS; B11 and B12 brought f
   reflectance_scale: 0.0001
   baseline_offset: 1000           # DN subtracted from processing baseline 04.00 on
   mask_classes: [0, 1, 3, 8, 9, 10, 11]   # SCL no data, saturated, cloud shadow, cloud medium/high, cirrus, snow; no buffer, decisions/s2_cloud_mask
-  shadow:                         # decisions/s2_cloud_mask, supplement rule (d)
+  shadow:                         # decisions/s2_cloud_mask, rule (d)
     cloud_heights_m: [250, 6000]  # cloud mask shifted away from the sun over this range
     height_step_m: 250
     nir_drop: 0.05                # masked: B08 anomaly this far below the scene's median anomaly outside the shifted mask
@@ -89,7 +89,7 @@ patches:
 model:
   depth: 4
   base_channels: 32
-  coarse_offset_k: 270            # coarse input channel = (K - 270) / 130, the fixed affine of the earlier runs
+  coarse_offset_k: 270            # coarse input channel = (K - 270) / 130, a fixed affine
   coarse_scale_k: 130
 
 # Training of the comparison and map runs. Development runs override single keys;

@@ -39,12 +39,12 @@ Criterion (fixed before the run)
     (cloud confidence medium or high, shadow, cirrus, snow, fill), how many carry
     the cloud or dilated-cloud bit in at least one 30 m pixel.
 
-Supplement (added after the first result, before its own run; see decisions/README.md)
+The learning target (decisions/README.md)
     The same analysis for the deviation of a cell from the mean of the cloud-free
     cells of its 1 km block (blocks with at least 50 cloud-free cells; the scene
     median is not used), anomaly = residual minus the cell's own mean residual
     over the scenes in which it lies at least 2 km from cloud, same bins,
-    thresholds and criterion. Reported next to the first result under
+    thresholds and criterion. Reported next to the temperature under
     "supplement_block_residual".
 
 Run

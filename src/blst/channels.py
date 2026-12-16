@@ -51,7 +51,7 @@ VARIANTS: dict[str, tuple[str, ...]] = {
     "l4_no_shadow": ("spectral", "structure", "weather"),
 }
 
-# Broadband albedo weights for B02, B03, B04, B08, B11, B12 (as in the earlier pipeline).
+# Broadband albedo weights for B02, B03, B04, B08, B11, B12 (Bonafoni and Sekertekin 2020).
 ALBEDO_WEIGHTS = (0.2266, 0.1236, 0.1573, 0.3417, 0.1170, 0.0338)
 
 

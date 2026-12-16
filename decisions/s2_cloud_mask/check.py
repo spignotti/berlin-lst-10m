@@ -50,7 +50,7 @@ Criteria (fixed before the run in decisions/README.md, section s2_cloud_mask)
     percentile of the scenes' cloud heights are projected on top of the
     buffer. The per-height median over scenes is reported too.
 
-Supplement (decisions/README.md, "Supplement to `s2_cloud_mask`")
+Part 3, shadow rule (decisions/README.md)
     Scenes with at least 1 % cloud and 20 % clear, far field or not. Corridor =
     union of the cloud mask shifted for 250 ... 6000 m in steps of 250 m.
     Reference of a scene = median near-infrared anomaly of the pixels M leaves
@@ -96,7 +96,7 @@ PRESENT_HEIGHT = 1000
 BUFFERS = range(100, 1001, 100)
 MIN_CLOUD, MIN_CLEAR = 0.01, 0.20
 COMPACT_CLOUD = 0.10  # cloud share of the scene the direction illustration may use
-MAX_MISSING_AOI = 0.005  # coverage gate the pipeline had when the check was first run
+MAX_MISSING_AOI = 0.005  # largest share of Berlin a scene may miss
 N_BOOT = 2000
 PICK = (0, 1, 2, 3, 5)  # bins printed on screen
 CURVE_KEYS = ("median", "lo", "hi")

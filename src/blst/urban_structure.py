@@ -15,8 +15,7 @@ from blst.static.buildings import cells
 if TYPE_CHECKING:
     from blst.settings import Settings
 
-# The 21 groups, in column order of urban_structure/<vintage>.parquet (mapping of the
-# official block types to groups: earlier class_review.PROPOSAL_B_GROUPS).
+# The 21 groups, in column order of urban_structure/<vintage>.parquet.
 GROUPS = (
     "dense_closed_block",
     "mixed_shed_block",
@@ -41,7 +40,7 @@ GROUPS = (
     "water",
 )
 
-# Official area type (Umweltatlas 06.08 `typ`) -> group (earlier class_review.PROPOSAL_B).
+# Official area type (Umweltatlas 06.08 `typ`) -> group.
 TYPES = {
     **dict.fromkeys((1, 2, 3, 7), "dense_closed_block"),
     6: "mixed_shed_block",

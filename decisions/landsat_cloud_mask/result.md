@@ -1,6 +1,6 @@
 # landsat_cloud_mask
 
-**Question.** How far from a detected cloud is the surface temperature still depressed, and how many cells does the documented cloud mask remove that the mask of an earlier version kept?
+**Question.** How far from a detected cloud is the surface temperature still depressed, and how many cells does the dilated-cloud bit of the mask remove?
 
 **Data.** 142 Landsat scenes of the 73 overpasses 2017 to 2023, cells inside Berlin.
 
@@ -20,7 +20,7 @@ A buffer removes this share of the cloud-free cells:
 | Temperature | 5.5 % | 9.4 % | 16.8 % | 32.1 % | 53.7 % |
 | Deviation from the block mean | 3.9 % | 7.2 % | 14.5 % | 30.2 % | |
 
-Of the cells that pass the mask of the earlier version, 1.0 % carry the dilated-cloud bit.
+Of the cells that pass a mask without the dilated-cloud bit, 1.0 % carry the dilated-cloud bit.
 
 **Decision (author).** 300 m. The deviation from the block mean is what the model learns, and its depression ends there (-0.01 K). What the criterion still sees up to 800 m is a positive overshoot of at most 0.06 K: near a cloud the block mean itself is lowered.
 

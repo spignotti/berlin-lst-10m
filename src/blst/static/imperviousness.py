@@ -1,11 +1,10 @@
 """Imperviousness share at 10 m from the Umweltatlas class raster.
 
 The class raster gives a sealing percent for most codes. Code 103 (street land and other
-unclassified land) and 101 (shadow) carry none and are filled as the earlier pipeline did
-(imperviousness_assign): 103 is 0 on water, the segment's `vg` on street land, else the mean
-of the block's own pixels with a percent; 101 takes that block mean too. A block without such
-pixels takes the mean of the ring around it, and a 101 pixel outside every block that of the
-nearest block, both within static.imperviousness_fill_m. Code 110 counts as 100.
+unclassified land) and 101 (shadow) carry none and are filled: 103 is 0 on water, the segment's
+`vg` on street land, else the mean of the block's own pixels with a percent; 101 takes that block
+mean too. A block without such pixels takes the mean of the ring around it, and a 101 pixel
+outside every block that of the nearest block, both within static.imperviousness_fill_m. Code 110 counts as 100.
 """
 
 from typing import TYPE_CHECKING
@@ -35,7 +34,7 @@ def layer(cfg: "Settings", vintage: int, gbox: GeoBox) -> tuple[np.ndarray, dict
     with rasterio.open(geoportal.imperviousness(cfg, vintage)) as src:
         codes, transform, crs = src.read(1), src.transform, src.crs
     streets = gpd.read_file(geoportal.streets(cfg)).to_crs(cfg.grid.crs)
-    # The latest block map serves every vintage (earlier pipeline: the 2024 map).
+    # The latest block map serves every vintage.
     latest = max(cfg.static.vintages["urban_structure"])
     blocks = gpd.read_file(geoportal.urban_structure(cfg, latest)).to_crs(cfg.grid.crs)
     fill_m = cfg.static.imperviousness_fill_m

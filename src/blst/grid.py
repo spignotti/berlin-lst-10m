@@ -1,6 +1,6 @@
 """The nested grid: 10 m pixels, 100 m cells and 1 km blocks on one origin in EPSG:25833.
 
-The origin is the upper-left corner of the earlier canonical Berlin grid, so every raster of
+The origin is the upper-left corner of the canonical Berlin grid, so every raster of
 every stage lines up pixel for pixel. The configured area is a window of whole 1 km blocks
 on this grid; the demo area is a smaller window on the same grid.
 """

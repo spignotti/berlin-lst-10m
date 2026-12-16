@@ -17,7 +17,7 @@
 | Vapour pressure deficit | air temperature | 0.88 | not redundant |
 | Precipitation of the three 24 h windows | sum of 72 h | 0.55 to 0.73 | not redundant |
 | Water index after McFeeters | NDVI | -0.97 | redundant |
-| Modified water index (supplement) | NDVI | -0.76 | not redundant |
+| Modified water index | NDVI | -0.76 | not redundant |
 
 **Outcome: channels in use.** Above 0.95 are only the measured bands B02 and B03 (0.97) and B03 and B04 (0.96).
 

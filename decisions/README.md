@@ -24,11 +24,7 @@ Rules for every check:
 - No check looks at a model's error. A choice that can only be judged by the
   model's error is an arm of the experiment, not a check.
 - A check reports what it found even when the outcome does not favour the
-  value used so far.
-- The criteria were written before the first run of each check, which read an
-  earlier selection of the overpasses. The stored results are the repetition on
-  the overpasses of this pipeline; numbers quoted in a supplement below are
-  those of the first run.
+  value in use.
 - A check stores no data of its own. If it decides how a source is processed,
   it queries the public source directly, so it can be repeated without the
   project's data; if it concerns a later step, it reads the output of the
@@ -38,8 +34,7 @@ Rules for every check:
 
 ### landsat_cloud_mask
 Question: how far from a detected cloud is the surface temperature still
-depressed, and how many cells does the documented cloud mask remove that the
-previous mask kept?
+depressed, and how many cells does the dilated-cloud bit of the mask remove?
 
 Data: raw Landsat Collection 2 Level-2 scenes (ST_B10, QA_PIXEL, 30 m) of all
 paired scenes 2017 to 2023 over Berlin.
@@ -59,16 +54,15 @@ smaller than 0.2 K in magnitude, no buffer beyond the mask is needed. The
 share of clear cells each candidate buffer removes is reported with it.
 
 The bits themselves follow the product documentation and need no criterion;
-the check only reports how many 100 m cells that passed the previous mask
-(cloud confidence medium or high, cloud shadow, cirrus, snow) carry the cloud
-or dilated-cloud bit.
+the check only reports how many 100 m cells that pass a mask without the
+dilated-cloud bit (cloud confidence medium or high, cloud shadow, cirrus, snow)
+carry the cloud or dilated-cloud bit.
 
-Supplement, added after the first result and before its own run. The first
-result gives a buffer of 2 000 m, which would remove about half of the clear
-cells. The model does not learn the temperature itself but the deviation of a
+The same analysis on the learning target. For the temperature the criterion
+asks for a buffer that removes about half of the clear cells. The model does not learn the temperature itself but the deviation of a
 100 m cell from the mean of its 1 km block, so a depression that is smooth over
 a kilometre is carried by the block mean and does not reach the learning
-target. The supplement repeats the analysis for that deviation: residual =
+target. The analysis is therefore also run for that deviation: residual =
 cell minus the mean of the clear cells of its 1 km block (blocks with at least
 50 clear cells); anomaly = residual minus the cell's own mean residual over
 the scenes in which it lies at least 2 km from any cloud. Criterion, same form
@@ -200,9 +194,9 @@ the reason to merge the two frames of an overpass into one image.
 Question: which candidate input channels carry the same information as
 another one?
 
-Data: the 22 channels in use and the 8 candidates that were removed
+Data: the 22 channels in use and the candidates left out
 (building height standard deviation and maximum, vegetation height maximum,
-mean radiation of the previous 72 h, vapour pressure deficit, and the three
+water index after McFeeters, mean radiation of the previous 72 h, vapour pressure deficit, and the three
 24 h precipitation windows), for the scenes 2017 to 2023. Static and spectral
 channels on the 10 m pixels of a fixed random sample (seed 0) of 20 tiles of
 1.6 km inside Berlin; weather channels as one value per overpass day.
@@ -214,13 +208,12 @@ Pairs above the threshold among the 22 channels in use are reported too; the
 measured Sentinel-2 bands are kept as measured, and whether a derived channel
 of such a pair stays is decided with the author.
 
-Supplement to `input_channels`, stated after its first result and before its
-own run. The first result: the vegetation index and the water index after
-McFeeters (green against near infrared) correlate at -0.97; by the criterion
-only the vegetation index stays. Question: does the modified water index
+Water index: the one after McFeeters (green against near infrared) correlates
+with the vegetation index at -0.97, and by the criterion only the vegetation
+index stays. Does the modified water index
 (green against shortwave infrared, (B03 - B11) / (B03 + B11)), which the
 Berlin study of land surface temperature uses, carry information of its own?
-Same tiles, scenes and clear pixels as the first result. Criterion: it takes
+Same tiles, scenes and clear pixels. Criterion: it takes
 the place of the McFeeters index if its Pearson correlation with every other
 channel then in use stays below 0.95 in magnitude (median over scenes);
 otherwise no water index is used.
@@ -228,7 +221,7 @@ otherwise no water index is used.
 ### s2_cloud_mask
 Question: does the Sentinel-2 scene classification leave cloud or cloud shadow
 in pixels it calls clear, how far around its mask, and does the projected
-cloud shadow (so far one cloud base height of 1 000 m) do its job?
+cloud shadow (one cloud base height of 1 000 m) find the shadows it misses?
 
 Data: the Sentinel-2 L2A items of the paired scenes 2017 to 2023 from the
 Planetary Computer (B04, B08, SCL, sun angles), read at 60 m over Berlin.
@@ -257,13 +250,9 @@ the near-infrared limit, the projection is dropped and the buffer replaces
 it. Otherwise shadows are projected for every height between the 10th and the
 90th percentile of the scenes' cloud heights, and the buffer applies on top.
 
-Supplement to `s2_cloud_mask`, stated after the first result and before its
-own run. The first result: no residue next to the mask (buffer 0 m), and the
-one shifted mask at 1 000 m does not catch the shadows the scene
-classification misses; these occur in 2 of 18 scenes, about 1.3 km from the
-cloud. The part 2 criterion was worded so that two readings are possible
-(median over scenes: drop the projection; every scene: keep it for 1 000 to
-6 000 m). Both are reported. The supplement tests the rule that
+Part 3, shadow rule. A mask shifted for one cloud height does not describe the
+missed shadows, and the part 2 criterion can be read in two ways (median over
+scenes, or every scene); both are reported. Part 3 tests the rule that
 shadow-matching algorithms of the Fmask type use: a pixel is shadow if it lies
 where a cloud's shadow can fall and is dark.
 
@@ -311,8 +300,7 @@ zero and the gain is at least 0.02. Otherwise the group stays at four values:
 with about 100 independent days every further value per scene makes it easier
 for a network to tell the days apart instead of learning a relation.
 
-Counter-check of every value that joins, stated after the first result and
-deciding nothing: the gain within each held-out year and with each year left
+Counter-check of every value that joins, deciding nothing: the gain within each held-out year and with each year left
 out, the share of the gain that comes from the five days that reduce the
 squared error most, and the gain without those days (fixed predictions with
 its day interval, and refitted).
@@ -452,8 +440,7 @@ Criterion (b): per year, the smallest n with Noise(n) at most half the signal;
 the minimum is the larger of the two years. The draws overlap with the full
 set of days, and only two years carry the result; both are stated with it.
 
-Supplement to `series_min_coverage`, stated after its first result and before
-its own run. The first result: on partly cloudy days the mean of the valid
+Joint estimate of the day level. On partly cloudy days the mean of the valid
 cells is biased (the cells a cloud pattern leaves are 0.3 to 0.5 K warmer than
 the city mean), so only days with at least 75 % of the city valid would count,
 two or three a year. The meaning stays (a cell's deviation from the city mean

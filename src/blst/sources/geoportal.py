@@ -282,7 +282,7 @@ def _cut_zipped_raster(cfg: "Settings", url: str, target: Path, bounds: tuple) -
             )
             window = Window(c0, r0, c1 - c0, r1 - r0)
             # The 2016 class raster names UTM 33N on another datum without an EPSG code; its
-            # coordinates are the grid's (earlier pipeline, imperviousness._is_utm33n).
+            # coordinates are the grid's.
             if "UTM" not in src.crs.to_wkt() and src.crs.to_string() != cfg.grid.crs:
                 raise ValueError(f"{url}: unexpected CRS {src.crs}")
             profile = _profile(c1 - c0, r1 - r0, src.window_transform(window), cfg.grid.crs)
@@ -393,7 +393,7 @@ def _units(elem: ET.Element, bldg: str, parent_height: float | None) -> list[tup
 
     Height: the unit's own measuredHeight, else the vertical span of its own coordinates, else
     (parts only) the parent's measuredHeight; a unit without height is dropped, never 0 m.
-    Footprint: the union of the unit's own GroundSurface polygons (earlier citygml.py).
+    Footprint: the union of the unit's own GroundSurface polygons.
     """
     part = f"{bldg}BuildingPart"
     own = _measured(elem, bldg)

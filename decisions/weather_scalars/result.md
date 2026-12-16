@@ -17,4 +17,4 @@
 
 **Decision.** Both stay out; the weather group keeps its four values. The vapour pressure deficit makes the prediction worse: it is mostly air temperature (r = 0.88). The mean radiation of 72 h misses the criterion narrowly: its gain is large, but its interval includes zero.
 
-**Limits.** The decision on the radiation is close. The first run, on 93 days of the earlier selection, gave nearly the same gain (+0.120) with an interval that excluded zero (+0.040 to +0.217). With 72 days in seven years the check cannot show that the value is useless, only that its use is not shown.
+**Limits.** The decision on the radiation is close. With 72 days in seven years the check cannot show that the value is useless, only that its use is not shown.

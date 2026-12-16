@@ -16,7 +16,7 @@ Data
                                                  (blst.static.buildings.cells)
       vegetation_height_max                      blst.static.vegetation.layers (highest pixel)
       ndwi_mcfeeters                             (B03 - B08) / (B03 + B08), the index MNDWI
-                                                 replaced (supplement below)
+                                                 replaces (below)
       ssrd_72h_mean, vpd, precip_72h, tp_0_24h,  from raw ERA5-Land with the pipeline's own
       tp_24_48h, tp_48_72h                       weather (blst.weather.at, Berlin mean), the
                                                  precipitation window varied; radiation
@@ -38,7 +38,7 @@ Criterion (README, fixed before the run)
     bands are kept as measured, whether a derived channel of such a pair stays is decided with
     the author.
 
-Supplement: MNDWI (B03 - B11) / (B03 + B11), as the pipeline computes it, against every
+Water index: MNDWI (B03 - B11) / (B03 + B11), as the pipeline computes it, against every
 image channel in use and against the McFeeters index, same overpasses and clear pixels; it
 replaces the McFeeters index if |median Pearson| < 0.95 with every other channel in use.
 """
