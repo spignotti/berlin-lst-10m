@@ -4,7 +4,8 @@ The class raster gives a sealing percent for most codes. Code 103 (street land a
 unclassified land) and 101 (shadow) carry none and are filled: 103 is 0 on water, the segment's
 `vg` on street land, else the mean of the block's own pixels with a percent; 101 takes that block
 mean too. A block without such pixels takes the mean of the ring around it, and a 101 pixel
-outside every block that of the nearest block, both within static.imperviousness_fill_m. Code 110 counts as 100.
+outside every block that of the nearest block, both within static.imperviousness_fill_m.
+Code 110 counts as 100.
 """
 
 from typing import TYPE_CHECKING
