@@ -112,23 +112,24 @@ stages:
   maps: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]}
 
 runs:
-  # Development: L1 and L4, candidates cumulative in fixed order, all hold out fold 0
+  # Development: L1 and L4, candidates cumulative in fixed order, all hold out fold 2, the one
+  # whose urban structure is closest to all folds together (results/describe_folds.csv)
   #. Candidate 7 (ema) is a switch on the last pair, not a run of its own.
   development:
-    - {name: development-l1-0-baseline, variant: l1, fold: 0, seed: 0}
-    - {name: development-l4-0-baseline, variant: l4, fold: 0, seed: 0}
-    - {name: development-l1-1-smooth, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true}}
-    - {name: development-l4-1-smooth, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true}}
-    - {name: development-l1-2-shifted, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
-    - {name: development-l4-2-shifted, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
-    - {name: development-l1-3-batch16, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
-    - {name: development-l4-3-batch16, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
-    - {name: development-l1-4-decay, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
-    - {name: development-l4-4-decay, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
-    - {name: development-l1-5-lr, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
-    - {name: development-l4-5-lr, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
-    - {name: development-l1-6-epochs80, variant: l1, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
-    - {name: development-l4-6-epochs80, variant: l4, fold: 0, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
+    - {name: development-l1-0-baseline, variant: l1, fold: 2, seed: 0}
+    - {name: development-l4-0-baseline, variant: l4, fold: 2, seed: 0}
+    - {name: development-l1-1-smooth, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true}}
+    - {name: development-l4-1-smooth, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true}}
+    - {name: development-l1-2-shifted, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
+    - {name: development-l4-2-shifted, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true}}
+    - {name: development-l1-3-batch16, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
+    - {name: development-l4-3-batch16, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16}}
+    - {name: development-l1-4-decay, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
+    - {name: development-l4-4-decay, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01}}
+    - {name: development-l1-5-lr, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
+    - {name: development-l4-5-lr, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4}}
+    - {name: development-l1-6-epochs80, variant: l1, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
+    - {name: development-l4-6-epochs80, variant: l4, fold: 2, seed: 0, training: {smooth_coarse: true, shifted_windows: true, batch_size: 16, weight_decay: 0.01, lr: 3.0e-4, epochs: 80, ema: true}}
   # Comparison: every variant x every fold of patches.folds, seed = fold index;
   # named comparison-<variant>-fold<k>
   comparison:
