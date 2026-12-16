@@ -84,7 +84,6 @@ class Static(Section):
 
 class Weather(Section):
     precip_hours: int
-    radiation_mean_hours: int
     bounds: tuple[float, float, float, float]
 
 

@@ -7,7 +7,7 @@ Question
 
 Data
     Overpasses 2017 to 2023 of overpasses.parquet, in time order. Unit: the overpass (its
-    Sentinel-2 image, Landsat target and weather). Channels in use: the pipeline's 23
+    Sentinel-2 image, Landsat target and weather). Channels in use: the pipeline's 22
     (blst.channels), spectral and shadow channels composed as the model reads them
     (blst.inputs.compose), static channels from the static stage at the building vintage
     used up to 2023 (2022) with its vegetation and imperviousness vintages. Candidates:
@@ -17,11 +17,10 @@ Data
       vegetation_height_max                      blst.static.vegetation.layers (highest pixel)
       ndwi_mcfeeters                             (B03 - B08) / (B03 + B08), the index MNDWI
                                                  replaced (supplement below)
-      vpd, precip_72h, tp_0_24h, tp_24_48h,      from raw ERA5-Land with the pipeline's own
-      tp_48_72h                                  weather (blst.weather.at, Berlin mean), the
-                                                 precipitation window varied; VPD as in
-                                                 decisions/weather_scalars
-    ssrd_72h_mean is in use now and still judged as the candidate it was.
+      ssrd_72h_mean, vpd, precip_72h, tp_0_24h,  from raw ERA5-Land with the pipeline's own
+      tp_24_48h, tp_48_72h                       weather (blst.weather.at, Berlin mean), the
+                                                 precipitation window varied; radiation
+                                                 mean and VPD as in decisions/weather_scalars
 
 Method (fixed before looking at any correlation)
     Image channels (spectral, static, shadow): the 20 tiles of 1.6 km of decisions/svf_radius.
@@ -73,12 +72,11 @@ SPECTRAL, STATIC, SHADOW = GROUPS["spectral"], GROUPS["structure"], GROUPS["shad
 WEATHER = [c.name for c in CHANNELS if c.group == "weather"]
 STATIC_CAND = ["building_height_std", "building_height_max", "vegetation_height_max"]
 INDEX_CAND = ["ndwi_mcfeeters"]
-WEATHER_CAND = ["vpd", "precip_72h", "tp_0_24h", "tp_24_48h", "tp_48_72h"]
+WEATHER_CAND = ["ssrd_72h_mean", "vpd", "precip_72h", "tp_0_24h", "tp_24_48h", "tp_48_72h"]
 IMAGE = [*SPECTRAL, *INDEX_CAND, *STATIC, *STATIC_CAND, *SHADOW]
 WEATHER_ALL = [*WEATHER, *WEATHER_CAND]
 CANDIDATES = [
     *STATIC_CAND,
-    "ssrd_72h_mean",
     *(c for c in WEATHER_CAND if c != "precip_72h"),
 ]  # 72 h sum: partner of its parts
 # README: the channel each candidate is judged against (vpd has no rule: reported, not ruled)
@@ -315,6 +313,7 @@ def weather_part(cfg, table: pd.DataFrame) -> dict:
         rows.append(
             weather.at(cfg, when, months)
             | {
+                "ssrd_72h_mean": _tree.radiation_mean(cfg, when, months, 72),
                 "vpd": _tree.vapour_pressure_deficit(cfg, when),
                 "precip_72h": p[72],
                 "tp_0_24h": p[24],

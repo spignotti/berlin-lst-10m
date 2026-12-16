@@ -1,4 +1,4 @@
-"""The 23 input channels in fixed order, their groups, scaling and the six variants."""
+"""The 22 input channels in fixed order, their groups, scaling and the six variants."""
 
 from dataclasses import dataclass
 
@@ -35,7 +35,6 @@ CHANNELS: tuple[Channel, ...] = (
     Channel("ssrd", "weather", "zscore"),
     Channel("wind", "weather", "zscore"),
     Channel("precip_48h", "weather", "log1p_zscore"),
-    Channel("ssrd_72h_mean", "weather", "zscore"),
 )
 
 BY_NAME: dict[str, Channel] = {c.name: c for c in CHANNELS}

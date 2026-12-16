@@ -1,4 +1,4 @@
-"""3.5 Five ERA5-Land values per overpass: overpasses, raw/ ERA5 -> weather.parquet.
+"""3.5 Four ERA5-Land values per overpass: overpasses, raw/ ERA5 -> weather.parquet.
 
 Each value is derived on the native 0.1 degree grid, interpolated bilinearly to the 100 m cells
 inside Berlin (the whole city, also in the demo) and averaged over them.
@@ -49,20 +49,24 @@ def hourly(accumulated: xr.DataArray) -> xr.DataArray:
     return xr.where(first_hour, accumulated[1:], accumulated.diff(TIME))
 
 
-def derive(ds: xr.Dataset, hour: np.datetime64, precip_hours: int, mean_hours: int) -> dict:
-    """The five weather fields on the native grid for one overpass hour.
-
-    t2m (K), ssrd (W m-2, the hour ending at the overpass) and wind (m s-1) at the overpass,
-    precip_48h (mm, sum of the precip_hours before), ssrd_72h_mean (W m-2, mean of the
-    mean_hours before). Raises if the overpass hour or any hour of the window is missing.
-    """
-    hours = max(precip_hours, mean_hours)
+def before(ds: xr.Dataset, hour: np.datetime64, hours: int) -> xr.Dataset:
+    """The steps from `hours` before an hour up to it. Raises if any of them is missing."""
     if hour not in ds[TIME].values:
         raise ValueError(f"ERA5 has no step at the overpass hour {hour}")
     window = ds.sel({TIME: slice(hour - np.timedelta64(hours, "h"), hour)})
     steps = np.diff(window[TIME].values.astype("datetime64[h]").astype(int))
     if window.sizes[TIME] != hours + 1 or (steps != 1).any():
         raise ValueError(f"ERA5 covers {window.sizes[TIME] - 1} of the {hours} hours before {hour}")
+    return window
+
+
+def derive(ds: xr.Dataset, hour: np.datetime64, precip_hours: int) -> dict:
+    """The four weather fields on the native grid for one overpass hour.
+
+    t2m (K), ssrd (W m-2, the hour ending at the overpass) and wind (m s-1) at the overpass,
+    precip_48h (mm, sum of the precip_hours before).
+    """
+    window = before(ds, hour, precip_hours)
     ssrd = hourly(window["ssrd"]) / 3600.0
     precip = hourly(window["tp"]).clip(min=0) * 1000.0  # small negatives from differencing
     now = window.sel({TIME: hour})
@@ -70,8 +74,7 @@ def derive(ds: xr.Dataset, hour: np.datetime64, precip_hours: int, mean_hours: i
         "t2m": now["t2m"],
         "ssrd": ssrd.sel({TIME: hour}),
         "wind": np.hypot(now["u10"], now["v10"]),
-        "precip_48h": precip.isel({TIME: slice(-precip_hours, None)}).sum(TIME),
-        "ssrd_72h_mean": ssrd.isel({TIME: slice(-mean_hours, None)}).mean(TIME),
+        "precip_48h": precip.sum(TIME),
     }
 
 
@@ -102,16 +105,20 @@ def _open(cfg: "Settings", year: int, month: int) -> xr.Dataset:
     return ds[["t2m", "u10", "v10", "ssrd", "tp"]]
 
 
-def at(cfg: "Settings", when: datetime, months: dict) -> dict[str, float]:
-    """The five values at an acquisition time; months caches the opened ERA5 months."""
-    w = cfg.weather
-    hour = overpass_hour(when)
-    before = np.timedelta64(max(w.precip_hours, w.radiation_mean_hours), "h")
-    needed = sorted({(t.year, t.month) for t in pd.to_datetime([hour - before, hour])})
+def load(cfg: "Settings", hour: np.datetime64, hours: int, months: dict) -> xr.Dataset:
+    """The ERA5 months that hold the hours before an hour; months caches the opened ones."""
+    first = hour - np.timedelta64(hours, "h")
+    needed = sorted({(t.year, t.month) for t in pd.to_datetime([first, hour])})
     for key in needed:
         if key not in months:
             months[key] = _open(cfg, *key).load()
-    fields = derive(join([months[k] for k in needed]), hour, w.precip_hours, w.radiation_mean_hours)
+    return join([months[k] for k in needed])
+
+
+def at(cfg: "Settings", when: datetime, months: dict) -> dict[str, float]:
+    """The four values at an acquisition time; months caches the opened ERA5 months."""
+    hour, hours = overpass_hour(when), cfg.weather.precip_hours
+    fields = derive(load(cfg, hour, hours, months), hour, hours)
     return {k: area_mean(cfg, v) for k, v in fields.items()}
 
 
@@ -131,7 +138,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         step(
             f"{op.overpass} {overpass_hour(op.datetime_utc)}: air {w['t2m']:.1f} K, radiation "
             f"{w['ssrd']:.0f} W/m2, wind {w['wind']:.1f} m/s, rain of 48 h "
-            f"{w['precip_48h']:.1f} mm, mean radiation of 72 h {w['ssrd_72h_mean']:.0f} W/m2"
+            f"{w['precip_48h']:.1f} mm"
         )
     table = pd.DataFrame(rows, columns=list(WEATHER_COLUMNS))
     path.parent.mkdir(parents=True, exist_ok=True)

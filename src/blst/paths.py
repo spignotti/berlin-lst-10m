@@ -37,9 +37,9 @@ OVERPASS_COLUMNS = (
 SENTINEL2_REFERENCE_COLUMNS = ("year", "s2_acquisition", "s2_items", "clear_share")
 
 # weather.parquet, one row per overpass, Berlin means from ERA5-Land: t2m (K), ssrd (W m-2),
-# wind (m s-1) at the overpass, precip_48h (mm, sum of the 48 h before),
-# ssrd_72h_mean (W m-2, mean of the 72 h before). Same names as the channels.
-WEATHER_COLUMNS = ("overpass", "t2m", "ssrd", "wind", "precip_48h", "ssrd_72h_mean")
+# wind (m s-1) at the overpass, precip_48h (mm, sum of the 48 h before). Same names as
+# the channels.
+WEATHER_COLUMNS = ("overpass", "t2m", "ssrd", "wind", "precip_48h")
 
 # Static layers, one single-band float32 file per layer and vintage, nodata NaN:
 # building_height (m), building_cover (0..1), vegetation_height (m, mean over the vegetated

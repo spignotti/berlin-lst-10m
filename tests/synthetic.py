@@ -150,7 +150,6 @@ def _weather(rng: np.random.Generator, op: str) -> dict:
         "ssrd": 600 + 200 * rng.random(),
         "wind": 1 + 4 * rng.random(),
         "precip_48h": float(rng.choice([0.0, 0.0, 2.5, 12.0])),
-        "ssrd_72h_mean": 250 + 100 * rng.random(),
     }
 
 

@@ -132,10 +132,18 @@ def static_tile(cfg: Settings, layer: str, vintage: int, row: int, col: int) -> 
 
 
 def weather_at(cfg: Settings, when: datetime, months: dict, precip_hours: int) -> dict:
-    """The pipeline's five weather values (blst.weather.at), precipitation summed over
+    """The pipeline's four weather values (blst.weather.at), precipitation summed over
     precip_hours instead of the configured window."""
     w = cfg.weather.model_copy(update={"precip_hours": precip_hours})
     return weather.at(cfg.model_copy(update={"weather": w}), when, months)
+
+
+def radiation_mean(cfg: Settings, when: datetime, months: dict, hours: int) -> float:
+    """Mean radiation (W m-2) of the hours up to the overpass hour, Berlin mean."""
+    hour = weather.overpass_hour(when)
+    window = weather.before(weather.load(cfg, hour, hours, months), hour, hours)
+    mean = (weather.hourly(window["ssrd"]) / 3600.0).mean(weather.TIME)
+    return weather.area_mean(cfg, mean)
 
 
 def vapour_pressure_deficit(cfg: Settings, when: datetime) -> float:

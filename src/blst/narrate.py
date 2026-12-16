@@ -72,8 +72,8 @@ STAGES = {
     ),
     "weather": Stage(
         "the weather of each overpass",
-        "reads air temperature, radiation and wind at the overpass hour and the rain and "
-        "radiation of the days before",
+        "reads air temperature, radiation and wind at the overpass hour and the rain of the "
+        "48 h before",
         "ERA5-Land hourly reanalysis",
         (
             "{overpasses} overpasses from {months} months of hourly data",

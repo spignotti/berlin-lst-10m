@@ -70,9 +70,8 @@ static:
     terrain: [2021]
     urban_structure: [2020, 2021, 2022, 2023, 2024]
 
-weather:                          # ERA5-Land, mean over Berlin, one value each per overpass
+weather:                          # ERA5-Land, mean over Berlin, one value each per overpass; decisions/weather_scalars
   precip_hours: 48                # sum before the overpass; decisions/precipitation_window
-  radiation_mean_hours: 72        # mean before the overpass; decisions/weather_scalars
   bounds: [369190, 5799410, 416190, 5838410]  # box around the whole of Berlin, also in the demo
 
 describe:                         # thermal structure on the Landsat target of stages.comparison.train_years

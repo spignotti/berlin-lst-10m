@@ -148,7 +148,7 @@ def _planes(
     h: int,
     w: int,
 ) -> dict[str, np.ndarray]:
-    """All 23 channels of the window at 10 m, untransformed, NaN where invalid."""
+    """All 22 channels of the window at 10 m, untransformed, NaN where invalid."""
     window = RasterWindow(x, y, w, h)
     image = cfg.paths.reference_sentinel2 if derived else cfg.paths.sentinel2
     s2 = _read(image(overpass), window)

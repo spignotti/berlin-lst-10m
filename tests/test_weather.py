@@ -8,7 +8,7 @@ import xarray as xr
 
 from blst.weather import derive, join, overpass_hour
 
-PRECIP, MEAN = 48, 72
+PRECIP = 48
 
 
 def month(hours: int, start: str = "2026-07-01T00") -> xr.Dataset:
@@ -36,7 +36,7 @@ def month(hours: int, start: str = "2026-07-01T00") -> xr.Dataset:
 
 
 def test_exact_hour_present_derives_fields():
-    fields = derive(month(24 * 10), np.datetime64("2026-07-05T10"), PRECIP, MEAN)
+    fields = derive(month(24 * 10), np.datetime64("2026-07-05T10"), PRECIP)
     assert fields["t2m"].shape == (2, 3)
     np.testing.assert_allclose(fields["wind"], 5.0)
     np.testing.assert_allclose(fields["ssrd"], 100.0, rtol=1e-5)
@@ -44,19 +44,19 @@ def test_exact_hour_present_derives_fields():
 
 def test_data_ending_before_the_overpass_raises():
     with pytest.raises(ValueError, match="no step at the overpass hour"):
-        derive(month(24 * 3), np.datetime64("2026-07-05T10"), PRECIP, MEAN)
+        derive(month(24 * 3), np.datetime64("2026-07-05T10"), PRECIP)
 
 
-def test_window_shorter_than_72_hours_raises():
-    with pytest.raises(ValueError, match="of the 72 hours"):
-        derive(month(24 * 10), np.datetime64("2026-07-02T10"), PRECIP, MEAN)
+def test_window_shorter_than_48_hours_raises():
+    with pytest.raises(ValueError, match="of the 48 hours"):
+        derive(month(24 * 10), np.datetime64("2026-07-02T10"), PRECIP)
 
 
 def test_overpass_on_the_second_day_of_a_month_uses_the_month_before():
     joined = join([month(24 * 30, start="2026-06-01T00"), month(24 * 10)])
     assert joined.sizes["valid_time"] == 24 * 40
-    fields = derive(joined, np.datetime64("2026-07-02T10"), PRECIP, MEAN)
-    np.testing.assert_allclose(fields["ssrd_72h_mean"], 100.0, rtol=1e-5)
+    fields = derive(joined, np.datetime64("2026-07-02T10"), PRECIP)
+    np.testing.assert_allclose(fields["ssrd"], 100.0, rtol=1e-5)
     np.testing.assert_allclose(fields["precip_48h"], 4.8, rtol=1e-4)
 
 

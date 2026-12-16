@@ -11,7 +11,7 @@ Data
     amplitude and folds). Weather: the pipeline's values from raw ERA5-Land (blst.weather.at,
     Berlin mean of the bilinear field) with precipitation over 48 h and radiation averaged
     over 72 h. VPD = es(t2m) - es(d2m) in kPa (Tetens) on the native grid, then the Berlin
-    mean; the dew point is fetched for this check (the pipeline does not use it).
+    mean; the dew point is fetched for this check. The pipeline uses neither of the two.
 
 Method
     Models (OLS, predictors standardised on the training fold, leave-one-year-out):
@@ -64,23 +64,19 @@ MODELS["both"] = [*BASE, "vpd", "ssrd72"]
 
 def weather_table(cfg, scenes: pd.DataFrame) -> pd.DataFrame:
     """Per scene: the base values, VPD and the 72 h mean radiation."""
-    w = cfg.weather.model_copy(
-        update={"precip_hours": PRECIP_HOURS, "radiation_mean_hours": RADIATION_HOURS}
-    )
-    fixed = cfg.model_copy(update={"weather": w})
     months: dict = {}
     by_hour: dict = {}  # the frames of an overpass share the hour
     for when in scenes.when:
         hour = weather.overpass_hour(when)
         if hour not in by_hour:
-            v = weather.at(fixed, when, months)
+            v = _tree.weather_at(cfg, when, months, PRECIP_HOURS)
             by_hour[hour] = {
                 "t2m": v["t2m"],
                 "ssrd": v["ssrd"],
                 "wind": v["wind"],
                 "tp48": v["precip_48h"],
                 "log_tp48": np.log1p(v["precip_48h"]),
-                "ssrd72": v["ssrd_72h_mean"],
+                "ssrd72": _tree.radiation_mean(cfg, when, months, RADIATION_HOURS),
                 "vpd": _tree.vapour_pressure_deficit(cfg, when),
             }
     return pd.DataFrame([by_hour[weather.overpass_hour(w)] for w in scenes.when])
