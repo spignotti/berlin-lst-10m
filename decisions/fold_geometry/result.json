@@ -1,6 +1,11 @@
 {
- "positions": 263,
- "source": "configs/modeling/spatial_holdout/v1.json",
+ "positions": 696,
+ "positions_with_a_patch": 285,
+ "folds": 5,
+ "distance_classes_m": [
+  500.0,
+  1600.0
+ ],
  "sizes": [
   {
    "block_km": 4.8,
@@ -14,100 +19,109 @@
     9
    ],
    "positions_per_fold": [
-    49,
-    54,
-    54,
-    54,
-    52
+    57,
+    52,
+    62,
+    57,
+    57
    ],
-   "held_out_cells_up_to_500m": 0.308,
-   "held_out_cells_500_to_1600m": 0.476,
-   "held_out_cells_1600m_or_more": 0.216,
-   "share_1600m_or_more_per_fold": [
-    0.209,
-    0.227,
-    0.252,
-    0.216,
-    0.174
+   "positions_without_fold": 0,
+   "held_out_cells_by_distance": {
+    "0-500 m": 0.295,
+    "500-1600 m": 0.474,
+    ">=1600 m": 0.231
+   },
+   "share_of_last_class_per_fold": [
+    0.194,
+    0.253,
+    0.211,
+    0.277,
+    0.223
    ],
    "training_positions_next_to_held_out_block_per_fold": [
-    0.322,
-    0.321,
-    0.335,
-    0.34,
-    0.322
+    0.377,
+    0.283,
+    0.341,
+    0.298,
+    0.294
    ]
   },
   {
    "block_km": 6.4,
-   "blocks": 27,
+   "blocks": 28,
    "complete_blocks": 5,
    "blocks_per_fold": [
-    5,
     6,
     5,
+    6,
     6,
     5
    ],
    "positions_per_fold": [
-    63,
-    51,
-    50,
     54,
-    45
+    62,
+    59,
+    57,
+    53
    ],
-   "held_out_cells_up_to_500m": 0.215,
-   "held_out_cells_500_to_1600m": 0.389,
-   "held_out_cells_1600m_or_more": 0.396,
-   "share_1600m_or_more_per_fold": [
-    0.397,
-    0.326,
-    0.477,
-    0.394,
-    0.388
+   "positions_without_fold": 0,
+   "held_out_cells_by_distance": {
+    "0-500 m": 0.23,
+    "500-1600 m": 0.398,
+    ">=1600 m": 0.372
+   },
+   "share_of_last_class_per_fold": [
+    0.495,
+    0.362,
+    0.38,
+    0.336,
+    0.289
    ],
    "training_positions_next_to_held_out_block_per_fold": [
-    0.245,
-    0.255,
-    0.192,
+    0.169,
+    0.251,
     0.23,
-    0.165
+    0.254,
+    0.241
    ]
   },
   {
    "block_km": 8.0,
-   "blocks": 20,
-   "complete_blocks": 2,
+   "blocks": 21,
+   "complete_blocks": 1,
    "blocks_per_fold": [
-    4,
+    5,
     4,
     4,
     4,
     4
    ],
    "positions_per_fold": [
-    49,
-    52,
-    45,
-    63,
-    54
+    55,
+    60,
+    47,
+    66,
+    57
    ],
-   "held_out_cells_up_to_500m": 0.177,
-   "held_out_cells_500_to_1600m": 0.326,
-   "held_out_cells_1600m_or_more": 0.497,
-   "share_1600m_or_more_per_fold": [
-    0.521,
+   "positions_without_fold": 0,
+   "held_out_cells_by_distance": {
+    "0-500 m": 0.205,
+    "500-1600 m": 0.357,
+    ">=1600 m": 0.439
+   },
+   "share_of_last_class_per_fold": [
+    0.439,
+    0.362,
+    0.513,
     0.412,
-    0.521,
-    0.452,
-    0.589
+    0.488
    ],
    "training_positions_next_to_held_out_block_per_fold": [
-    0.159,
-    0.175,
+    0.183,
+    0.218,
     0.147,
-    0.245,
-    0.144
+    0.256,
+    0.18
    ]
   },
   {
@@ -116,34 +130,37 @@
    "complete_blocks": 1,
    "blocks_per_fold": [
     3,
+    4,
     3,
-    4,
-    4,
-    3
+    3,
+    4
    ],
    "positions_per_fold": [
-    46,
+    58,
     49,
-    55,
-    70,
-    43
+    50,
+    60,
+    68
    ],
-   "held_out_cells_up_to_500m": 0.173,
-   "held_out_cells_500_to_1600m": 0.324,
-   "held_out_cells_1600m_or_more": 0.504,
-   "share_1600m_or_more_per_fold": [
-    0.484,
-    0.427,
-    0.619,
-    0.479,
-    0.506
+   "positions_without_fold": 0,
+   "held_out_cells_by_distance": {
+    "0-500 m": 0.159,
+    "500-1600 m": 0.308,
+    ">=1600 m": 0.534
+   },
+   "share_of_last_class_per_fold": [
+    0.497,
+    0.453,
+    0.613,
+    0.487,
+    0.606
    ],
    "training_positions_next_to_held_out_block_per_fold": [
-    0.143,
-    0.168,
-    0.12,
-    0.259,
-    0.118
+    0.189,
+    0.157,
+    0.111,
+    0.164,
+    0.157
    ]
   }
  ]

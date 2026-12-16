@@ -2,1524 +2,1559 @@
  "min_cells_per_patch": 244,
  "years": [
   2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
   2023
  ],
- "control_vs_stored_aoi_clear_frac_of_paired_scenes": {
-  "gate_median_abs_diff": 0.0021101984653263683,
-  "gate_within_0.02": 185,
-  "day_mosaic_median_abs_diff": 0.0998746584597549,
-  "day_mosaic_within_0.02": 41,
-  "n": 201
- },
  "rejected_clear": {
-  "n_scenes": 112,
-  "n_scenes_with_patch": 16,
-  "n_patches": 220,
-  "n_scenes_with_patch_in_berlin": 14,
-  "n_patches_in_berlin": 109,
-  "scenes_with_day_clear_below_5pct": 92,
-  "scenes_with_patch_and_day_clear_below_5pct": 3,
+  "n_scenes": 75,
+  "n_scenes_with_patch": 6,
+  "n_patches": 12,
+  "n_scenes_with_patch_in_berlin": 1,
+  "n_patches_in_berlin": 3,
+  "scenes_with_day_clear_below_5pct": 75,
+  "scenes_with_patch_and_day_clear_below_5pct": 6,
   "scenes_with_patch_in_berlin_and_day_clear_below_5pct": 1,
-  "scenes_with_gate_below_5pct": 112,
   "scenes_with_patch_in_berlin": {
-   "LC09_L2SP_193023_20220507_02_T1": {
-    "clear_alone": 0.3818546416251317,
-    "clear_day": 0.3818546416251317,
-    "clear_gate": 0.0,
-    "patches": 53,
-    "patches_in_berlin": 35,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20220827_02_T2": {
-    "clear_alone": 0.24930548418402532,
-    "clear_day": 0.08309600003496816,
-    "clear_gate": 0.01981338435396832,
-    "patches": 56,
-    "patches_in_berlin": 20,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20190804_02_T1": {
-    "clear_alone": 0.38455940624963925,
-    "clear_day": 0.38391047792842353,
-    "clear_gate": 0.034990125418006786,
-    "patches": 24,
-    "patches_in_berlin": 14,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20220827_02_T2": {
-    "clear_alone": 0.08309600003496816,
-    "clear_day": 0.08309600003496816,
-    "clear_gate": 0.01981338435396832,
-    "patches": 31,
-    "patches_in_berlin": 8,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20220928_02_T2": {
-    "clear_alone": 0.17638118340989528,
-    "clear_day": 0.17638118340989528,
-    "clear_gate": 0.0,
-    "patches": 8,
-    "patches_in_berlin": 7,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20190804_02_T1": {
-    "clear_alone": 0.23951708973468247,
-    "clear_day": 0.38391047792842353,
-    "clear_gate": 0.034990125418006786,
-    "patches": 6,
-    "patches_in_berlin": 6,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20220524_02_T1": {
-    "clear_alone": 0.26635403041086575,
-    "clear_day": 0.10608644330456717,
-    "clear_gate": 0.0,
-    "patches": 8,
-    "patches_in_berlin": 6,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20170906_02_T2": {
-    "clear_alone": 0.08552348509700806,
-    "clear_day": 0.08552348509700806,
-    "clear_gate": 0.0,
-    "patches": 7,
-    "patches_in_berlin": 3,
-    "max_eligible_cells": 256
-   },
    "LC08_L2SP_192024_20220625_02_T1": {
-    "clear_alone": 0.05171420748423939,
-    "clear_day": 0.04255725727699141,
-    "clear_gate": 0.0,
+    "footprint": 0.7013221726016717,
+    "clear_alone": 0.05179390715128739,
+    "clear_day": 0.04262081685885149,
     "patches": 3,
     "patches_in_berlin": 3,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20210521_02_T1": {
-    "clear_alone": 0.14880105729364612,
-    "clear_day": 0.15805103176801139,
-    "clear_gate": 0.046979272287969956,
-    "patches": 10,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20220726_02_T1": {
-    "clear_alone": 0.06916600830516174,
-    "clear_day": 0.06916600830516174,
-    "clear_gate": 0.0,
-    "patches": 3,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20210521_02_T1": {
-    "clear_alone": 0.11264868892382467,
-    "clear_day": 0.15805103176801139,
-    "clear_gate": 0.046979272287969956,
-    "patches": 4,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20210809_02_T1": {
-    "clear_alone": 0.06282870208843963,
-    "clear_day": 0.06282870208843963,
-    "clear_gate": 0.0,
-    "patches": 1,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 249
-   },
-   "LC09_L2SP_193024_20220507_02_T1": {
-    "clear_alone": 0.1593441811583718,
-    "clear_day": 0.3818546416251317,
-    "clear_gate": 0.0,
-    "patches": 1,
-    "patches_in_berlin": 1,
     "max_eligible_cells": 256
    }
   }
  },
  "rejected_overlap": {
-  "n_scenes": 83,
+  "n_scenes": 69,
   "n_scenes_with_patch": 34,
-  "n_patches": 431,
+  "n_patches": 474,
   "n_scenes_with_patch_in_berlin": 0,
   "n_patches_in_berlin": 0,
-  "scenes_with_day_clear_below_5pct": 83,
+  "scenes_with_day_clear_below_5pct": 69,
   "scenes_with_patch_and_day_clear_below_5pct": 34,
   "scenes_with_patch_in_berlin_and_day_clear_below_5pct": 0,
-  "scenes_with_gate_below_5pct": 52,
   "scenes_with_patch_in_berlin": {}
  },
- "paired": {
-  "n_scenes": 201,
-  "n_scenes_with_patch": 178,
-  "n_patches": 29235,
-  "n_scenes_with_patch_in_berlin": 169,
-  "n_patches_in_berlin": 14312,
-  "scenes_with_day_clear_below_5pct": 6,
-  "scenes_with_patch_and_day_clear_below_5pct": 1,
+ "passing": {
+  "n_scenes": 221,
+  "n_scenes_with_patch": 200,
+  "n_patches": 37289,
+  "n_scenes_with_patch_in_berlin": 187,
+  "n_patches_in_berlin": 18838,
+  "scenes_with_day_clear_below_5pct": 0,
+  "scenes_with_patch_and_day_clear_below_5pct": 0,
   "scenes_with_patch_in_berlin_and_day_clear_below_5pct": 0,
-  "scenes_with_gate_below_5pct": 0,
   "scenes_with_patch_in_berlin": {
    "LC08_L2SP_193023_20190624_02_T1": {
-    "clear_alone": 0.9997720345068475,
-    "clear_day": 0.9997720345068475,
-    "clear_gate": 1.0,
-    "patches": 678,
-    "patches_in_berlin": 338,
+    "footprint": 1.0,
+    "clear_alone": 0.9997716326937551,
+    "clear_day": 0.9997716326937551,
+    "patches": 668,
+    "patches_in_berlin": 333,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193023_20230814_02_T1": {
-    "clear_alone": 0.9807371399834776,
-    "clear_day": 0.9807371399834776,
-    "clear_gate": 0.9974943969690676,
-    "patches": 651,
-    "patches_in_berlin": 325,
+   "LC08_L2SP_193023_20170602_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.999722119428242,
+    "clear_day": 0.999722119428242,
+    "patches": 668,
+    "patches_in_berlin": 331,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20180909_02_T1": {
-    "clear_alone": 0.9995300593349123,
-    "clear_day": 0.9995300593349123,
-    "clear_gate": 1.0,
-    "patches": 600,
-    "patches_in_berlin": 319,
+    "footprint": 1.0,
+    "clear_alone": 0.9995309151398767,
+    "clear_day": 0.9995309151398767,
+    "patches": 617,
+    "patches_in_berlin": 327,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193023_20220624_02_T1": {
-    "clear_alone": 0.9992989556737125,
-    "clear_day": 0.9992989556737125,
-    "clear_gate": 1.0,
-    "patches": 650,
+   "LC09_L2SP_193023_20230526_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9990273618613574,
+    "clear_day": 0.9990273618613574,
+    "patches": 655,
+    "patches_in_berlin": 327,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20180723_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9993371285270062,
+    "clear_day": 0.9993371285270062,
+    "patches": 631,
+    "patches_in_berlin": 317,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193023_20230814_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9808072660773278,
+    "clear_day": 0.9808072660773278,
+    "patches": 635,
+    "patches_in_berlin": 317,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20170618_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9977830182747737,
+    "clear_day": 0.9977830182747737,
+    "patches": 628,
+    "patches_in_berlin": 315,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20200509_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9990426312584318,
+    "clear_day": 0.9990426312584318,
+    "patches": 599,
+    "patches_in_berlin": 314,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20180504_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9994583855037733,
+    "clear_day": 0.9994583855037733,
+    "patches": 632,
+    "patches_in_berlin": 311,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20220515_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9977264316856157,
+    "clear_day": 0.9977264316856157,
+    "patches": 640,
     "patches_in_berlin": 311,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20170517_02_T1": {
-    "clear_alone": 0.9832053091527024,
-    "clear_day": 0.9832053091527024,
-    "clear_gate": 1.0,
-    "patches": 625,
-    "patches_in_berlin": 301,
+    "footprint": 1.0,
+    "clear_alone": 0.9832161257407903,
+    "clear_day": 0.9832161257407903,
+    "patches": 624,
+    "patches_in_berlin": 307,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193023_20230526_02_T1": {
-    "clear_alone": 0.9990280645247699,
-    "clear_day": 0.9990280645247699,
-    "clear_gate": 1.0,
-    "patches": 612,
-    "patches_in_berlin": 299,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20170618_02_T1": {
-    "clear_alone": 0.9977674175891853,
-    "clear_day": 0.9977674175891853,
-    "clear_gate": 1.0,
-    "patches": 586,
-    "patches_in_berlin": 293,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20190726_02_T1": {
-    "clear_alone": 0.9991641265251077,
-    "clear_day": 0.9991641265251077,
-    "clear_gate": 1.0,
-    "patches": 584,
-    "patches_in_berlin": 277,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20200509_02_T1": {
-    "clear_alone": 0.9990390481129355,
-    "clear_day": 0.9990390481129355,
-    "clear_gate": 0.7157015884622113,
-    "patches": 527,
-    "patches_in_berlin": 274,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20180504_02_T1": {
-    "clear_alone": 0.9994593384764172,
-    "clear_day": 0.9994593384764172,
-    "clear_gate": 1.0,
-    "patches": 529,
-    "patches_in_berlin": 252,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20180723_02_T1": {
-    "clear_alone": 0.9993382948517344,
-    "clear_day": 0.9993382948517344,
-    "clear_gate": 1.0,
-    "patches": 531,
-    "patches_in_berlin": 245,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20220515_02_T1": {
-    "clear_alone": 0.9977304320371989,
-    "clear_day": 0.9977304320371989,
-    "clear_gate": 1.0,
-    "patches": 525,
-    "patches_in_berlin": 245,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20180529_02_T1": {
-    "clear_alone": 0.7594696182183208,
-    "clear_day": 0.7594706269151932,
-    "clear_gate": 0.6169169897391992,
-    "patches": 470,
-    "patches_in_berlin": 244,
+   "LC09_L2SP_193023_20220624_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9992977200095569,
+    "clear_day": 0.9992977200095569,
+    "patches": 639,
+    "patches_in_berlin": 305,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20220904_02_T1": {
-    "clear_alone": 0.9963764246022064,
-    "clear_day": 0.9963764246022064,
-    "clear_gate": 0.9729513450580521,
-    "patches": 548,
-    "patches_in_berlin": 241,
+    "footprint": 1.0,
+    "clear_alone": 0.9963745286696403,
+    "clear_day": 0.9963745286696403,
+    "patches": 636,
+    "patches_in_berlin": 304,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20220803_02_T1": {
-    "clear_alone": 0.9840072231662255,
-    "clear_day": 0.9840072231662255,
-    "clear_gate": 1.0,
-    "patches": 520,
-    "patches_in_berlin": 232,
+   "LC08_L2SP_193023_20190726_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9991628777603926,
+    "clear_day": 0.9991628777603926,
+    "patches": 612,
+    "patches_in_berlin": 296,
     "max_eligible_cells": 256
    },
    "LC09_L2SP_193023_20230510_02_T1": {
-    "clear_alone": 0.9990760336649219,
-    "clear_day": 0.9990760336649219,
-    "clear_gate": 1.0,
-    "patches": 496,
-    "patches_in_berlin": 227,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20230527_02_T1": {
-    "clear_alone": 0.6591980882280256,
-    "clear_day": 0.6592212882560897,
-    "clear_gate": 0.5032189198358334,
-    "patches": 414,
-    "patches_in_berlin": 211,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20220719_02_T1": {
-    "clear_alone": 0.6574757943571928,
-    "clear_day": 0.6574757943571928,
-    "clear_gate": 0.5011943531355847,
-    "patches": 415,
-    "patches_in_berlin": 207,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20230611_02_T1": {
-    "clear_alone": 0.9246634566943457,
-    "clear_day": 0.9246634566943457,
-    "clear_gate": 0.9242632281908809,
-    "patches": 425,
-    "patches_in_berlin": 205,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20170720_02_T1": {
-    "clear_alone": 0.9281756271264591,
-    "clear_day": 0.9281756271264591,
-    "clear_gate": 0.2055042795085584,
-    "patches": 343,
-    "patches_in_berlin": 196,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20230604_02_T1": {
-    "clear_alone": 0.8087713590161754,
-    "clear_day": 0.8090205071436473,
-    "clear_gate": 0.665143795903413,
-    "patches": 378,
-    "patches_in_berlin": 191,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20220508_02_T1": {
-    "clear_alone": 0.6749919276230854,
-    "clear_day": 0.6751876148163225,
-    "clear_gate": 0.5116891716278675,
-    "patches": 312,
-    "patches_in_berlin": 190,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20200603_02_T1": {
-    "clear_alone": 0.6321246641739899,
-    "clear_day": 0.6320923858740745,
-    "clear_gate": 0.4699573646247541,
-    "patches": 385,
-    "patches_in_berlin": 189,
+    "footprint": 1.0,
+    "clear_alone": 0.999074405077344,
+    "clear_day": 0.999074405077344,
+    "patches": 604,
+    "patches_in_berlin": 285,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20180520_02_T1": {
-    "clear_alone": 0.99868992691767,
-    "clear_day": 0.99868992691767,
-    "clear_gate": 0.9993158793656821,
-    "patches": 412,
-    "patches_in_berlin": 182,
+    "footprint": 1.0,
+    "clear_alone": 0.9986880668763664,
+    "clear_day": 0.9986880668763664,
+    "patches": 580,
+    "patches_in_berlin": 277,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20180909_02_T1": {
-    "clear_alone": 0.5641762650711921,
-    "clear_day": 0.9995300593349123,
-    "clear_gate": 1.0,
-    "patches": 307,
-    "patches_in_berlin": 181,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20230604_02_T1": {
-    "clear_alone": 0.6337170603031492,
-    "clear_day": 0.8090205071436473,
-    "clear_gate": 0.665143795903413,
-    "patches": 313,
-    "patches_in_berlin": 180,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20180529_02_T1": {
-    "clear_alone": 0.5695795179841125,
-    "clear_day": 0.7594706269151932,
-    "clear_gate": 0.6169169897391992,
-    "patches": 320,
-    "patches_in_berlin": 177,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20220617_02_T1": {
-    "clear_alone": 0.6685871507933457,
-    "clear_day": 0.6674381329783019,
-    "clear_gate": 0.4826694109199058,
-    "patches": 338,
-    "patches_in_berlin": 176,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20200806_02_T1": {
-    "clear_alone": 0.6246230976117084,
-    "clear_day": 0.6243951321185559,
-    "clear_gate": 0.46209591743390205,
-    "patches": 367,
-    "patches_in_berlin": 174,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20210724_02_T1": {
-    "clear_alone": 0.638422967444981,
-    "clear_day": 0.6386347937881757,
-    "clear_gate": 0.47896054459768295,
-    "patches": 351,
-    "patches_in_berlin": 173,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20220703_02_T1": {
-    "clear_alone": 0.6921386536788352,
-    "clear_day": 0.6957204241951411,
-    "clear_gate": 0.5537685307422227,
-    "patches": 296,
-    "patches_in_berlin": 171,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20180716_02_T1": {
-    "clear_alone": 0.6207903857290463,
-    "clear_day": 0.621089968700136,
-    "clear_gate": 0.4640270115573125,
-    "patches": 298,
-    "patches_in_berlin": 157,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20220804_02_T1": {
-    "clear_alone": 0.6631620427815242,
-    "clear_day": 0.6068881892019448,
-    "clear_gate": 0.5564224122133914,
-    "patches": 348,
-    "patches_in_berlin": 153,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20170720_02_T1": {
-    "clear_alone": 0.5514707192669956,
-    "clear_day": 0.9281756271264591,
-    "clear_gate": 0.2055042795085584,
-    "patches": 267,
-    "patches_in_berlin": 149,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20170618_02_T1": {
-    "clear_alone": 0.5478097100074946,
-    "clear_day": 0.9977674175891853,
-    "clear_gate": 1.0,
-    "patches": 267,
-    "patches_in_berlin": 148,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20200509_02_T1": {
-    "clear_alone": 0.5450695289150244,
-    "clear_day": 0.9990390481129355,
-    "clear_gate": 0.7157015884622113,
-    "patches": 272,
-    "patches_in_berlin": 148,
+   "LC08_L2SP_193023_20220803_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9839837497687135,
+    "clear_day": 0.9839837497687135,
+    "patches": 572,
+    "patches_in_berlin": 265,
     "max_eligible_cells": 256
    },
    "LC09_L2SP_193023_20230915_02_T1": {
-    "clear_alone": 0.9914938834302822,
-    "clear_day": 0.9914938834302822,
-    "clear_gate": 0.9868089347679095,
-    "patches": 336,
-    "patches_in_berlin": 146,
+    "footprint": 1.0,
+    "clear_alone": 0.9915223409243195,
+    "clear_day": 0.9915223409243195,
+    "patches": 529,
+    "patches_in_berlin": 262,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20220624_02_T1": {
-    "clear_alone": 0.49914456901352694,
-    "clear_day": 0.9992989556737125,
-    "clear_gate": 1.0,
-    "patches": 274,
-    "patches_in_berlin": 140,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20230527_02_T1": {
-    "clear_alone": 0.46061604704472553,
-    "clear_day": 0.6592212882560897,
-    "clear_gate": 0.5032189198358334,
-    "patches": 271,
-    "patches_in_berlin": 140,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20190617_02_T1": {
-    "clear_alone": 0.6433211994571417,
-    "clear_day": 0.6454157024738739,
-    "clear_gate": 0.49847513052257336,
-    "patches": 204,
-    "patches_in_berlin": 137,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20220508_02_T1": {
-    "clear_alone": 0.4850130620641099,
-    "clear_day": 0.6751876148163225,
-    "clear_gate": 0.5116891716278675,
-    "patches": 231,
-    "patches_in_berlin": 136,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20220703_02_T1": {
-    "clear_alone": 0.513592470548573,
-    "clear_day": 0.6957204241951411,
-    "clear_gate": 0.5537685307422227,
-    "patches": 227,
-    "patches_in_berlin": 134,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190726_02_T1": {
-    "clear_alone": 0.5623728271408498,
-    "clear_day": 0.9991641265251077,
-    "clear_gate": 1.0,
-    "patches": 248,
-    "patches_in_berlin": 133,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20220617_02_T1": {
-    "clear_alone": 0.4773200672509412,
-    "clear_day": 0.6674381329783019,
-    "clear_gate": 0.4826694109199058,
-    "patches": 232,
-    "patches_in_berlin": 130,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20210724_02_T1": {
-    "clear_alone": 0.43840756800606295,
-    "clear_day": 0.6386347937881757,
-    "clear_gate": 0.47896054459768295,
-    "patches": 245,
-    "patches_in_berlin": 124,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20180504_02_T1": {
-    "clear_alone": 0.5020436759021084,
-    "clear_day": 0.9994593384764172,
-    "clear_gate": 1.0,
-    "patches": 234,
-    "patches_in_berlin": 123,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20180716_02_T1": {
-    "clear_alone": 0.42532734735250133,
-    "clear_day": 0.621089968700136,
-    "clear_gate": 0.4640270115573125,
-    "patches": 250,
-    "patches_in_berlin": 120,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20200603_02_T1": {
-    "clear_alone": 0.43315136068164595,
-    "clear_day": 0.6320923858740745,
-    "clear_gate": 0.4699573646247541,
-    "patches": 242,
-    "patches_in_berlin": 120,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20180513_02_T1": {
-    "clear_alone": 0.7544593087758982,
-    "clear_day": 0.7556000328611026,
-    "clear_gate": 0.6154216526646465,
-    "patches": 225,
-    "patches_in_berlin": 118,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190624_02_T1": {
-    "clear_alone": 0.5451320681211104,
-    "clear_day": 0.9997720345068475,
-    "clear_gate": 1.0,
-    "patches": 238,
-    "patches_in_berlin": 117,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20220516_02_T1": {
-    "clear_alone": 0.4839315148620837,
-    "clear_day": 0.5841935182708067,
-    "clear_gate": 0.6126995160384484,
-    "patches": 246,
-    "patches_in_berlin": 117,
+   "LC08_L2SP_193023_20170501_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9694484065036854,
+    "clear_day": 0.9694484065036854,
+    "patches": 526,
+    "patches_in_berlin": 260,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20200930_02_T1": {
-    "clear_alone": 0.9085538951782384,
-    "clear_day": 0.9085538951782384,
-    "clear_gate": 0.9563063896575844,
-    "patches": 265,
-    "patches_in_berlin": 116,
+    "footprint": 1.0,
+    "clear_alone": 0.9088200303950822,
+    "clear_day": 0.9088200303950822,
+    "patches": 465,
+    "patches_in_berlin": 248,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20210910_02_T1": {
-    "clear_alone": 0.6580383109796767,
-    "clear_day": 0.6560649636650575,
-    "clear_gate": 0.49634084001809825,
-    "patches": 251,
-    "patches_in_berlin": 116,
+   "LC09_L2SP_192024_20230604_02_T1": {
+    "footprint": 0.8094051402179752,
+    "clear_alone": 0.8089524475047111,
+    "clear_day": 0.8092020347818901,
+    "patches": 473,
+    "patches_in_berlin": 246,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20230510_02_T1": {
-    "clear_alone": 0.4896667411234395,
-    "clear_day": 0.9990760336649219,
-    "clear_gate": 1.0,
-    "patches": 233,
-    "patches_in_berlin": 116,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20190617_02_T1": {
-    "clear_alone": 0.4589900276864876,
-    "clear_day": 0.6454157024738739,
-    "clear_gate": 0.49847513052257336,
-    "patches": 167,
-    "patches_in_berlin": 109,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20200806_02_T1": {
-    "clear_alone": 0.42564900957735263,
-    "clear_day": 0.6243951321185559,
-    "clear_gate": 0.46209591743390205,
-    "patches": 239,
-    "patches_in_berlin": 109,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20190523_02_T1": {
-    "clear_alone": 0.729053260651867,
-    "clear_day": 0.729053260651867,
-    "clear_gate": 0.5555101019310605,
-    "patches": 226,
-    "patches_in_berlin": 108,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20190921_02_T1": {
-    "clear_alone": 0.46367766620718653,
-    "clear_day": 0.6618332527683406,
-    "clear_gate": 0.5075628168779196,
-    "patches": 217,
-    "patches_in_berlin": 107,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20180513_02_T1": {
-    "clear_alone": 0.5655963981900392,
-    "clear_day": 0.7556000328611026,
-    "clear_gate": 0.6154216526646465,
-    "patches": 183,
-    "patches_in_berlin": 106,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20230603_02_T1": {
-    "clear_alone": 0.7994190578479811,
-    "clear_day": 0.7994190578479811,
-    "clear_gate": 0.6541297226767273,
-    "patches": 209,
-    "patches_in_berlin": 106,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20180808_02_T1": {
-    "clear_alone": 0.7215920419644798,
-    "clear_day": 0.7215920419644798,
-    "clear_gate": 0.817637019982173,
-    "patches": 289,
-    "patches_in_berlin": 103,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20180614_02_T1": {
-    "clear_alone": 0.5877798839617534,
-    "clear_day": 0.5948255195377299,
-    "clear_gate": 0.4016358597566149,
-    "patches": 132,
-    "patches_in_berlin": 98,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20180723_02_T1": {
-    "clear_alone": 0.5711867083340665,
-    "clear_day": 0.9993382948517344,
-    "clear_gate": 1.0,
-    "patches": 198,
-    "patches_in_berlin": 98,
+   "LC08_L2SP_192024_20180529_02_T1": {
+    "footprint": 0.7596870851439544,
+    "clear_alone": 0.7596244357059582,
+    "clear_day": 0.7596254461807646,
+    "patches": 463,
+    "patches_in_berlin": 242,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20230907_02_T1": {
-    "clear_alone": 0.9926027775252922,
-    "clear_day": 0.9926027775252922,
-    "clear_gate": 0.9972938904463293,
-    "patches": 277,
-    "patches_in_berlin": 97,
+    "footprint": 1.0,
+    "clear_alone": 0.9926254425879651,
+    "clear_day": 0.9926254425879651,
+    "patches": 497,
+    "patches_in_berlin": 227,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_192024_20230503_02_T1": {
-    "clear_alone": 0.6895144727266859,
-    "clear_day": 0.6943048862509349,
-    "clear_gate": 0.5703147459266299,
-    "patches": 174,
-    "patches_in_berlin": 96,
+   "LC09_L2SP_193023_20230611_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9245713116771367,
+    "clear_day": 0.9245713116771367,
+    "patches": 467,
+    "patches_in_berlin": 226,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20230526_02_T1": {
-    "clear_alone": 0.48852444795421146,
-    "clear_day": 0.9990280645247699,
-    "clear_gate": 1.0,
-    "patches": 186,
-    "patches_in_berlin": 91,
+   "LC08_L2SP_192024_20230527_02_T1": {
+    "footprint": 0.6593208890741177,
+    "clear_alone": 0.6592451034636382,
+    "clear_day": 0.6592683443841852,
+    "patches": 415,
+    "patches_in_berlin": 211,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_192023_20230503_02_T1": {
-    "clear_alone": 0.5287953256538626,
-    "clear_day": 0.6943048862509349,
-    "clear_gate": 0.5703147459266299,
-    "patches": 141,
-    "patches_in_berlin": 88,
+   "LC08_L2SP_193023_20170720_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.9282839083908031,
+    "clear_day": 0.9282839083908031,
+    "patches": 357,
+    "patches_in_berlin": 208,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20230611_02_T1": {
-    "clear_alone": 0.44795107327028383,
-    "clear_day": 0.9246634566943457,
-    "clear_gate": 0.9242632281908809,
-    "patches": 187,
-    "patches_in_berlin": 87,
+   "LC08_L2SP_192024_20220508_02_T1": {
+    "footprint": 0.68468549083926,
+    "clear_alone": 0.6751466086669098,
+    "clear_day": 0.6753342201559634,
+    "patches": 327,
+    "patches_in_berlin": 203,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20180614_02_T1": {
-    "clear_alone": 0.4045161376369124,
-    "clear_day": 0.5948255195377299,
-    "clear_gate": 0.4016358597566149,
-    "patches": 111,
-    "patches_in_berlin": 86,
+   "LC09_L2SP_192024_20220719_02_T1": {
+    "footprint": 0.657565694335413,
+    "clear_alone": 0.6575212334439317,
+    "clear_day": 0.6575212334439317,
+    "patches": 403,
+    "patches_in_berlin": 201,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20200930_02_T1": {
-    "clear_alone": 0.46659044654225995,
-    "clear_day": 0.9085538951782384,
-    "clear_gate": 0.9563063896575844,
-    "patches": 172,
-    "patches_in_berlin": 84,
+   "LC08_L2SP_192024_20200603_02_T1": {
+    "footprint": 0.6322668857076646,
+    "clear_alone": 0.6321577544285742,
+    "clear_day": 0.6321254192347697,
+    "patches": 397,
+    "patches_in_berlin": 198,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20220812_02_T1": {
-    "clear_alone": 0.5054590114344757,
-    "clear_day": 0.5054590114344757,
-    "clear_gate": 0.5801085200926253,
-    "patches": 188,
-    "patches_in_berlin": 84,
+   "LC08_L2SP_192024_20210724_02_T1": {
+    "footprint": 0.6393313396291154,
+    "clear_alone": 0.6384592998711981,
+    "clear_day": 0.6386714995805407,
+    "patches": 391,
+    "patches_in_berlin": 196,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20230814_02_T1": {
-    "clear_alone": 0.5264067314601235,
-    "clear_day": 0.9807371399834776,
-    "clear_gate": 0.9974943969690676,
-    "patches": 175,
-    "patches_in_berlin": 84,
+   "LC08_L2SP_192024_20210910_02_T1": {
+    "footprint": 0.6590891535185182,
+    "clear_alone": 0.658084629285985,
+    "clear_day": 0.6561080282897018,
+    "patches": 389,
+    "patches_in_berlin": 196,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20170830_02_T1": {
-    "clear_alone": 0.4583996037838685,
-    "clear_day": 0.6546635474770642,
-    "clear_gate": 0.5001816214757392,
-    "patches": 173,
-    "patches_in_berlin": 80,
+   "LC08_L2SP_192024_20180513_02_T1": {
+    "footprint": 0.7645023344213527,
+    "clear_alone": 0.7546166348404527,
+    "clear_day": 0.755756899521978,
+    "patches": 341,
+    "patches_in_berlin": 191,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20180520_02_T1": {
-    "clear_alone": 0.49793379653440895,
-    "clear_day": 0.99868992691767,
-    "clear_gate": 0.9993158793656821,
-    "patches": 169,
-    "patches_in_berlin": 78,
+   "LC08_L2SP_192024_20200806_02_T1": {
+    "footprint": 0.6249538549838414,
+    "clear_alone": 0.6246628382396002,
+    "clear_day": 0.6244344709333554,
+    "patches": 386,
+    "patches_in_berlin": 191,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20180707_02_T1": {
-    "clear_alone": 0.5196885861353718,
-    "clear_day": 0.5196885861353718,
-    "clear_gate": 0.9896508821670574,
-    "patches": 208,
-    "patches_in_berlin": 78,
+   "LC09_L2SP_192023_20230604_02_T1": {
+    "footprint": 0.6341855528150481,
+    "clear_alone": 0.6340481282413787,
+    "clear_day": 0.8092020347818901,
+    "patches": 338,
+    "patches_in_berlin": 191,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20170517_02_T1": {
-    "clear_alone": 0.5368146899439534,
-    "clear_day": 0.9832053091527024,
-    "clear_gate": 1.0,
-    "patches": 153,
-    "patches_in_berlin": 77,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20200721_02_T1": {
-    "clear_alone": 0.5643001106316314,
-    "clear_day": 0.5724759350143678,
-    "clear_gate": 0.269988141087104,
-    "patches": 134,
-    "patches_in_berlin": 73,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20230627_02_T1": {
-    "clear_alone": 0.5230971970219234,
-    "clear_day": 0.5230971970219234,
-    "clear_gate": 0.5716425272429412,
-    "patches": 95,
-    "patches_in_berlin": 70,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20220702_02_T1": {
-    "clear_alone": 0.7551878120725998,
-    "clear_day": 0.7551878120725998,
-    "clear_gate": 0.6603222248535512,
-    "patches": 103,
-    "patches_in_berlin": 69,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20230511_02_T1": {
-    "clear_alone": 0.5829862201920267,
-    "clear_day": 0.5418432680075087,
-    "clear_gate": 0.46695357741630816,
-    "patches": 89,
-    "patches_in_berlin": 67,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190827_02_T1": {
-    "clear_alone": 0.5274378438185319,
-    "clear_day": 0.7741351741229353,
-    "clear_gate": 0.26428608974510565,
-    "patches": 124,
-    "patches_in_berlin": 62,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20220804_02_T1": {
-    "clear_alone": 0.43957586313911173,
-    "clear_day": 0.6068881892019448,
-    "clear_gate": 0.5564224122133914,
-    "patches": 189,
-    "patches_in_berlin": 62,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190523_02_T1": {
-    "clear_alone": 0.38926071821683017,
-    "clear_day": 0.729053260651867,
-    "clear_gate": 0.5555101019310605,
-    "patches": 95,
-    "patches_in_berlin": 61,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20200721_02_T1": {
-    "clear_alone": 0.3947480292024469,
-    "clear_day": 0.5724759350143678,
-    "clear_gate": 0.269988141087104,
-    "patches": 91,
-    "patches_in_berlin": 57,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20230908_02_T1": {
-    "clear_alone": 0.5129721219720741,
-    "clear_day": 0.699546187277127,
-    "clear_gate": 0.5523692440254043,
-    "patches": 138,
-    "patches_in_berlin": 54,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20220811_02_T1": {
-    "clear_alone": 0.750402666187573,
-    "clear_day": 0.750402666187573,
-    "clear_gate": 0.8595842398062495,
-    "patches": 125,
-    "patches_in_berlin": 53,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20190921_02_T1": {
-    "clear_alone": 0.6597003071930286,
-    "clear_day": 0.6618332527683406,
-    "clear_gate": 0.5075628168779196,
-    "patches": 163,
-    "patches_in_berlin": 49,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20220515_02_T1": {
-    "clear_alone": 0.5339345241410862,
-    "clear_day": 0.9977304320371989,
-    "clear_gate": 1.0,
-    "patches": 125,
-    "patches_in_berlin": 49,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20200829_02_T1": {
-    "clear_alone": 0.400028669406661,
-    "clear_day": 0.400028669406661,
-    "clear_gate": 0.5773183524662583,
-    "patches": 83,
-    "patches_in_berlin": 46,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20230713_02_T1": {
-    "clear_alone": 0.34630132712005945,
-    "clear_day": 0.34630132712005945,
-    "clear_gate": 0.17710072051217593,
-    "patches": 79,
-    "patches_in_berlin": 45,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20230908_02_T1": {
-    "clear_alone": 0.6985214633322435,
-    "clear_day": 0.699546187277127,
-    "clear_gate": 0.5523692440254043,
-    "patches": 159,
-    "patches_in_berlin": 44,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20230924_02_T1": {
-    "clear_alone": 0.5792531451448674,
-    "clear_day": 0.5649292012476907,
-    "clear_gate": 0.3879181426797243,
-    "patches": 83,
-    "patches_in_berlin": 44,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20210715_02_T1": {
-    "clear_alone": 0.49310258682554464,
-    "clear_day": 0.49310258682554464,
-    "clear_gate": 0.7477355595796334,
-    "patches": 77,
-    "patches_in_berlin": 42,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20210715_02_T1": {
-    "clear_alone": 0.3311195425716592,
-    "clear_day": 0.49310258682554464,
-    "clear_gate": 0.7477355595796334,
-    "patches": 64,
-    "patches_in_berlin": 39,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20200923_02_T1": {
-    "clear_alone": 0.39814397533937884,
-    "clear_day": 0.3880154258891915,
-    "clear_gate": 0.34602864273223255,
-    "patches": 185,
-    "patches_in_berlin": 38,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20220601_02_T1": {
-    "clear_alone": 0.3141253538984957,
-    "clear_day": 0.3407726595626761,
-    "clear_gate": 0.5082988293624486,
-    "patches": 83,
-    "patches_in_berlin": 38,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20190928_02_T1": {
-    "clear_alone": 0.49190739310923304,
-    "clear_day": 0.49190739310923304,
-    "clear_gate": 0.39208439699484543,
-    "patches": 96,
-    "patches_in_berlin": 34,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20200829_02_T1": {
-    "clear_alone": 0.28725008274116287,
-    "clear_day": 0.400028669406661,
-    "clear_gate": 0.5773183524662583,
-    "patches": 44,
-    "patches_in_berlin": 33,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20210505_02_T1": {
-    "clear_alone": 0.23018552289108662,
-    "clear_day": 0.23667234039977794,
-    "clear_gate": 0.38242455535801284,
-    "patches": 64,
-    "patches_in_berlin": 33,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20220702_02_T1": {
-    "clear_alone": 0.38552472915648395,
-    "clear_day": 0.7551878120725998,
-    "clear_gate": 0.6603222248535512,
-    "patches": 49,
-    "patches_in_berlin": 33,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192024_20220601_02_T1": {
-    "clear_alone": 0.32041424266534474,
-    "clear_day": 0.3407726595626761,
-    "clear_gate": 0.5082988293624486,
-    "patches": 58,
-    "patches_in_berlin": 32,
+   "LC09_L2SP_192024_20220617_02_T1": {
+    "footprint": 0.6738441066414692,
+    "clear_alone": 0.6686425191630934,
+    "clear_day": 0.6674919251835472,
+    "patches": 361,
+    "patches_in_berlin": 188,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20200914_02_T1": {
-    "clear_alone": 0.9852496014806773,
-    "clear_day": 0.9852496014806773,
-    "clear_gate": 0.9806116132615843,
-    "patches": 177,
-    "patches_in_berlin": 31,
+    "footprint": 1.0,
+    "clear_alone": 0.9852315738796305,
+    "clear_day": 0.9852315738796305,
+    "patches": 461,
+    "patches_in_berlin": 179,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20180817_02_T1": {
-    "clear_alone": 0.5100345725249128,
-    "clear_day": 0.5152595102462868,
-    "clear_gate": 0.470955302063805,
-    "patches": 139,
-    "patches_in_berlin": 28,
+   "LC08_L2SP_193024_20180909_02_T1": {
+    "footprint": 0.5642462127404256,
+    "clear_alone": 0.5642431813160065,
+    "clear_day": 0.9995309151398767,
+    "patches": 302,
+    "patches_in_berlin": 178,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20170611_02_T1": {
+    "footprint": 0.6603698741981321,
+    "clear_alone": 0.6497211538634269,
+    "clear_day": 0.6487640096718158,
+    "patches": 351,
+    "patches_in_berlin": 176,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20190523_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.729195558761131,
+    "clear_day": 0.729195558761131,
+    "patches": 332,
+    "patches_in_berlin": 176,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20180716_02_T1": {
+    "footprint": 0.6265982343187783,
+    "clear_alone": 0.6208316791486502,
+    "clear_day": 0.6211317901661491,
+    "patches": 339,
+    "patches_in_berlin": 175,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20220703_02_T1": {
+    "footprint": 0.711435678113924,
+    "clear_alone": 0.6923046954294203,
+    "clear_day": 0.6958745906454284,
+    "patches": 298,
+    "patches_in_berlin": 174,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180529_02_T1": {
+    "footprint": 0.5699066680558824,
+    "clear_alone": 0.5698561443155628,
+    "clear_day": 0.7596254461807646,
+    "patches": 314,
+    "patches_in_berlin": 172,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200509_02_T1": {
+    "footprint": 0.5453010451453197,
+    "clear_alone": 0.5451463302249632,
+    "clear_day": 0.9990426312584318,
+    "patches": 293,
+    "patches_in_berlin": 167,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20170618_02_T1": {
+    "footprint": 0.5488524149898772,
+    "clear_alone": 0.547900772272212,
+    "clear_day": 0.9977830182747737,
+    "patches": 287,
+    "patches_in_berlin": 162,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20190921_02_T1": {
+    "footprint": 0.6630154095162475,
+    "clear_alone": 0.6597461866926306,
+    "clear_day": 0.6618826672582809,
+    "patches": 339,
+    "patches_in_berlin": 162,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20170602_02_T1": {
+    "footprint": 0.5495213493117095,
+    "clear_alone": 0.5492157368202648,
+    "clear_day": 0.999722119428242,
+    "patches": 285,
+    "patches_in_berlin": 157,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20230908_02_T1": {
+    "footprint": 0.7025362019440637,
+    "clear_alone": 0.6986125282708395,
+    "clear_day": 0.6996392829491134,
+    "patches": 328,
+    "patches_in_berlin": 156,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20180504_02_T1": {
+    "footprint": 0.5021813905570456,
+    "clear_alone": 0.5020813535512126,
+    "clear_day": 0.9994583855037733,
+    "patches": 281,
+    "patches_in_berlin": 154,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20220804_02_T1": {
+    "footprint": 0.7052749254943242,
+    "clear_alone": 0.6632178413024616,
+    "clear_day": 0.6068822989963515,
+    "patches": 337,
+    "patches_in_berlin": 154,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20170720_02_T1": {
+    "footprint": 0.5619445756814193,
+    "clear_alone": 0.5515348887759153,
+    "clear_day": 0.9282839083908031,
+    "patches": 266,
+    "patches_in_berlin": 149,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20180723_02_T1": {
+    "footprint": 0.5717562860514956,
+    "clear_alone": 0.5712500381734927,
+    "clear_day": 0.9993371285270062,
+    "patches": 258,
+    "patches_in_berlin": 149,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20190617_02_T1": {
+    "footprint": 0.671733898420785,
+    "clear_alone": 0.6433923256010304,
+    "clear_day": 0.6454901835740808,
+    "patches": 219,
+    "patches_in_berlin": 145,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20190726_02_T1": {
+    "footprint": 0.5628248115127661,
+    "clear_alone": 0.5624459957353473,
+    "clear_day": 0.9991628777603926,
+    "patches": 260,
+    "patches_in_berlin": 143,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20220624_02_T1": {
+    "footprint": 0.49930142508384695,
+    "clear_alone": 0.499178147157467,
+    "clear_day": 0.9992977200095569,
+    "patches": 272,
+    "patches_in_berlin": 143,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20220508_02_T1": {
+    "footprint": 0.48651296820911527,
+    "clear_alone": 0.4851912671623532,
+    "clear_day": 0.6753342201559634,
+    "patches": 236,
+    "patches_in_berlin": 140,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20230510_02_T1": {
+    "footprint": 0.48985898711801806,
+    "clear_alone": 0.4896872064009313,
+    "clear_day": 0.999074405077344,
+    "patches": 267,
+    "patches_in_berlin": 138,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180513_02_T1": {
+    "footprint": 0.5733015265804275,
+    "clear_alone": 0.5658750981283311,
+    "clear_day": 0.755756899521978,
+    "patches": 232,
+    "patches_in_berlin": 137,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20230603_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.7995420079077513,
+    "clear_day": 0.7995420079077513,
+    "patches": 252,
+    "patches_in_berlin": 137,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20230527_02_T1": {
+    "footprint": 0.4608128888082505,
+    "clear_alone": 0.46075124984506055,
+    "clear_day": 0.6592683443841852,
+    "patches": 269,
+    "patches_in_berlin": 136,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20230526_02_T1": {
+    "footprint": 0.4895227235574462,
+    "clear_alone": 0.4885448084948147,
+    "clear_day": 0.9990273618613574,
+    "patches": 242,
+    "patches_in_berlin": 135,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20190921_02_T1": {
+    "footprint": 0.46429487271610237,
+    "clear_alone": 0.4638159076578721,
+    "clear_day": 0.6618826672582809,
+    "patches": 261,
+    "patches_in_berlin": 131,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20190827_02_T1": {
+    "footprint": 0.5612832760581243,
+    "clear_alone": 0.5275813589404116,
+    "clear_day": 0.7742437606548954,
+    "patches": 224,
+    "patches_in_berlin": 129,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20170830_02_T1": {
+    "footprint": 0.45939822407930025,
+    "clear_alone": 0.4585329208200924,
+    "clear_day": 0.6547053769834498,
+    "patches": 253,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20190624_02_T1": {
+    "footprint": 0.54629613827966,
+    "clear_alone": 0.5452129092872066,
+    "clear_day": 0.9997716326937551,
+    "patches": 250,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200930_02_T1": {
+    "footprint": 0.541850610506423,
+    "clear_alone": 0.4667693009670019,
+    "clear_day": 0.9088200303950822,
+    "patches": 235,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20210724_02_T1": {
+    "footprint": 0.439171774429688,
+    "clear_alone": 0.4385240600787901,
+    "clear_day": 0.6386714995805407,
+    "patches": 254,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20220703_02_T1": {
+    "footprint": 0.5219441445455019,
+    "clear_alone": 0.5138373297237676,
+    "clear_day": 0.6958745906454284,
+    "patches": 217,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20230814_02_T1": {
+    "footprint": 0.5461920593746015,
+    "clear_alone": 0.5265237286430536,
+    "clear_day": 0.9808072660773278,
+    "patches": 233,
+    "patches_in_berlin": 126,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20200603_02_T1": {
+    "footprint": 0.43338310108879785,
+    "clear_alone": 0.43326285458683705,
+    "clear_day": 0.6321254192347697,
+    "patches": 256,
+    "patches_in_berlin": 124,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20230908_02_T1": {
+    "footprint": 0.5149994880260981,
+    "clear_alone": 0.5131767037503435,
+    "clear_day": 0.6996392829491134,
+    "patches": 246,
+    "patches_in_berlin": 124,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20180614_02_T1": {
+    "footprint": 0.6186832974352802,
+    "clear_alone": 0.5878941300844847,
+    "clear_day": 0.5949226560128191,
+    "patches": 182,
+    "patches_in_berlin": 120,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20220617_02_T1": {
+    "footprint": 0.48374741093899604,
+    "clear_alone": 0.47747606746558546,
+    "clear_day": 0.6674919251835472,
+    "patches": 223,
+    "patches_in_berlin": 120,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20170501_02_T1": {
+    "footprint": 0.5720371980476728,
+    "clear_alone": 0.5456607741763957,
+    "clear_day": 0.9694484065036854,
+    "patches": 233,
+    "patches_in_berlin": 119,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20180520_02_T1": {
+    "footprint": 0.49845599449583144,
+    "clear_alone": 0.49796591421473085,
+    "clear_day": 0.9986880668763664,
+    "patches": 228,
+    "patches_in_berlin": 118,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180716_02_T1": {
+    "footprint": 0.4261363126022825,
+    "clear_alone": 0.4254411059354841,
+    "clear_day": 0.6211317901661491,
+    "patches": 249,
+    "patches_in_berlin": 117,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20210926_02_T1": {
+    "footprint": 0.6657632273397657,
+    "clear_alone": 0.5586630026101687,
+    "clear_day": 0.5689199955449289,
+    "patches": 257,
+    "patches_in_berlin": 117,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20170611_02_T1": {
+    "footprint": 0.4627526636115897,
+    "clear_alone": 0.45468447138245527,
+    "clear_day": 0.6487640096718158,
+    "patches": 224,
+    "patches_in_berlin": 116,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20180808_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.721477776739858,
+    "clear_day": 0.721477776739858,
+    "patches": 324,
+    "patches_in_berlin": 115,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20200806_02_T1": {
+    "footprint": 0.4262469034560933,
+    "clear_alone": 0.42576389649863744,
+    "clear_day": 0.6244344709333554,
+    "patches": 245,
+    "patches_in_berlin": 114,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20220515_02_T1": {
+    "footprint": 0.535464858829933,
+    "clear_alone": 0.5340027017850824,
+    "clear_day": 0.9977264316856157,
+    "patches": 217,
+    "patches_in_berlin": 112,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20190617_02_T1": {
+    "footprint": 0.4716347371597844,
+    "clear_alone": 0.45914807542722874,
+    "clear_day": 0.6454901835740808,
+    "patches": 168,
+    "patches_in_berlin": 111,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20170830_02_T1": {
+    "footprint": 0.6570823505530217,
+    "clear_alone": 0.6494660651123019,
+    "clear_day": 0.6547053769834498,
+    "patches": 248,
+    "patches_in_berlin": 108,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20230503_02_T1": {
+    "footprint": 0.7450248711532347,
+    "clear_alone": 0.6896730822086374,
+    "clear_day": 0.6944675606150154,
+    "patches": 181,
+    "patches_in_berlin": 105,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20230611_02_T1": {
+    "footprint": 0.4690546581541275,
+    "clear_alone": 0.44792529312751383,
+    "clear_day": 0.9245713116771367,
+    "patches": 211,
+    "patches_in_berlin": 105,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20210910_02_T1": {
+    "footprint": 0.4598701158138858,
+    "clear_alone": 0.457124431214959,
+    "clear_day": 0.6561080282897018,
+    "patches": 215,
+    "patches_in_berlin": 104,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20220812_02_T1": {
+    "footprint": 0.5317504657166108,
+    "clear_alone": 0.5056801034366922,
+    "clear_day": 0.5056801034366922,
+    "patches": 216,
+    "patches_in_berlin": 102,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20170517_02_T1": {
+    "footprint": 0.5582677946858905,
+    "clear_alone": 0.536905009979,
+    "clear_day": 0.9832161257407903,
+    "patches": 198,
+    "patches_in_berlin": 100,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20220516_02_T1": {
+    "footprint": 0.5953804011001151,
+    "clear_alone": 0.4840762643509878,
+    "clear_day": 0.584212745814838,
+    "patches": 218,
+    "patches_in_berlin": 94,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20210926_02_T1": {
+    "footprint": 0.4666435529910952,
+    "clear_alone": 0.46066019483750664,
+    "clear_day": 0.5689199955449289,
+    "patches": 219,
+    "patches_in_berlin": 92,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20230503_02_T1": {
+    "footprint": 0.563444681668999,
+    "clear_alone": 0.529065072781132,
+    "clear_day": 0.6944675606150154,
+    "patches": 140,
+    "patches_in_berlin": 92,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20180707_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.519506205662611,
+    "clear_day": 0.519506205662611,
+    "patches": 222,
+    "patches_in_berlin": 90,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20190523_02_T1": {
+    "footprint": 0.5448079334397999,
+    "clear_alone": 0.3894203736870564,
+    "clear_day": 0.729195558761131,
+    "patches": 131,
+    "patches_in_berlin": 89,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180614_02_T1": {
+    "footprint": 0.41860412112045037,
+    "clear_alone": 0.40468730071191317,
+    "clear_day": 0.5949226560128191,
+    "patches": 116,
+    "patches_in_berlin": 86,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193023_20230627_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.5233537569004202,
+    "clear_day": 0.5233537569004202,
+    "patches": 113,
+    "patches_in_berlin": 83,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200914_02_T1": {
+    "footprint": 0.5458030265741401,
+    "clear_alone": 0.5385200855445517,
+    "clear_day": 0.9852315738796305,
+    "patches": 174,
+    "patches_in_berlin": 80,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20230915_02_T1": {
+    "footprint": 0.5199127533597164,
+    "clear_alone": 0.5121026813061262,
+    "clear_day": 0.9915223409243195,
+    "patches": 145,
+    "patches_in_berlin": 73,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193024_20230907_02_T1": {
-    "clear_alone": 0.5515672179344511,
-    "clear_day": 0.9926027775252922,
-    "clear_gate": 0.9972938904463293,
-    "patches": 75,
-    "patches_in_berlin": 27,
+    "footprint": 0.559278830867176,
+    "clear_alone": 0.5516759061488964,
+    "clear_day": 0.9926254425879651,
+    "patches": 149,
+    "patches_in_berlin": 72,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20180918_02_T1": {
-    "clear_alone": 0.3660446630801142,
-    "clear_day": 0.4225281014542831,
-    "clear_gate": 0.33201033398737984,
-    "patches": 50,
-    "patches_in_berlin": 25,
+   "LC08_L2SP_192024_20200721_02_T1": {
+    "footprint": 0.6424006007160449,
+    "clear_alone": 0.5643197528513354,
+    "clear_day": 0.5725044865081403,
+    "patches": 118,
+    "patches_in_berlin": 71,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20200610_02_T1": {
-    "clear_alone": 0.34344873236503665,
-    "clear_day": 0.34344873236503665,
-    "clear_gate": 0.5868857302231248,
-    "patches": 46,
-    "patches_in_berlin": 25,
+   "LC08_L2SP_192024_20230511_02_T1": {
+    "footprint": 0.769160735553803,
+    "clear_alone": 0.5833057885386109,
+    "clear_day": 0.5421283788032026,
+    "patches": 77,
+    "patches_in_berlin": 61,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20200626_02_T1": {
-    "clear_alone": 0.37322714519844036,
-    "clear_day": 0.5955672479712024,
-    "clear_gate": 0.5968757519695087,
-    "patches": 39,
-    "patches_in_berlin": 25,
+   "LC08_L2SP_193023_20220702_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.7552863550871344,
+    "clear_day": 0.7552863550871344,
+    "patches": 87,
+    "patches_in_berlin": 60,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20230612_02_T1": {
-    "clear_alone": 0.23613661028312663,
-    "clear_day": 0.22670484621687678,
-    "clear_gate": 0.3304589581976963,
-    "patches": 42,
-    "patches_in_berlin": 25,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20220811_02_T1": {
-    "clear_alone": 0.39945147064081277,
-    "clear_day": 0.750402666187573,
-    "clear_gate": 0.8595842398062495,
-    "patches": 38,
-    "patches_in_berlin": 24,
+   "LC08_L2SP_192024_20200923_02_T1": {
+    "footprint": 0.679630871307725,
+    "clear_alone": 0.3979274488071008,
+    "clear_day": 0.3878033894468706,
+    "patches": 223,
+    "patches_in_berlin": 57,
     "max_eligible_cells": 256
    },
    "LC09_L2SP_192024_20220516_02_T1": {
-    "clear_alone": 0.49708817232308383,
-    "clear_day": 0.5841935182708067,
-    "clear_gate": 0.6126995160384484,
+    "footprint": 0.7737074230826577,
+    "clear_alone": 0.4969836204279383,
+    "clear_day": 0.584212745814838,
+    "patches": 161,
+    "patches_in_berlin": 57,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20210715_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.49308666819959435,
+    "clear_day": 0.49308666819959435,
+    "patches": 91,
+    "patches_in_berlin": 56,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20200721_02_T1": {
+    "footprint": 0.44454705129978495,
+    "clear_alone": 0.3948587490950637,
+    "clear_day": 0.5725044865081403,
+    "patches": 84,
+    "patches_in_berlin": 55,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180918_02_T1": {
+    "footprint": 0.42815456761558485,
+    "clear_alone": 0.366196069836833,
+    "clear_day": 0.4225597931625436,
     "patches": 83,
+    "patches_in_berlin": 51,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20220804_02_T1": {
+    "footprint": 0.5167090991235366,
+    "clear_alone": 0.4396850956313357,
+    "clear_day": 0.6068822989963515,
+    "patches": 176,
+    "patches_in_berlin": 50,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20220904_02_T1": {
+    "footprint": 0.5313719867641273,
+    "clear_alone": 0.4813285588024481,
+    "clear_day": 0.9963745286696403,
+    "patches": 127,
+    "patches_in_berlin": 50,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20180817_02_T1": {
+    "footprint": 0.6326281865884394,
+    "clear_alone": 0.5099929221853561,
+    "clear_day": 0.5152358268558156,
+    "patches": 180,
+    "patches_in_berlin": 47,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20190827_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.7742437606548954,
+    "clear_day": 0.7742437606548954,
+    "patches": 131,
+    "patches_in_berlin": 47,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20230924_02_T1": {
+    "footprint": 0.669684880063377,
+    "clear_alone": 0.5793995174870524,
+    "clear_day": 0.5650724443071197,
+    "patches": 98,
+    "patches_in_berlin": 47,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20200829_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.3998772160835254,
+    "clear_day": 0.3998772160835254,
+    "patches": 81,
+    "patches_in_berlin": 46,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193023_20220811_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.7504772809335529,
+    "clear_day": 0.7504772809335529,
+    "patches": 109,
+    "patches_in_berlin": 44,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20190928_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.49189284835333025,
+    "clear_day": 0.49189284835333025,
+    "patches": 125,
+    "patches_in_berlin": 43,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20210715_02_T1": {
+    "footprint": 0.567496461092678,
+    "clear_alone": 0.33116762384828324,
+    "clear_day": 0.49308666819959435,
+    "patches": 70,
+    "patches_in_berlin": 43,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180817_02_T1": {
+    "footprint": 0.43492474881841814,
+    "clear_alone": 0.3467119823449842,
+    "clear_day": 0.5152358268558156,
+    "patches": 144,
+    "patches_in_berlin": 39,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200829_02_T1": {
+    "footprint": 0.5560212846413218,
+    "clear_alone": 0.28737701398856413,
+    "clear_day": 0.3998772160835254,
+    "patches": 41,
+    "patches_in_berlin": 36,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20210505_02_T1": {
+    "footprint": 0.7631415616820768,
+    "clear_alone": 0.23000517363100872,
+    "clear_day": 0.2364902886634607,
+    "patches": 69,
+    "patches_in_berlin": 36,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193023_20230713_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.34661486448859197,
+    "clear_day": 0.34661486448859197,
+    "patches": 63,
+    "patches_in_berlin": 36,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20200923_02_T1": {
+    "footprint": 0.47978780927265574,
+    "clear_alone": 0.2633104232497229,
+    "clear_day": 0.3878033894468706,
+    "patches": 144,
+    "patches_in_berlin": 34,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193023_20220507_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.3819967521094223,
+    "clear_day": 0.3819967521094223,
+    "patches": 46,
+    "patches_in_berlin": 31,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20200610_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.34363093238531334,
+    "clear_day": 0.34363093238531334,
+    "patches": 48,
+    "patches_in_berlin": 30,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20180707_02_T1": {
+    "footprint": 0.5643834127641381,
+    "clear_alone": 0.18177813027131023,
+    "clear_day": 0.519506205662611,
+    "patches": 56,
+    "patches_in_berlin": 29,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20220905_02_T1": {
+    "footprint": 0.6730733389141482,
+    "clear_alone": 0.36868228696047384,
+    "clear_day": 0.299710308100505,
+    "patches": 81,
+    "patches_in_berlin": 28,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20220702_02_T1": {
+    "footprint": 0.5335845897651926,
+    "clear_alone": 0.38562727581381395,
+    "clear_day": 0.7552863550871344,
+    "patches": 44,
+    "patches_in_berlin": 27,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20230603_02_T1": {
+    "footprint": 0.5586350461405252,
+    "clear_alone": 0.3968616224363131,
+    "clear_day": 0.7995420079077513,
+    "patches": 38,
+    "patches_in_berlin": 27,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20230924_02_T1": {
+    "footprint": 0.4822018335851287,
+    "clear_alone": 0.4170753850133562,
+    "clear_day": 0.5650724443071197,
+    "patches": 48,
+    "patches_in_berlin": 27,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20220601_02_T1": {
+    "footprint": 0.6818735640030251,
+    "clear_alone": 0.32056942725389775,
+    "clear_day": 0.34095137774871603,
+    "patches": 67,
+    "patches_in_berlin": 26,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20180808_02_T1": {
+    "footprint": 0.5671094492418295,
+    "clear_alone": 0.3330290307166377,
+    "clear_day": 0.721477776739858,
+    "patches": 74,
+    "patches_in_berlin": 25,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192023_20220601_02_T1": {
+    "footprint": 0.4927562429379039,
+    "clear_alone": 0.31427742518444535,
+    "clear_day": 0.34095137774871603,
+    "patches": 73,
+    "patches_in_berlin": 25,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20230511_02_T1": {
+    "footprint": 0.5814068818274415,
+    "clear_alone": 0.3955170172939395,
+    "clear_day": 0.5421283788032026,
+    "patches": 28,
+    "patches_in_berlin": 23,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200626_02_T1": {
+    "footprint": 0.5519053962049261,
+    "clear_alone": 0.37331800854726954,
+    "clear_day": 0.5955958567838339,
+    "patches": 30,
+    "patches_in_berlin": 22,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20190804_02_T1": {
+    "footprint": 0.633562875784353,
+    "clear_alone": 0.3849032144775441,
+    "clear_day": 0.3842611138755706,
+    "patches": 36,
     "patches_in_berlin": 21,
     "max_eligible_cells": 256
    },
    "LC09_L2SP_192023_20230706_02_T1": {
-    "clear_alone": 0.2687008197231172,
-    "clear_day": 0.2849665050995791,
-    "clear_gate": 0.2184850874814778,
-    "patches": 22,
+    "footprint": 0.51859509421218,
+    "clear_alone": 0.26900804158305924,
+    "clear_day": 0.2852989164117276,
+    "patches": 23,
     "patches_in_berlin": 21,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20180808_02_T1": {
-    "clear_alone": 0.3330544473276986,
-    "clear_day": 0.7215920419644798,
-    "clear_gate": 0.817637019982173,
-    "patches": 51,
-    "patches_in_berlin": 20,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20180817_02_T1": {
-    "clear_alone": 0.3466507845476157,
-    "clear_day": 0.5152595102462868,
-    "clear_gate": 0.470955302063805,
-    "patches": 107,
-    "patches_in_berlin": 20,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20200914_02_T1": {
-    "clear_alone": 0.5384450803219716,
-    "clear_day": 0.9852496014806773,
-    "clear_gate": 0.9806116132615843,
-    "patches": 63,
+   "LC09_L2SP_193024_20230627_02_T1": {
+    "footprint": 0.5400308576550876,
+    "clear_alone": 0.19522721311946598,
+    "clear_day": 0.5233537569004202,
+    "patches": 20,
     "patches_in_berlin": 19,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20230916_02_T1": {
+    "footprint": 0.6717237936727212,
+    "clear_alone": 0.15998297462226208,
+    "clear_day": 0.19702967562411414,
+    "patches": 47,
+    "patches_in_berlin": 19,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20190928_02_T1": {
+    "footprint": 0.5452971155210726,
+    "clear_alone": 0.2597126838390498,
+    "clear_day": 0.49189284835333025,
+    "patches": 26,
+    "patches_in_berlin": 18,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20220811_02_T1": {
+    "footprint": 0.5187962909736307,
+    "clear_alone": 0.3996408772538079,
+    "clear_day": 0.7504772809335529,
+    "patches": 29,
+    "patches_in_berlin": 18,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_192024_20230706_02_T1": {
+    "footprint": 0.7067723368824202,
+    "clear_alone": 0.26796399655809827,
+    "clear_day": 0.2852989164117276,
+    "patches": 18,
+    "patches_in_berlin": 17,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192023_20210606_02_T1": {
-    "clear_alone": 0.2741397132588609,
-    "clear_day": 0.35633976631631636,
-    "clear_gate": 0.3273733544651592,
-    "patches": 45,
-    "patches_in_berlin": 19,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20180707_02_T1": {
-    "clear_alone": 0.18182837067547836,
-    "clear_day": 0.5196885861353718,
-    "clear_gate": 0.9896508821670574,
-    "patches": 40,
-    "patches_in_berlin": 18,
+    "footprint": 0.4965944753524985,
+    "clear_alone": 0.2742773308734634,
+    "clear_day": 0.3564876524469658,
+    "patches": 38,
+    "patches_in_berlin": 16,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20200626_02_T1": {
-    "clear_alone": 0.5955672479712024,
-    "clear_day": 0.5955672479712024,
-    "clear_gate": 0.5968757519695087,
-    "patches": 28,
-    "patches_in_berlin": 18,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20170830_02_T1": {
-    "clear_alone": 0.649432109264735,
-    "clear_day": 0.6546635474770642,
-    "clear_gate": 0.5001816214757392,
-    "patches": 72,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20220904_02_T1": {
-    "clear_alone": 0.481308454684237,
-    "clear_day": 0.9963764246022064,
-    "clear_gate": 0.9729513450580521,
-    "patches": 63,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20230511_02_T1": {
-    "clear_alone": 0.39519891670439006,
-    "clear_day": 0.5418432680075087,
-    "clear_gate": 0.46695357741630816,
-    "patches": 27,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20230603_02_T1": {
-    "clear_alone": 0.39672496299483445,
-    "clear_day": 0.7994190578479811,
-    "clear_gate": 0.6541297226767273,
-    "patches": 25,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20230915_02_T1": {
-    "clear_alone": 0.512005790368357,
-    "clear_day": 0.9914938834302822,
-    "clear_gate": 0.9868089347679095,
-    "patches": 52,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_192023_20230924_02_T1": {
-    "clear_alone": 0.4168818646725551,
-    "clear_day": 0.5649292012476907,
-    "clear_gate": 0.3879181426797243,
-    "patches": 28,
-    "patches_in_berlin": 17,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20210606_02_T1": {
-    "clear_alone": 0.31925233594582086,
-    "clear_day": 0.35633976631631636,
-    "clear_gate": 0.3273733544651592,
-    "patches": 34,
-    "patches_in_berlin": 16,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20230612_02_T1": {
-    "clear_alone": 0.1823017857409041,
-    "clear_day": 0.22670484621687678,
-    "clear_gate": 0.3304589581976963,
-    "patches": 23,
-    "patches_in_berlin": 16,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20200923_02_T1": {
-    "clear_alone": 0.26338353019920757,
-    "clear_day": 0.3880154258891915,
-    "clear_gate": 0.34602864273223255,
-    "patches": 98,
+    "footprint": 1.0,
+    "clear_alone": 0.5955958567838339,
+    "clear_day": 0.5955958567838339,
+    "patches": 20,
     "patches_in_berlin": 15,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192023_20210505_02_T1": {
-    "clear_alone": 0.17188755092097946,
-    "clear_day": 0.23667234039977794,
-    "clear_gate": 0.38242455535801284,
-    "patches": 30,
+    "footprint": 0.5740506252369002,
+    "clear_alone": 0.17182427977846798,
+    "clear_day": 0.2364902886634607,
+    "patches": 32,
     "patches_in_berlin": 15,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_192024_20230706_02_T1": {
-    "clear_alone": 0.2676630947963234,
-    "clear_day": 0.2849665050995791,
-    "clear_gate": 0.2184850874814778,
-    "patches": 16,
-    "patches_in_berlin": 15,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190928_02_T1": {
-    "clear_alone": 0.2596711894766466,
-    "clear_day": 0.49190739310923304,
-    "clear_gate": 0.39208439699484543,
-    "patches": 17,
+   "LC08_L2SP_192024_20230612_02_T1": {
+    "footprint": 0.6563019271775508,
+    "clear_alone": 0.23618770759643523,
+    "clear_day": 0.2267673878013685,
+    "patches": 27,
     "patches_in_berlin": 14,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20210910_02_T1": {
-    "clear_alone": 0.4569941528083858,
-    "clear_day": 0.6560649636650575,
-    "clear_gate": 0.49634084001809825,
-    "patches": 53,
-    "patches_in_berlin": 14,
+   "LC08_L2SP_192024_20210606_02_T1": {
+    "footprint": 0.6969184111204324,
+    "clear_alone": 0.31938481395586965,
+    "clear_day": 0.3564876524469658,
+    "patches": 32,
+    "patches_in_berlin": 13,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20220524_02_T1": {
+    "footprint": 0.6628961734890931,
+    "clear_alone": 0.26661737046611184,
+    "clear_day": 0.10610984714435329,
+    "patches": 15,
+    "patches_in_berlin": 13,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192023_20230916_02_T1": {
-    "clear_alone": 0.12820133768896114,
-    "clear_day": 0.19730032369082634,
-    "clear_gate": 0.19420956439649723,
-    "patches": 35,
-    "patches_in_berlin": 14,
+    "footprint": 0.4712195442893353,
+    "clear_alone": 0.12805320576500578,
+    "clear_day": 0.19702967562411414,
+    "patches": 34,
+    "patches_in_berlin": 13,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200610_02_T1": {
+    "footprint": 0.5557930296100555,
+    "clear_alone": 0.1349182593246615,
+    "clear_day": 0.34363093238531334,
+    "patches": 18,
+    "patches_in_berlin": 12,
     "max_eligible_cells": 256
    },
    "LC09_L2SP_193024_20230713_02_T1": {
-    "clear_alone": 0.1378175812054219,
-    "clear_day": 0.34630132712005945,
-    "clear_gate": 0.17710072051217593,
+    "footprint": 0.5235737035832784,
+    "clear_alone": 0.13798044708794635,
+    "clear_day": 0.34661486448859197,
     "patches": 12,
     "patches_in_berlin": 12,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_193024_20230627_02_T1": {
-    "clear_alone": 0.19502178953360436,
-    "clear_day": 0.5230971970219234,
-    "clear_gate": 0.5716425272429412,
-    "patches": 13,
-    "patches_in_berlin": 11,
-    "max_eligible_cells": 256
-   },
    "LC08_L2SP_192024_20230714_02_T1": {
-    "clear_alone": 0.4205424256223351,
-    "clear_day": 0.4387765269064847,
-    "clear_gate": 0.25094282336271967,
-    "patches": 32,
+    "footprint": 0.6635181768699173,
+    "clear_alone": 0.4204896671091798,
+    "clear_day": 0.4387240218154774,
+    "patches": 31,
     "patches_in_berlin": 11,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20180630_02_T1": {
-    "clear_alone": 0.10050521143239102,
-    "clear_day": 0.10687558049104036,
-    "clear_gate": 0.11171855833008215,
-    "patches": 12,
-    "patches_in_berlin": 9,
+   "LC08_L2SP_192023_20230612_02_T1": {
+    "footprint": 0.4581752127386292,
+    "clear_alone": 0.18235915328498623,
+    "clear_day": 0.2267673878013685,
+    "patches": 18,
+    "patches_in_berlin": 10,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20200610_02_T1": {
-    "clear_alone": 0.13482163941709424,
-    "clear_day": 0.34344873236503665,
-    "clear_gate": 0.5868857302231248,
-    "patches": 15,
-    "patches_in_berlin": 9,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20190827_02_T1": {
-    "clear_alone": 0.7741351741229353,
-    "clear_day": 0.7741351741229353,
-    "clear_gate": 0.26428608974510565,
-    "patches": 25,
+   "LC08_L2SP_192023_20190804_02_T1": {
+    "footprint": 0.43741074139210195,
+    "clear_alone": 0.23983350069790127,
+    "clear_day": 0.3842611138755706,
+    "patches": 8,
     "patches_in_berlin": 8,
     "max_eligible_cells": 256
    },
-   "LC09_L2SP_192024_20220905_02_T1": {
-    "clear_alone": 0.36868386240791856,
-    "clear_day": 0.2998030911627731,
-    "clear_gate": 0.20870823700745192,
-    "patches": 29,
+   "LC08_L2SP_193023_20210816_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.4198907923739242,
+    "clear_day": 0.4198907923739242,
+    "patches": 8,
     "patches_in_berlin": 8,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20230714_02_T1": {
-    "clear_alone": 0.2856121831753172,
-    "clear_day": 0.4387765269064847,
-    "clear_gate": 0.25094282336271967,
-    "patches": 12,
+   "LC08_L2SP_192024_20230730_02_T1": {
+    "footprint": 0.6707718141301204,
+    "clear_alone": 0.1966541158210714,
+    "clear_day": 0.203133392554642,
+    "patches": 19,
     "patches_in_berlin": 8,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192024_20170915_02_T1": {
-    "clear_alone": 0.23550370903443837,
-    "clear_day": 0.241025203636285,
-    "clear_gate": 0.17338905225419654,
+    "footprint": 0.6475449279553918,
+    "clear_alone": 0.2354765578826915,
+    "clear_day": 0.24101171432215554,
     "patches": 8,
     "patches_in_berlin": 7,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20190507_02_T1": {
-    "clear_alone": 0.3659273180106301,
-    "clear_day": 0.3659273180106301,
-    "clear_gate": 0.5256398976822724,
-    "patches": 9,
+   "LC08_L2SP_192023_20180630_02_T1": {
+    "footprint": 0.42895093403800105,
+    "clear_alone": 0.10052439151452659,
+    "clear_day": 0.10685759850108413,
+    "patches": 10,
     "patches_in_berlin": 7,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20200712_02_T1": {
-    "clear_alone": 0.3738434589874499,
-    "clear_day": 0.3738434589874499,
-    "clear_gate": 0.6383296069455728,
-    "patches": 17,
-    "patches_in_berlin": 7,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193023_20210816_02_T1": {
-    "clear_alone": 0.41980887884127177,
-    "clear_day": 0.41980887884127177,
-    "clear_gate": 0.22440053425069456,
+   "LC09_L2SP_193024_20220507_02_T1": {
+    "footprint": 0.4800037140562884,
+    "clear_alone": 0.1594866069423661,
+    "clear_day": 0.3819967521094223,
     "patches": 7,
     "patches_in_berlin": 7,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20230730_02_T1": {
-    "clear_alone": 0.19659423588017713,
-    "clear_day": 0.20307242342673829,
-    "clear_gate": 0.2626400085268509,
-    "patches": 21,
+   "LC08_L2SP_192023_20230714_02_T1": {
+    "footprint": 0.46497615728556824,
+    "clear_alone": 0.2856908683616296,
+    "clear_day": 0.4387240218154774,
+    "patches": 12,
     "patches_in_berlin": 7,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192023_20230831_02_T1": {
-    "clear_alone": 0.177322521746664,
-    "clear_day": 0.2131406752194448,
-    "clear_gate": 0.2637110204504325,
-    "patches": 9,
-    "patches_in_berlin": 7,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20230916_02_T1": {
-    "clear_alone": 0.16028204509480237,
-    "clear_day": 0.19730032369082634,
-    "clear_gate": 0.19420956439649723,
-    "patches": 23,
+    "footprint": 0.4600451525053488,
+    "clear_alone": 0.17745632952436727,
+    "clear_day": 0.21328159103524716,
+    "patches": 7,
     "patches_in_berlin": 7,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192024_20180630_02_T1": {
-    "clear_alone": 0.09186919712099981,
-    "clear_day": 0.10687558049104036,
-    "clear_gate": 0.11171855833008215,
-    "patches": 9,
-    "patches_in_berlin": 6,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20190507_02_T1": {
-    "clear_alone": 0.22303868139558367,
-    "clear_day": 0.3659273180106301,
-    "clear_gate": 0.5256398976822724,
+    "footprint": 0.6289381571454491,
+    "clear_alone": 0.09183464500448202,
+    "clear_day": 0.10685759850108413,
     "patches": 8,
     "patches_in_berlin": 6,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20230831_02_T1": {
-    "clear_alone": 0.18570793092398988,
-    "clear_day": 0.2131406752194448,
-    "clear_gate": 0.2637110204504325,
+   "LC08_L2SP_192023_20200907_02_T1": {
+    "footprint": 0.4613835825239056,
+    "clear_alone": 0.14459366787085323,
+    "clear_day": 0.2191999419762911,
     "patches": 11,
     "patches_in_berlin": 6,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20170915_02_T1": {
-    "clear_alone": 0.17141223053923926,
-    "clear_day": 0.241025203636285,
-    "clear_gate": 0.17338905225419654,
-    "patches": 5,
-    "patches_in_berlin": 4,
+   "LC08_L2SP_192024_20200907_02_T1": {
+    "footprint": 0.6605386234907997,
+    "clear_alone": 0.19373328225570313,
+    "clear_day": 0.2191999419762911,
+    "patches": 10,
+    "patches_in_berlin": 5,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_193023_20210731_02_T1": {
-    "clear_alone": 0.16006147671204718,
-    "clear_day": 0.16006147671204718,
-    "clear_gate": 0.19777239382708897,
-    "patches": 12,
+    "footprint": 1.0,
+    "clear_alone": 0.1600449504103875,
+    "clear_day": 0.1600449504103875,
+    "patches": 10,
+    "patches_in_berlin": 5,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20180801_02_T1": {
+    "footprint": 0.622478303983157,
+    "clear_alone": 0.22013126292285,
+    "clear_day": 0.24654877943625386,
+    "patches": 18,
     "patches_in_berlin": 4,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20170704_02_T1": {
-    "clear_alone": 0.34643660457838543,
-    "clear_day": 0.34643660457838543,
-    "clear_gate": 0.10052684237643156,
-    "patches": 16,
-    "patches_in_berlin": 3,
+   "LC08_L2SP_192024_20180918_02_T1": {
+    "footprint": 0.6247805024170557,
+    "clear_alone": 0.3280150547273155,
+    "clear_day": 0.4225597931625436,
+    "patches": 13,
+    "patches_in_berlin": 4,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192023_20170814_02_T1": {
-    "clear_alone": 0.252399493723832,
-    "clear_day": 0.34374304769690406,
-    "clear_gate": 0.26965885759699487,
-    "patches": 6,
+   "LC08_L2SP_193023_20200712_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.373975266271339,
+    "clear_day": 0.373975266271339,
+    "patches": 14,
+    "patches_in_berlin": 4,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20230831_02_T1": {
+    "footprint": 0.6539841225216422,
+    "clear_alone": 0.18581722262242015,
+    "clear_day": 0.21328159103524716,
+    "patches": 7,
+    "patches_in_berlin": 4,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20170915_02_T1": {
+    "footprint": 0.4479762659677474,
+    "clear_alone": 0.17142345810526544,
+    "clear_day": 0.24101171432215554,
+    "patches": 4,
     "patches_in_berlin": 3,
     "max_eligible_cells": 256
    },
    "LC08_L2SP_192023_20190905_02_T1": {
-    "clear_alone": 0.22789903123631605,
-    "clear_day": 0.3299606619427524,
-    "clear_gate": 0.07713762760996112,
+    "footprint": 0.43875669383421745,
+    "clear_alone": 0.22784354347017707,
+    "clear_day": 0.3298296429296404,
+    "patches": 6,
+    "patches_in_berlin": 3,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20190905_02_T1": {
+    "footprint": 0.6379850503620643,
+    "clear_alone": 0.3226997326957312,
+    "clear_day": 0.3298296429296404,
+    "patches": 7,
+    "patches_in_berlin": 3,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20220711_02_T1": {
+    "footprint": 0.4611798034379497,
+    "clear_alone": 0.23208933405668358,
+    "clear_day": 0.31233327165694513,
+    "patches": 6,
+    "patches_in_berlin": 3,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20170814_02_T1": {
+    "footprint": 0.4656840510249358,
+    "clear_alone": 0.25247263185124375,
+    "clear_day": 0.34369133632373994,
+    "patches": 4,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193023_20190507_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.36606414673710946,
+    "clear_day": 0.36606414673710946,
+    "patches": 5,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 255
+   },
+   "LC08_L2SP_193024_20190507_02_T1": {
+    "footprint": 0.5541722280206011,
+    "clear_alone": 0.2231702097655878,
+    "clear_day": 0.36606414673710946,
+    "patches": 4,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192024_20210521_02_T1": {
+    "footprint": 0.6950324160317891,
+    "clear_alone": 0.14872774485376408,
+    "clear_day": 0.157999749402248,
     "patches": 6,
     "patches_in_berlin": 2,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20190905_02_T1": {
-    "clear_alone": 0.32284878860549115,
-    "clear_day": 0.3299606619427524,
-    "clear_gate": 0.07713762760996112,
-    "patches": 8,
+   "LC08_L2SP_193024_20210731_02_T1": {
+    "footprint": 0.5578065690742614,
+    "clear_alone": 0.1314064102725318,
+    "clear_day": 0.1600449504103875,
+    "patches": 4,
     "patches_in_berlin": 2,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193024_20200712_02_T1": {
-    "clear_alone": 0.21021803207050835,
-    "clear_day": 0.3738434589874499,
-    "clear_gate": 0.6383296069455728,
+   "LC08_L2SP_192023_20210809_02_T1": {
+    "footprint": 0.44900762392013926,
+    "clear_alone": 0.06293944426580247,
+    "clear_day": 0.06293944426580247,
+    "patches": 2,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 255
+   },
+   "LC08_L2SP_192024_20220711_02_T1": {
+    "footprint": 0.6581799507427214,
+    "clear_alone": 0.29329749815419937,
+    "clear_day": 0.31233327165694513,
+    "patches": 4,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 256
+   },
+   "LC09_L2SP_193024_20220726_02_T1": {
+    "footprint": 0.5324674537292359,
+    "clear_alone": 0.06921550328830957,
+    "clear_day": 0.06921550328830957,
+    "patches": 4,
+    "patches_in_berlin": 2,
+    "max_eligible_cells": 250
+   },
+   "LC09_L2SP_192023_20220905_02_T1": {
+    "footprint": 0.4834010426303602,
+    "clear_alone": 0.13763845750347153,
+    "clear_day": 0.299710308100505,
     "patches": 3,
     "patches_in_berlin": 2,
     "max_eligible_cells": 256
    },
+   "LC08_L2SP_193023_20170704_02_T1": {
+    "footprint": 1.0,
+    "clear_alone": 0.34644106282189235,
+    "clear_day": 0.34644106282189235,
+    "patches": 11,
+    "patches_in_berlin": 1,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20180801_02_T1": {
+    "footprint": 0.4223940752942952,
+    "clear_alone": 0.1717413085693653,
+    "clear_day": 0.24654877943625386,
+    "patches": 6,
+    "patches_in_berlin": 1,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_193024_20200712_02_T1": {
+    "footprint": 0.5532157574788609,
+    "clear_alone": 0.21037580231699626,
+    "clear_day": 0.373975266271339,
+    "patches": 1,
+    "patches_in_berlin": 1,
+    "max_eligible_cells": 256
+   },
    "LC08_L2SP_193023_20200813_02_T1": {
-    "clear_alone": 0.11682368527850626,
-    "clear_day": 0.11682368527850626,
-    "clear_gate": 0.30298732303394055,
-    "patches": 8,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20210731_02_T1": {
-    "clear_alone": 0.13135418787965528,
-    "clear_day": 0.16006147671204718,
-    "clear_gate": 0.19777239382708897,
-    "patches": 5,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20220711_02_T1": {
-    "clear_alone": 0.23207156188753186,
-    "clear_day": 0.3122914309071222,
-    "clear_gate": 0.22848665320317857,
-    "patches": 5,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192023_20230730_02_T1": {
-    "clear_alone": 0.13469353491430502,
-    "clear_day": 0.20307242342673829,
-    "clear_gate": 0.2626400085268509,
-    "patches": 16,
-    "patches_in_berlin": 2,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_193024_20170704_02_T1": {
-    "clear_alone": 0.24701406112232321,
-    "clear_day": 0.34643660457838543,
-    "clear_gate": 0.10052684237643156,
-    "patches": 8,
+    "footprint": 1.0,
+    "clear_alone": 0.11674082803245735,
+    "clear_day": 0.11674082803245735,
+    "patches": 12,
     "patches_in_berlin": 1,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20170814_02_T1": {
-    "clear_alone": 0.3245101123542615,
-    "clear_day": 0.34374304769690406,
-    "clear_gate": 0.26965885759699487,
-    "patches": 2,
+   "LC08_L2SP_192023_20210521_02_T1": {
+    "footprint": 0.4928011529292991,
+    "clear_alone": 0.11262213272159938,
+    "clear_day": 0.157999749402248,
+    "patches": 3,
     "patches_in_berlin": 1,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_193023_20170922_02_T1": {
-    "clear_alone": 0.38847662451471876,
-    "clear_day": 0.38847662451471876,
-    "clear_gate": 0.2882080085376103,
+   "LC08_L2SP_193024_20210816_02_T1": {
+    "footprint": 0.5538826708510802,
+    "clear_alone": 0.21468850879068171,
+    "clear_day": 0.4198907923739242,
     "patches": 1,
     "patches_in_berlin": 1,
     "max_eligible_cells": 245
    },
-   "LC08_L2SP_192023_20180801_02_T1": {
-    "clear_alone": 0.17165768011151256,
-    "clear_day": 0.24655420742595913,
-    "clear_gate": 0.17683632985418837,
+   "LC09_L2SP_193024_20220608_02_T1": {
+    "footprint": 0.5454251089965492,
+    "clear_alone": 0.10710303160405915,
+    "clear_day": 0.16004146988605436,
+    "patches": 2,
+    "patches_in_berlin": 1,
+    "max_eligible_cells": 256
+   },
+   "LC08_L2SP_192023_20220929_02_T1": {
+    "footprint": 0.5242205197343485,
+    "clear_alone": 0.10811844650950565,
+    "clear_day": 0.17081874507112843,
     "patches": 1,
     "patches_in_berlin": 1,
     "max_eligible_cells": 256
    },
-   "LC08_L2SP_192024_20180918_02_T1": {
-    "clear_alone": 0.32804525865957856,
-    "clear_day": 0.4225281014542831,
-    "clear_gate": 0.33201033398737984,
-    "patches": 3,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 249
-   },
-   "LC08_L2SP_193023_20200728_02_T1": {
-    "clear_alone": 0.1513279550363282,
-    "clear_day": 0.1513279550363282,
-    "clear_gate": 0.5977101684378077,
-    "patches": 30,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193023_20220608_02_T1": {
-    "clear_alone": 0.16002236168888584,
-    "clear_day": 0.16002236168888584,
-    "clear_gate": 0.18007917822138272,
-    "patches": 3,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 256
-   },
-   "LC09_L2SP_193024_20220608_02_T1": {
-    "clear_alone": 0.10709794211267973,
-    "clear_day": 0.16002236168888584,
-    "clear_gate": 0.18007917822138272,
-    "patches": 3,
-    "patches_in_berlin": 1,
-    "max_eligible_cells": 256
-   },
-   "LC08_L2SP_192024_20220711_02_T1": {
-    "clear_alone": 0.29327962433438615,
-    "clear_day": 0.3122914309071222,
-    "clear_gate": 0.22848665320317857,
-    "patches": 2,
+   "LC08_L2SP_192023_20230730_02_T1": {
+    "footprint": 0.4720110828876765,
+    "clear_alone": 0.13467305077164346,
+    "clear_day": 0.203133392554642,
+    "patches": 14,
     "patches_in_berlin": 1,
     "max_eligible_cells": 256
    }
   }
  },
  "decision_inputs": {
-  "rejected_scenes": 195,
-  "with_patch": 50,
-  "with_patch_in_berlin": 14,
-  "rejected_by_clear_rule_with_patch_in_berlin": 14
+  "rejected_scenes": 144,
+  "with_patch": 40,
+  "with_patch_in_berlin": 1,
+  "rejected_by_clear_rule_with_patch_in_berlin": 1
  },
- "paired_scenes_without_patch": 23,
- "paired_scenes_without_patch_in_berlin": 32,
+ "passing_scenes_without_patch": 21,
+ "passing_scenes_without_patch_in_berlin": 34,
  "decision": "rejected scenes have eligible patches: drop the 5 % rule in favour of the patch rule"
 }

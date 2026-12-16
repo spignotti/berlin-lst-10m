@@ -1,113 +1,99 @@
 {
-  "scenes": 201,
-  "years": [
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023
-  ],
-  "sun_elevation_deg": {
-    "min": 32.743438720703125,
-    "median": 53.952369689941406,
-    "max": 58.911617279052734,
-    "scene_of_min": "LC08_L2SP_193023_20200930_02_T1"
+ "overpasses": 73,
+ "years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "sun_elevation_deg": {
+  "min": 33.544167487845556,
+  "median": 53.23722920334601,
+  "max": 58.395835034813935,
+  "overpass_of_min": "20200930_LC08"
+ },
+ "cells_inside_berlin": 8906704,
+ "vintage_2022": {
+  "cells_without_value": 0,
+  "all_cells": {
+   "n": 8906704,
+   "p99_m": 31.700000762939453,
+   "p99.9_m": 44.617297416687265,
+   "max_m": 251.67599487304688,
+   "shadow_len_at_min_elev_m": {
+    "p99": 47.813354211015046,
+    "p99.9": 67.29661179744589,
+    "max": 379.6048327968168
+   },
+   "shadow_len_at_median_elev_m": {
+    "p99.9": 33.332809054764766
+   },
+   "radius_by_criterion_m": 100
   },
-  "aoi_cells": 8922403,
-  "vintage_2022": {
-    "qc": {
-      "cells_with_building": 2448681,
-      "share_terrain_known": 0.7252657159736003,
-      "median_terrain_gap_m_minus_building_mean_height": 0.1867961883544922,
-      "aoi_cells_dsm_nan": 2609,
-      "aoi_cells_negative_height": 4475
-    },
-    "all_cells": {
-      "n": 8919794,
-      "p99_m": 31.800003051757812,
-      "p99.9_m": 44.72604527282763,
-      "max_m": 250.3867950439453,
-      "shadow_len_at_min_elev_m": {
-        "p99": 49.451087550717524,
-        "p99.9": 69.55192982164496,
-        "max": 389.36786588066906
-      },
-      "shadow_len_at_median_elev_m": {
-        "p99.9": 32.55221588501511
-      },
-      "radius_by_criterion_m": 100
-    },
-    "object_cells": {
-      "n": 7149979,
-      "p99_m": 32.5,
-      "p99.9_m": 47.25091579437313,
-      "max_m": 250.3867950439453,
-      "shadow_len_at_min_elev_m": {
-        "p99": 50.5396286529438,
-        "p99.9": 73.47826885412722,
-        "max": 389.36786588066906
-      },
-      "shadow_len_at_median_elev_m": {
-        "p99.9": 34.38985052938624
-      },
-      "radius_by_criterion_m": 100
-    },
-    "height_for_200m_shadow_m": 128.6119461746657,
-    "share_cells_shadow_over_200m_at_min_elev": {
-      "of_all_cells": 5.044959558483077e-06,
-      "of_object_cells": 6.293724778772078e-06,
-      "n_cells": 45,
-      "n_cells_second_way": 45
-    }
+  "object_cells": {
+   "n": 7043244,
+   "p99_m": 32.400001525878906,
+   "p99.9_m": 46.96500015258789,
+   "max_m": 251.67599487304688,
+   "shadow_len_at_min_elev_m": {
+    "p99": 48.86917072902391,
+    "p99.9": 70.83766983505387,
+    "max": 379.6048327968168
+   },
+   "shadow_len_at_median_elev_m": {
+    "p99.9": 35.08673705005065
+   },
+   "radius_by_criterion_m": 100
   },
-  "vintage_2017": {
-    "qc": {
-      "cells_with_building": 2376655,
-      "share_terrain_known": 0.7333382049656354,
-      "median_terrain_gap_m_minus_building_mean_height": 0.17850208282470703,
-      "aoi_cells_dsm_nan": 2609,
-      "aoi_cells_negative_height": 3920
-    },
-    "all_cells": {
-      "n": 8919794,
-      "p99_m": 31.699996948242188,
-      "p99.9_m": 43.28854482650785,
-      "max_m": 252.10877990722656,
-      "shadow_len_at_min_elev_m": {
-        "p99": 49.2955715096496,
-        "p99.9": 67.31652247563133,
-        "max": 392.0456651279375
-      },
-      "shadow_len_at_median_elev_m": {
-        "p99.9": 31.505983771758366
-      },
-      "radius_by_criterion_m": 100
-    },
-    "object_cells": {
-      "n": 7102083,
-      "p99_m": 32.30000305175781,
-      "p99.9_m": 46.087484809878816,
-      "max_m": 252.10877990722656,
-      "shadow_len_at_min_elev_m": {
-        "p99": 50.228620299224346,
-        "p99.9": 71.66905747198349,
-        "max": 392.0456651279375
-      },
-      "shadow_len_at_median_elev_m": {
-        "p99.9": 33.543089847918544
-      },
-      "radius_by_criterion_m": 100
-    },
-    "height_for_200m_shadow_m": 128.6119461746657,
-    "share_cells_shadow_over_200m_at_min_elev": {
-      "of_all_cells": 3.2511961599113164e-06,
-      "of_object_cells": 4.0833090798854365e-06,
-      "n_cells": 29,
-      "n_cells_second_way": 29
-    }
+  "height_for_200m_shadow_m": 132.59894138795448,
+  "cells_shadow_over_200m_at_min_elev": {
+   "n_cells": 26,
+   "share_of_all_cells": 2.919149440690967e-06,
+   "n_cells_second_way": 26
+  }
+ },
+ "vintage_2017": {
+  "cells_without_value": 0,
+  "all_cells": {
+   "n": 8906704,
+   "p99_m": 31.5,
+   "p99.9_m": 43.21200180053711,
+   "max_m": 253.3979949951172,
+   "shadow_len_at_min_elev_m": {
+    "p99": 47.51169152676436,
+    "p99.9": 65.17699364447952,
+    "max": 382.20213878439955
+   },
+   "shadow_len_at_median_elev_m": {
+    "p99.9": 32.28293707347547
+   },
+   "radius_by_criterion_m": 100
   },
-  "decision_radius_m": 100,
-  "decision_if_object_cells_percentile": 100
+  "object_cells": {
+   "n": 6994327,
+   "p99_m": 32.20000076293945,
+   "p99.9_m": 46.06800079345703,
+   "max_m": 253.3979949951172,
+   "shadow_len_at_min_elev_m": {
+    "p99": 48.56750804477321,
+    "p99.9": 69.48471882391956,
+    "max": 382.20213878439955
+   },
+   "shadow_len_at_median_elev_m": {
+    "p99.9": 34.416604386457884
+   },
+   "radius_by_criterion_m": 100
+  },
+  "height_for_200m_shadow_m": 132.59894138795448,
+  "cells_shadow_over_200m_at_min_elev": {
+   "n_cells": 22,
+   "share_of_all_cells": 2.4700495267385106e-06,
+   "n_cells_second_way": 22
+  }
+ },
+ "decision_radius_m": 100,
+ "decision_if_object_cells_percentile": 100
 }

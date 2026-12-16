@@ -19,12 +19,16 @@ Rules for every check:
 - The criterion is written down here and in the script header before the
   script runs.
 - Only the years 2017 to 2023 are read, all of them training years (the
-  re-run trains on 2017 to 2024, validates on 2025 and tests on 2026).
+  pipeline trains on 2017 to 2024, validates on 2025 and tests on 2026).
   Nothing is decided from a validation or test year.
 - No check looks at a model's error. A choice that can only be judged by the
   model's error is an arm of the experiment, not a check.
 - A check reports what it found even when the outcome does not favour the
   value used so far.
+- The criteria were written before the first run of each check, which read an
+  earlier selection of the overpasses. The stored results are the repetition on
+  the overpasses of this pipeline; numbers quoted in a supplement below are
+  those of the first run.
 - A check stores no data of its own. If it decides how a source is processed,
   it queries the public source directly, so it can be repeated without the
   project's data; if it concerns a later step, it reads the output of the

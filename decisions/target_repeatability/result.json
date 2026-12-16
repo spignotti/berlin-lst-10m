@@ -1,6 +1,6 @@
 {
- "n_days_with_two_frames": 160,
- "n_days_used": 116,
+ "n_days_with_two_frames": 141,
+ "n_days_used": 105,
  "min_cells_day": 100,
  "years": [
   2017,
@@ -13,32 +13,32 @@
  ],
  "median_over_days": {
   "temperature": {
-   "median_abs": 0.01192034474995296,
-   "p95_abs": 0.2086790933025226,
-   "mean_signed": -0.026892628656318147
+   "median_abs": 0.009124755859375,
+   "p95_abs": 0.1343994140625,
+   "mean_signed": -0.019420875136121427
   },
   "block_residual": {
-   "median_abs": 0.02129102465005417,
-   "p95_abs": 0.17512183369192938,
-   "mean_signed": 2.781999014504153e-16
+   "median_abs": 0.013800978660583496,
+   "p95_abs": 0.13917235136032102,
+   "mean_signed": 5.420619855756037e-11
   }
  },
  "median_cells_per_day": {
-  "clear_in_both_all_grid": 27311.5,
-  "berlin_cells_clear_in_both": 15964.0,
-  "berlin_cells_clear_only_north": 1862.0,
-  "berlin_cells_clear_only_south": 836.5
+  "clear_in_both": 20633.0,
+  "berlin_cells_clear_in_both": 20633.0,
+  "berlin_cells_clear_only_north": 2537.0,
+  "berlin_cells_clear_only_south": 1181.0
  },
  "total_berlin_cells": {
-  "berlin_cells_clear_in_both": 2422228,
-  "berlin_cells_clear_only_north": 1421799,
-  "berlin_cells_clear_only_south": 584850
+  "berlin_cells_clear_in_both": 2465382,
+  "berlin_cells_clear_only_north": 1381829,
+  "berlin_cells_clear_only_south": 562447
  },
  "geometry_median_over_days": {
-  "frame_length_km": 196.2494980944344,
-  "centre_distance_km": 162.94317107356835,
-  "along_track_overlap_km": 33.30834178740572,
-  "berlin_grid_share_in_both": 0.4679672917161161
+  "frame_length_km": 196.24950094641883,
+  "centre_distance_km": 162.9442819014299,
+  "along_track_overlap_km": 33.3088976048076,
+  "berlin_grid_share_in_both": 0.46670302319122103
  },
  "per_day": [
   {
@@ -50,46 +50,24 @@
     "LC08_L2SP_193024_20170501_02_T1"
    ],
    "temperature": {
-    "n": 81190,
-    "median_abs": 0.004349430450020009,
-    "p95_abs": 0.17246175338248412,
-    "mean_signed": -0.023035403975304278
+    "n": 44188,
+    "median_abs": 0.00433349609375,
+    "p95_abs": 0.12293395996093759,
+    "mean_signed": -0.016655194788504867
    },
    "block_residual": {
-    "n": 79986,
-    "median_abs": 0.015270004349986266,
-    "p95_abs": 0.14929830182022386,
-    "mean_signed": 5.166549835197087e-16
+    "n": 42154,
+    "median_abs": 0.009669601917266846,
+    "p95_abs": 0.11589565724134444,
+    "mean_signed": 2.1351001522340596e-10
    },
-   "berlin_cells_clear_in_both": 43736,
-   "berlin_cells_clear_only_north": 38187,
-   "berlin_cells_clear_only_south": 58,
+   "berlin_cells_clear_in_both": 44188,
+   "berlin_cells_clear_only_north": 37443,
+   "berlin_cells_clear_only_south": 68,
    "frame_length_km": 196.22720807183163,
    "centre_distance_km": 162.9352864417952,
    "along_track_overlap_km": 33.291921630036406,
-   "berlin_grid_share_in_both": 0.4932933734756341
-  },
-  {
-   "day": "20170510",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20170510_02_T2",
-    "LC08_L2SP_192024_20170510_02_T1"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.2255822743075,
-   "centre_distance_km": 162.89983536665494,
-   "along_track_overlap_km": 33.32574690765256,
-   "berlin_grid_share_in_both": 0.40604653035480825
+   "berlin_grid_share_in_both": 0.49459262123595304
   },
   {
    "day": "20170517",
@@ -100,24 +78,24 @@
     "LC08_L2SP_193024_20170517_02_T1"
    ],
    "temperature": {
-    "n": 74737,
-    "median_abs": 0.007382923199998004,
-    "p95_abs": 0.16304297202001378,
-    "mean_signed": -0.02280654493269059
+    "n": 41802,
+    "median_abs": 0.0076904296875,
+    "p95_abs": 0.12978668212890598,
+    "mean_signed": -0.018776716350294244
    },
    "block_residual": {
-    "n": 72310,
-    "median_abs": 0.017575800642021022,
-    "p95_abs": 0.13840810557300937,
-    "mean_signed": -1.3992709939460415e-16
+    "n": 39067,
+    "median_abs": 0.013960599899291992,
+    "p95_abs": 0.12080217599868759,
+    "mean_signed": 2.258040643354775e-09
    },
-   "berlin_cells_clear_in_both": 41036,
-   "berlin_cells_clear_only_north": 44618,
-   "berlin_cells_clear_only_south": 785,
+   "berlin_cells_clear_in_both": 41802,
+   "berlin_cells_clear_only_north": 43531,
+   "berlin_cells_clear_only_south": 784,
    "frame_length_km": 196.20747730094894,
    "centre_distance_km": 163.00376326112024,
    "along_track_overlap_km": 33.20371403982869,
-   "berlin_grid_share_in_both": 0.4844646317693752
+   "berlin_grid_share_in_both": 0.4857865173289409
   },
   {
    "day": "20170526",
@@ -128,24 +106,24 @@
     "LC08_L2SP_192024_20170526_02_T1"
    ],
    "temperature": {
-    "n": 4630,
-    "median_abs": 0.016752570525028432,
-    "p95_abs": 0.24643283321250922,
-    "mean_signed": -0.030847839191888007
+    "n": 3462,
+    "median_abs": 0.014739990234375,
+    "p95_abs": 0.11353302001953117,
+    "mean_signed": -0.016330571342657786
    },
    "block_residual": {
-    "n": 1449,
-    "median_abs": 0.020058909966508054,
-    "p95_abs": 0.18075044602970783,
-    "mean_signed": 1.3024164983980856e-14
+    "n": 1278,
+    "median_abs": 0.016649678349494934,
+    "p95_abs": 0.17558158934116364,
+    "mean_signed": -5.013692572219952e-09
    },
-   "berlin_cells_clear_in_both": 3444,
-   "berlin_cells_clear_only_north": 1705,
-   "berlin_cells_clear_only_south": 214,
+   "berlin_cells_clear_in_both": 3462,
+   "berlin_cells_clear_only_north": 1836,
+   "berlin_cells_clear_only_south": 204,
    "frame_length_km": 196.24831085439817,
    "centre_distance_km": 162.95840229794126,
    "along_track_overlap_km": 33.28990855645691,
-   "berlin_grid_share_in_both": 0.42556108482154587
+   "berlin_grid_share_in_both": 0.42446990255277267
   },
   {
    "day": "20170602",
@@ -156,24 +134,24 @@
     "LC08_L2SP_193024_20170602_02_T1"
    ],
    "temperature": {
-    "n": 85408,
-    "median_abs": 0.006613868699957948,
-    "p95_abs": 0.20006995542746006,
-    "mean_signed": -0.027003711546666274
+    "n": 47999,
+    "median_abs": 0.00628662109375,
+    "p95_abs": 0.1505126953125,
+    "mean_signed": -0.021738511611651416
    },
    "block_residual": {
-    "n": 84665,
-    "median_abs": 0.01937829348901232,
-    "p95_abs": 0.16567706343629432,
-    "mean_signed": -9.063794420609558e-17
+    "n": 46461,
+    "median_abs": 0.013887941837310791,
+    "p95_abs": 0.14165404438972473,
+    "mean_signed": -2.801845422339966e-09
    },
-   "berlin_cells_clear_in_both": 47118,
-   "berlin_cells_clear_only_north": 41771,
+   "berlin_cells_clear_in_both": 47999,
+   "berlin_cells_clear_only_north": 40563,
    "berlin_cells_clear_only_south": 0,
    "frame_length_km": 196.2494952424499,
    "centre_distance_km": 163.03228723687803,
    "along_track_overlap_km": 33.217208005571884,
-   "berlin_grid_share_in_both": 0.48045656532708764
+   "berlin_grid_share_in_both": 0.48178872798009514
   },
   {
    "day": "20170611",
@@ -184,24 +162,24 @@
     "LC08_L2SP_192024_20170611_02_T1"
    ],
    "temperature": {
-    "n": 71095,
-    "median_abs": 0.01495383750000201,
-    "p95_abs": 0.27624864892497963,
-    "mean_signed": -0.04314630080200205
+    "n": 37943,
+    "median_abs": 0.01239013671875,
+    "p95_abs": 0.11222229003906281,
+    "mean_signed": -0.02405527364854848
    },
    "block_residual": {
-    "n": 69592,
-    "median_abs": 0.026591582849817996,
-    "p95_abs": 0.21661599636650802,
-    "mean_signed": 1.8288368609804166e-15
+    "n": 36176,
+    "median_abs": 0.01585199683904648,
+    "p95_abs": 0.14899259433150291,
+    "mean_signed": -1.2785604797116434e-09
    },
-   "berlin_cells_clear_in_both": 37056,
+   "berlin_cells_clear_in_both": 37943,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 17085,
+   "berlin_cells_clear_only_south": 16601,
    "frame_length_km": 196.219475795337,
    "centre_distance_km": 162.9045108015222,
    "along_track_overlap_km": 33.31496499381479,
-   "berlin_grid_share_in_both": 0.43126765601266837
+   "berlin_grid_share_in_both": 0.43016184151007175
   },
   {
    "day": "20170618",
@@ -212,24 +190,24 @@
     "LC08_L2SP_193024_20170618_02_T1"
    ],
    "temperature": {
-    "n": 84742,
-    "median_abs": 0.0022388030999991315,
-    "p95_abs": 0.19475749784246538,
-    "mean_signed": -0.026017372494969906
+    "n": 47793,
+    "median_abs": 0.002105712890625,
+    "p95_abs": 0.145843505859375,
+    "mean_signed": -0.02108802194387613
    },
    "block_residual": {
-    "n": 83973,
-    "median_abs": 0.015238387665021946,
-    "p95_abs": 0.16202182145487976,
-    "mean_signed": -1.4438809192252687e-15
+    "n": 46238,
+    "median_abs": 0.008165165781974792,
+    "p95_abs": 0.13645811527967472,
+    "mean_signed": 7.940754720436871e-10
    },
-   "berlin_cells_clear_in_both": 46904,
-   "berlin_cells_clear_only_north": 41053,
-   "berlin_cells_clear_only_south": 168,
+   "berlin_cells_clear_in_both": 47793,
+   "berlin_cells_clear_only_north": 39837,
+   "berlin_cells_clear_only_south": 169,
    "frame_length_km": 196.2638152689701,
    "centre_distance_km": 162.97987377250388,
    "along_track_overlap_km": 33.28394149646623,
-   "berlin_grid_share_in_both": 0.48004283213027893
+   "berlin_grid_share_in_both": 0.4813760556376372
   },
   {
    "day": "20170627",
@@ -251,7 +229,7 @@
    "frame_length_km": 196.24415009498503,
    "centre_distance_km": 162.8989432016081,
    "along_track_overlap_km": 33.34520689337695,
-   "berlin_grid_share_in_both": 0.4289019279379458
+   "berlin_grid_share_in_both": 0.4278021794047716
   },
   {
    "day": "20170704",
@@ -262,24 +240,24 @@
     "LC08_L2SP_193024_20170704_02_T1"
    ],
    "temperature": {
-    "n": 17019,
-    "median_abs": 0.0144667696500278,
-    "p95_abs": 0.23881193037001336,
-    "mean_signed": -0.02280554337922942
+    "n": 7111,
+    "median_abs": 0.010955810546875,
+    "p95_abs": 0.163421630859375,
+    "mean_signed": -0.017380316504579173
    },
    "block_residual": {
-    "n": 11675,
-    "median_abs": 0.02821803377997867,
-    "p95_abs": 0.2186009656760404,
-    "mean_signed": -1.436300519395149e-15
+    "n": 4208,
+    "median_abs": 0.01742243766784668,
+    "p95_abs": 0.17856844216585133,
+    "mean_signed": 6.9123258228387385e-09
    },
-   "berlin_cells_clear_in_both": 7049,
-   "berlin_cells_clear_only_north": 3997,
-   "berlin_cells_clear_only_south": 1236,
+   "berlin_cells_clear_in_both": 7111,
+   "berlin_cells_clear_only_north": 3900,
+   "berlin_cells_clear_only_south": 1255,
    "frame_length_km": 196.25044758898068,
    "centre_distance_km": 162.9518723835299,
    "along_track_overlap_km": 33.29857520545076,
-   "berlin_grid_share_in_both": 0.48633693676907574
+   "berlin_grid_share_in_both": 0.48765402154659093
   },
   {
    "day": "20170713",
@@ -290,24 +268,24 @@
     "LC08_L2SP_192024_20170713_02_T1"
    ],
    "temperature": {
-    "n": 2131,
-    "median_abs": 0.024250851900035286,
-    "p95_abs": 0.23519395619993588,
-    "mean_signed": -0.02201774282674763
+    "n": 586,
+    "median_abs": 0.02496337890625,
+    "p95_abs": 0.12646484375,
+    "mean_signed": -0.009235316982855162
    },
    "block_residual": {
-    "n": 1249,
-    "median_abs": 0.03637615031209407,
-    "p95_abs": 0.22340825344558643,
-    "mean_signed": -1.6384011841385818e-15
+    "n": 165,
+    "median_abs": 0.032326459884643555,
+    "p95_abs": 0.11648378372192379,
+    "mean_signed": -2.4564338119148488e-08
    },
-   "berlin_cells_clear_in_both": 577,
-   "berlin_cells_clear_only_north": 43,
-   "berlin_cells_clear_only_south": 476,
+   "berlin_cells_clear_in_both": 586,
+   "berlin_cells_clear_only_north": 50,
+   "berlin_cells_clear_only_south": 465,
    "frame_length_km": 196.26467022508896,
    "centre_distance_km": 162.9284033993393,
    "along_track_overlap_km": 33.336266825749654,
-   "berlin_grid_share_in_both": 0.40920787415220455
+   "berlin_grid_share_in_both": 0.4081586231928399
   },
   {
    "day": "20170720",
@@ -318,24 +296,24 @@
     "LC08_L2SP_193024_20170720_02_T1"
    ],
    "temperature": {
-    "n": 82403,
-    "median_abs": 0.013244827499988787,
-    "p95_abs": 0.19879460671497748,
-    "mean_signed": -0.037123709518091026
+    "n": 46406,
+    "median_abs": 0.011566162109375,
+    "p95_abs": 0.1545867919921875,
+    "mean_signed": -0.02996322368129761
    },
    "block_residual": {
-    "n": 80874,
-    "median_abs": 0.017803164277978567,
-    "p95_abs": 0.15321795470798624,
-    "mean_signed": 1.027587090715203e-15
+    "n": 44460,
+    "median_abs": 0.01315218210220337,
+    "p95_abs": 0.1286471441388127,
+    "mean_signed": -4.3034392716023717e-10
    },
-   "berlin_cells_clear_in_both": 45620,
-   "berlin_cells_clear_only_north": 28002,
-   "berlin_cells_clear_only_south": 401,
+   "berlin_cells_clear_in_both": 46406,
+   "berlin_cells_clear_only_north": 26965,
+   "berlin_cells_clear_only_south": 426,
    "frame_length_km": 196.26922799061285,
    "centre_distance_km": 162.98791873168298,
    "along_track_overlap_km": 33.28130925892986,
-   "berlin_grid_share_in_both": 0.4877462413618556
+   "berlin_grid_share_in_both": 0.4890597125378509
   },
   {
    "day": "20170729",
@@ -346,24 +324,21 @@
     "LC08_L2SP_192024_20170729_02_T1"
    ],
    "temperature": {
-    "n": 920,
-    "median_abs": 0.030997168875018133,
-    "p95_abs": 0.5104902593025512,
-    "mean_signed": -0.09164897710092519
+    "n": 39,
+    "median_abs": 0.033843994140625,
+    "p95_abs": 0.6482543945312503,
+    "mean_signed": -0.13737057416866988
    },
    "block_residual": {
-    "n": 504,
-    "median_abs": 0.06115485864643233,
-    "p95_abs": 0.34852431104096393,
-    "mean_signed": 5.943746376913854e-14
+    "n": 0
    },
-   "berlin_cells_clear_in_both": 29,
-   "berlin_cells_clear_only_north": 103,
-   "berlin_cells_clear_only_south": 211,
+   "berlin_cells_clear_in_both": 39,
+   "berlin_cells_clear_only_north": 127,
+   "berlin_cells_clear_only_south": 243,
    "frame_length_km": 196.23999720099383,
    "centre_distance_km": 162.92072994606434,
    "along_track_overlap_km": 33.319267254929464,
-   "berlin_grid_share_in_both": 0.42519782414060003
+   "berlin_grid_share_in_both": 0.4241075733094703
   },
   {
    "day": "20170805",
@@ -374,21 +349,21 @@
     "LC08_L2SP_193024_20170805_02_T1"
    ],
    "temperature": {
-    "n": 143,
-    "median_abs": 0.04220400195004004,
-    "p95_abs": 0.06286080581997454,
-    "mean_signed": -0.04589558306119775
+    "n": 16,
+    "median_abs": 0.0028839111328125,
+    "p95_abs": 0.0521240234375,
+    "mean_signed": -0.00859832763671875
    },
    "block_residual": {
     "n": 0
    },
    "berlin_cells_clear_in_both": 16,
-   "berlin_cells_clear_only_north": 76,
+   "berlin_cells_clear_only_north": 74,
    "berlin_cells_clear_only_south": 0,
    "frame_length_km": 196.2593643400101,
    "centre_distance_km": 162.92452653854087,
    "along_track_overlap_km": 33.33483780146923,
-   "berlin_grid_share_in_both": 0.4821509472074725
+   "berlin_grid_share_in_both": 0.48347876529155587
   },
   {
    "day": "20170814",
@@ -399,24 +374,24 @@
     "LC08_L2SP_192024_20170814_02_T1"
    ],
    "temperature": {
-    "n": 15281,
-    "median_abs": 0.024584108849978747,
-    "p95_abs": 0.2418761853000433,
-    "mean_signed": -0.043615970849376184
+    "n": 8289,
+    "median_abs": 0.020782470703125,
+    "p95_abs": 0.17525634765624987,
+    "mean_signed": -0.026570037904385706
    },
    "block_residual": {
-    "n": 9985,
-    "median_abs": 0.02983334662866355,
-    "p95_abs": 0.1746086840487123,
-    "mean_signed": 3.0058412777673143e-15
+    "n": 5246,
+    "median_abs": 0.024640202522277832,
+    "p95_abs": 0.15459632873535156,
+    "mean_signed": 1.8633552478775073e-09
    },
-   "berlin_cells_clear_in_both": 8132,
-   "berlin_cells_clear_only_north": 1349,
-   "berlin_cells_clear_only_south": 3202,
+   "berlin_cells_clear_in_both": 8289,
+   "berlin_cells_clear_only_north": 1527,
+   "berlin_cells_clear_only_south": 3081,
    "frame_length_km": 196.25856259810692,
    "centre_distance_km": 162.91983706944904,
    "along_track_overlap_km": 33.338725528657875,
-   "berlin_grid_share_in_both": 0.4332940837366165
+   "berlin_grid_share_in_both": 0.432183073265497
   },
   {
    "day": "20170821",
@@ -427,24 +402,24 @@
     "LC08_L2SP_193024_20170821_02_T1"
    ],
    "temperature": {
-    "n": 1124,
-    "median_abs": 0.014680395900029453,
-    "p95_abs": 0.17254036784249524,
-    "mean_signed": -0.03462254317993687
+    "n": 206,
+    "median_abs": 0.0136871337890625,
+    "p95_abs": 0.217987060546875,
+    "mean_signed": -0.039438043983237255
    },
    "block_residual": {
-    "n": 676,
-    "median_abs": 0.025258303693874495,
-    "p95_abs": 0.14742044674719068,
-    "mean_signed": -3.952131192985172e-15
+    "n": 83,
+    "median_abs": 0.04371953010559082,
+    "p95_abs": 0.3632077455520621,
+    "mean_signed": 2.9443258497963143e-08
    },
-   "berlin_cells_clear_in_both": 209,
-   "berlin_cells_clear_only_north": 994,
+   "berlin_cells_clear_in_both": 206,
+   "berlin_cells_clear_only_north": 992,
    "berlin_cells_clear_only_south": 0,
    "frame_length_km": 196.23071154593677,
    "centre_distance_km": 162.92188901436177,
    "along_track_overlap_km": 33.30882253157499,
-   "berlin_grid_share_in_both": 0.48071592046522504
+   "berlin_grid_share_in_both": 0.4820474181050578
   },
   {
    "day": "20170830",
@@ -455,49 +430,24 @@
     "LC08_L2SP_192024_20170830_02_T1"
    ],
    "temperature": {
-    "n": 70263,
-    "median_abs": 0.006340427099985391,
-    "p95_abs": 0.22168850467501192,
-    "mean_signed": -0.03106002032634343
+    "n": 36259,
+    "median_abs": 0.005523681640625,
+    "p95_abs": 0.09732360839843701,
+    "mean_signed": -0.019479837488354183
    },
    "block_residual": {
-    "n": 68641,
-    "median_abs": 0.019804187775775972,
-    "p95_abs": 0.18329909849546766,
-    "mean_signed": -2.021456351731944e-15
+    "n": 34313,
+    "median_abs": 0.010456204414367676,
+    "p95_abs": 0.13136100769042933,
+    "mean_signed": -9.44974987149294e-10
    },
-   "berlin_cells_clear_in_both": 35379,
-   "berlin_cells_clear_only_north": 3658,
-   "berlin_cells_clear_only_south": 16908,
+   "berlin_cells_clear_in_both": 36259,
+   "berlin_cells_clear_only_north": 3727,
+   "berlin_cells_clear_only_south": 16390,
    "frame_length_km": 196.25441156962793,
    "centre_distance_km": 162.96912224975458,
    "along_track_overlap_km": 33.28528931987335,
-   "berlin_grid_share_in_both": 0.42906102968020043
-  },
-  {
-   "day": "20170906",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20170906_02_T2",
-    "LC08_L2SP_193024_20170906_02_T2"
-   ],
-   "temperature": {
-    "n": 42,
-    "median_abs": 0.006101165699988087,
-    "p95_abs": 0.008439518632471277,
-    "mean_signed": -0.0008703743785753474
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 9057,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.22624791842884,
-   "centre_distance_km": 162.96483808429326,
-   "along_track_overlap_km": 33.261409834135584,
-   "berlin_grid_share_in_both": 0.4825705979295568
+   "berlin_grid_share_in_both": 0.4279608731938409
   },
   {
    "day": "20170915",
@@ -508,24 +458,24 @@
     "LC08_L2SP_192024_20170915_02_T1"
    ],
    "temperature": {
-    "n": 10242,
-    "median_abs": 0.007963986599975215,
-    "p95_abs": 0.16845540669002879,
-    "mean_signed": -0.026149432925772046
+    "n": 6473,
+    "median_abs": 0.008392333984375,
+    "p95_abs": 0.11148071289062456,
+    "mean_signed": -0.02081434608481867
    },
    "block_residual": {
-    "n": 7169,
-    "median_abs": 0.01615025266517023,
-    "p95_abs": 0.14156069174219957,
-    "mean_signed": 5.486908334729969e-15
+    "n": 4855,
+    "median_abs": 0.013254493474960327,
+    "p95_abs": 0.10307936668396005,
+    "mean_signed": 7.734485274468739e-10
    },
-   "berlin_cells_clear_in_both": 6250,
-   "berlin_cells_clear_only_north": 495,
-   "berlin_cells_clear_only_south": 3439,
+   "berlin_cells_clear_in_both": 6473,
+   "berlin_cells_clear_only_north": 534,
+   "berlin_cells_clear_only_south": 3315,
    "frame_length_km": 196.25440108922635,
    "centre_distance_km": 162.92238655975032,
    "along_track_overlap_km": 33.33201452947603,
-   "berlin_grid_share_in_both": 0.4222805008381635
+   "berlin_grid_share_in_both": 0.42119773032319385
   },
   {
    "day": "20170922",
@@ -536,24 +486,24 @@
     "LC08_L2SP_193024_20170922_02_T1"
    ],
    "temperature": {
-    "n": 5933,
-    "median_abs": 0.012997021049955038,
-    "p95_abs": 0.14829421572001128,
-    "mean_signed": -0.018597884201469534
+    "n": 3281,
+    "median_abs": 0.010986328125,
+    "p95_abs": 0.120819091796875,
+    "mean_signed": -0.014828920001047699
    },
    "block_residual": {
-    "n": 2751,
-    "median_abs": 0.019780556465036625,
-    "p95_abs": 0.11463147702767174,
-    "mean_signed": 2.582852547292258e-15
+    "n": 1468,
+    "median_abs": 0.015045911073684692,
+    "p95_abs": 0.0818712636828422,
+    "mean_signed": -3.542578452808698e-09
    },
-   "berlin_cells_clear_in_both": 3240,
-   "berlin_cells_clear_only_north": 5785,
-   "berlin_cells_clear_only_south": 681,
+   "berlin_cells_clear_in_both": 3281,
+   "berlin_cells_clear_only_north": 5696,
+   "berlin_cells_clear_only_south": 741,
    "frame_length_km": 196.23611807126412,
    "centre_distance_km": 162.92825702802767,
    "along_track_overlap_km": 33.30786104323645,
-   "berlin_grid_share_in_both": 0.4797592531286113
+   "berlin_grid_share_in_both": 0.48109320376161485
   },
   {
    "day": "20180504",
@@ -564,24 +514,24 @@
     "LC08_L2SP_193024_20180504_02_T1"
    ],
    "temperature": {
-    "n": 80488,
-    "median_abs": 0.05237261144998229,
-    "p95_abs": 0.7332101515125115,
-    "mean_signed": -0.1369515367630832
+    "n": 43827,
+    "median_abs": 0.0391845703125,
+    "p95_abs": 0.5921020507812491,
+    "mean_signed": -0.08192860420570511
    },
    "block_residual": {
-    "n": 79819,
-    "median_abs": 0.09037313240406775,
-    "p95_abs": 0.4925177718043297,
-    "mean_signed": 8.517361650424885e-16
+    "n": 42340,
+    "median_abs": 0.04060725122690201,
+    "p95_abs": 0.3837118655443191,
+    "mean_signed": 1.2500926960257175e-09
    },
-   "berlin_cells_clear_in_both": 42934,
-   "berlin_cells_clear_only_north": 45266,
-   "berlin_cells_clear_only_south": 413,
+   "berlin_cells_clear_in_both": 43827,
+   "berlin_cells_clear_only_north": 44051,
+   "berlin_cells_clear_only_south": 409,
    "frame_length_km": 196.25584787092032,
    "centre_distance_km": 162.91140446125553,
    "along_track_overlap_km": 33.34444340966479,
-   "berlin_grid_share_in_both": 0.45490783550415026
+   "berlin_grid_share_in_both": 0.45630550772080625
   },
   {
    "day": "20180513",
@@ -592,24 +542,24 @@
     "LC08_L2SP_192024_20180513_02_T1"
    ],
    "temperature": {
-    "n": 79679,
-    "median_abs": 0.012304872000015621,
-    "p95_abs": 0.21575823997503638,
-    "mean_signed": -0.02091395870212248
+    "n": 46809,
+    "median_abs": 0.01239013671875,
+    "p95_abs": 0.08155517578124938,
+    "mean_signed": -0.00758853491758062
    },
    "block_residual": {
-    "n": 77089,
-    "median_abs": 0.016586796555088767,
-    "p95_abs": 0.18668178756212161,
-    "mean_signed": -1.350869039071726e-15
+    "n": 45077,
+    "median_abs": 0.008128702640533447,
+    "p95_abs": 0.12750174999237052,
+    "mean_signed": -3.3004234900602114e-09
    },
-   "berlin_cells_clear_in_both": 45840,
-   "berlin_cells_clear_only_north": 799,
-   "berlin_cells_clear_only_south": 17228,
+   "berlin_cells_clear_in_both": 46809,
+   "berlin_cells_clear_only_north": 796,
+   "berlin_cells_clear_only_south": 16570,
    "frame_length_km": 196.2605203560912,
    "centre_distance_km": 162.88043957952848,
    "along_track_overlap_km": 33.38008077656271,
-   "berlin_grid_share_in_both": 0.5011540816639398
+   "berlin_grid_share_in_both": 0.4998690711981349
   },
   {
    "day": "20180520",
@@ -620,24 +570,24 @@
     "LC08_L2SP_193024_20180520_02_T1"
    ],
    "temperature": {
-    "n": 78709,
-    "median_abs": 0.0531929362499568,
-    "p95_abs": 0.7804399246199634,
-    "mean_signed": -0.14950443051522788
+    "n": 42572,
+    "median_abs": 0.03924560546875,
+    "p95_abs": 0.6401504516601562,
+    "mean_signed": -0.09191403061467925
    },
    "block_residual": {
-    "n": 77790,
-    "median_abs": 0.09776878772854047,
-    "p95_abs": 0.5193646141668439,
-    "mean_signed": 9.163343264102487e-16
+    "n": 40940,
+    "median_abs": 0.04098188877105713,
+    "p95_abs": 0.41075774729251846,
+    "mean_signed": 9.3177754401097e-10
    },
-   "berlin_cells_clear_in_both": 41695,
-   "berlin_cells_clear_only_north": 45042,
-   "berlin_cells_clear_only_south": 89,
+   "berlin_cells_clear_in_both": 42572,
+   "berlin_cells_clear_only_north": 43850,
+   "berlin_cells_clear_only_south": 93,
    "frame_length_km": 196.2227488637995,
    "centre_distance_km": 162.89079633345762,
    "along_track_overlap_km": 33.331952530341894,
-   "berlin_grid_share_in_both": 0.4525499200942067
+   "berlin_grid_share_in_both": 0.45395363824781126
   },
   {
    "day": "20180529",
@@ -648,24 +598,24 @@
     "LC08_L2SP_192024_20180529_02_T1"
    ],
    "temperature": {
-    "n": 88990,
-    "median_abs": 0.010536046650003073,
-    "p95_abs": 0.2481670511100135,
-    "mean_signed": -0.030511006594114067
+    "n": 50099,
+    "median_abs": 0.008636474609375,
+    "p95_abs": 0.10185546874999973,
+    "mean_signed": -0.018957505033588184
    },
    "block_residual": {
-    "n": 88260,
-    "median_abs": 0.023255681425951025,
-    "p95_abs": 0.20974540445685652,
-    "mean_signed": 1.09036832235835e-15
+    "n": 48684,
+    "median_abs": 0.013229697942733765,
+    "p95_abs": 0.1440319061279296,
+    "mean_signed": 1.371234931157872e-10
    },
-   "berlin_cells_clear_in_both": 49134,
+   "berlin_cells_clear_in_both": 50099,
    "berlin_cells_clear_only_north": 26,
-   "berlin_cells_clear_only_south": 17626,
+   "berlin_cells_clear_only_south": 16938,
    "frame_length_km": 196.2419481951981,
    "centre_distance_km": 162.93305059039048,
    "along_track_overlap_km": 33.3088976048076,
-   "berlin_grid_share_in_both": 0.4983206941683733
+   "berlin_grid_share_in_both": 0.49704294879871086
   },
   {
    "day": "20180605",
@@ -676,16 +626,13 @@
     "LC08_L2SP_193024_20180605_02_T1"
    ],
    "temperature": {
-    "n": 733,
-    "median_abs": 0.013543904249956995,
-    "p95_abs": 0.21915489735003998,
-    "mean_signed": -0.030252064996046452
+    "n": 8,
+    "median_abs": 0.007110595703125,
+    "p95_abs": 0.09308471679687498,
+    "mean_signed": -0.024486541748046875
    },
    "block_residual": {
-    "n": 354,
-    "median_abs": 0.01170606437753463,
-    "p95_abs": 0.07112960656074847,
-    "mean_signed": 5.62011203426068e-15
+    "n": 0
    },
    "berlin_cells_clear_in_both": 8,
    "berlin_cells_clear_only_north": 1,
@@ -693,7 +640,7 @@
    "frame_length_km": 196.23611579422328,
    "centre_distance_km": 162.99953990474157,
    "along_track_overlap_km": 33.2365758894817,
-   "berlin_grid_share_in_both": 0.49358633232610605
+   "berlin_grid_share_in_both": 0.4948848289098853
   },
   {
    "day": "20180614",
@@ -704,24 +651,24 @@
     "LC08_L2SP_192024_20180614_02_T1"
    ],
    "temperature": {
-    "n": 49887,
-    "median_abs": 0.0102369698999496,
-    "p95_abs": 0.23540672794497894,
-    "mean_signed": -0.03440250135481632
+    "n": 31524,
+    "median_abs": 0.00836181640625,
+    "p95_abs": 0.1067459106445312,
+    "mean_signed": -0.020945928133376555
    },
    "block_residual": {
-    "n": 46125,
-    "median_abs": 0.01848302860048534,
-    "p95_abs": 0.1971472748858787,
-    "mean_signed": -1.7881799624288875e-15
+    "n": 29647,
+    "median_abs": 0.010834932327270508,
+    "p95_abs": 0.14092962741851806,
+    "mean_signed": -2.066771420672353e-09
    },
-   "berlin_cells_clear_in_both": 30725,
-   "berlin_cells_clear_only_north": 1476,
-   "berlin_cells_clear_only_south": 15494,
+   "berlin_cells_clear_in_both": 31524,
+   "berlin_cells_clear_only_north": 1549,
+   "berlin_cells_clear_only_south": 15074,
    "frame_length_km": 196.22558221607702,
    "centre_distance_km": 162.9691170855764,
    "along_track_overlap_km": 33.256465130500615,
-   "berlin_grid_share_in_both": 0.4046503015787852
+   "berlin_grid_share_in_both": 0.4036127367029422
   },
   {
    "day": "20180621",
@@ -743,7 +690,7 @@
    "frame_length_km": 196.2217980479314,
    "centre_distance_km": 162.95204591485475,
    "along_track_overlap_km": 33.269752133076665,
-   "berlin_grid_share_in_both": 0.49070716242347834
+   "berlin_grid_share_in_both": 0.49201304149418734
   },
   {
    "day": "20180630",
@@ -754,24 +701,24 @@
     "LC08_L2SP_192024_20180630_02_T1"
    ],
    "temperature": {
-    "n": 8902,
-    "median_abs": 0.010236969900006443,
-    "p95_abs": 0.16785639868496063,
-    "mean_signed": -0.02215834626816176
+    "n": 4765,
+    "median_abs": 0.008544921875,
+    "p95_abs": 0.049920654296875006,
+    "mean_signed": -0.008262981723012854
    },
    "block_residual": {
-    "n": 6974,
-    "median_abs": 0.015948899763202462,
-    "p95_abs": 0.1541095574095862,
-    "mean_signed": 2.29851507294922e-15
+    "n": 3970,
+    "median_abs": 0.010781347751617432,
+    "p95_abs": 0.06160830259323116,
+    "mean_signed": 1.9893238445423123e-10
    },
-   "berlin_cells_clear_in_both": 4699,
-   "berlin_cells_clear_only_north": 1114,
-   "berlin_cells_clear_only_south": 442,
+   "berlin_cells_clear_in_both": 4765,
+   "berlin_cells_clear_only_north": 1148,
+   "berlin_cells_clear_only_south": 480,
    "frame_length_km": 196.2483001751192,
    "centre_distance_km": 162.99706072711896,
    "along_track_overlap_km": 33.25123944800024,
-   "berlin_grid_share_in_both": 0.4104888154762281
+   "berlin_grid_share_in_both": 0.4094362800519301
   },
   {
    "day": "20180707",
@@ -782,24 +729,24 @@
     "LC08_L2SP_193024_20180707_02_T1"
    ],
    "temperature": {
-    "n": 22916,
-    "median_abs": 0.021345534900007124,
-    "p95_abs": 0.31136453190002555,
-    "mean_signed": -0.06323050911772439
+    "n": 13237,
+    "median_abs": 0.016326904296875,
+    "p95_abs": 0.3595214843749997,
+    "mean_signed": -0.06519619125501082
    },
    "block_residual": {
-    "n": 21837,
-    "median_abs": 0.030825413369996113,
-    "p95_abs": 0.22951783837709172,
-    "mean_signed": -8.225727142013707e-16
+    "n": 12050,
+    "median_abs": 0.03213226795196533,
+    "p95_abs": 0.2687706470489501,
+    "mean_signed": 1.266289517687369e-09
    },
-   "berlin_cells_clear_in_both": 12914,
-   "berlin_cells_clear_only_north": 24623,
+   "berlin_cells_clear_in_both": 13237,
+   "berlin_cells_clear_only_north": 24101,
    "berlin_cells_clear_only_south": 16,
    "frame_length_km": 196.24057983740371,
    "centre_distance_km": 163.0055845818247,
    "along_track_overlap_km": 33.23499525557901,
-   "berlin_grid_share_in_both": 0.4887844563653371
+   "berlin_grid_share_in_both": 0.4900952654515799
   },
   {
    "day": "20180716",
@@ -810,24 +757,24 @@
     "LC08_L2SP_192024_20180716_02_T1"
    ],
    "temperature": {
-    "n": 72338,
-    "median_abs": 0.008869761899973128,
-    "p95_abs": 0.217832978114967,
-    "mean_signed": -0.028787848984765562
+    "n": 36818,
+    "median_abs": 0.0085601806640625,
+    "p95_abs": 0.10993347167968759,
+    "mean_signed": -0.019420875136121427
    },
    "block_residual": {
-    "n": 71619,
-    "median_abs": 0.02246826901938448,
-    "p95_abs": 0.19112791415396924,
-    "mean_signed": 1.7246924584891692e-15
+    "n": 35279,
+    "median_abs": 0.014212369918823242,
+    "p95_abs": 0.14757111668586717,
+    "mean_signed": 6.031593557942472e-10
    },
-   "berlin_cells_clear_in_both": 35861,
-   "berlin_cells_clear_only_north": 155,
-   "berlin_cells_clear_only_south": 17161,
+   "berlin_cells_clear_in_both": 36818,
+   "berlin_cells_clear_only_north": 172,
+   "berlin_cells_clear_only_south": 16571,
    "frame_length_km": 196.23999763351586,
    "centre_distance_km": 162.90081814084775,
    "along_track_overlap_km": 33.3391794926681,
-   "berlin_grid_share_in_both": 0.4086346172615659
+   "berlin_grid_share_in_both": 0.40758683619166447
   },
   {
    "day": "20180723",
@@ -838,24 +785,24 @@
     "LC08_L2SP_193024_20180723_02_T1"
    ],
    "temperature": {
-    "n": 85995,
-    "median_abs": 0.00811779749994912,
-    "p95_abs": 0.1844953200449823,
-    "mean_signed": -0.023901330114891567
+    "n": 49180,
+    "median_abs": 0.0078125,
+    "p95_abs": 0.13947143554687447,
+    "mean_signed": -0.01964916711708742
    },
    "block_residual": {
-    "n": 85009,
-    "median_abs": 0.01885183295854631,
-    "p95_abs": 0.15472954414523188,
-    "mean_signed": 5.850908904140386e-16
+    "n": 47562,
+    "median_abs": 0.015336811542510986,
+    "p95_abs": 0.13821941018104536,
+    "mean_signed": 2.436218560220027e-09
    },
-   "berlin_cells_clear_in_both": 48356,
-   "berlin_cells_clear_only_north": 39889,
-   "berlin_cells_clear_only_south": 29,
+   "berlin_cells_clear_in_both": 49180,
+   "berlin_cells_clear_only_north": 38746,
+   "berlin_cells_clear_only_south": 37,
    "frame_length_km": 196.250443473957,
    "centre_distance_km": 162.97567249643777,
    "along_track_overlap_km": 33.274770977519246,
-   "berlin_grid_share_in_both": 0.49310111936904816
+   "berlin_grid_share_in_both": 0.4944008600886147
   },
   {
    "day": "20180801",
@@ -866,24 +813,24 @@
     "LC08_L2SP_192024_20180801_02_T1"
    ],
    "temperature": {
-    "n": 10829,
-    "median_abs": 0.008809946550002223,
-    "p95_abs": 0.2022186082500072,
-    "mean_signed": -0.022524516798131913
+    "n": 4746,
+    "median_abs": 0.0064697265625,
+    "p95_abs": 0.03412628173828125,
+    "mean_signed": -0.007154455880198456
    },
    "block_residual": {
-    "n": 7073,
-    "median_abs": 0.016443239714988067,
-    "p95_abs": 0.15025507754806977,
-    "mean_signed": 3.0298273590449062e-15
+    "n": 3055,
+    "median_abs": 0.006136953830718994,
+    "p95_abs": 0.07093667984008764,
+    "mean_signed": -3.99965705000227e-09
    },
-   "berlin_cells_clear_in_both": 4628,
-   "berlin_cells_clear_only_north": 2954,
-   "berlin_cells_clear_only_south": 5154,
+   "berlin_cells_clear_in_both": 4746,
+   "berlin_cells_clear_only_north": 3027,
+   "berlin_cells_clear_only_south": 4983,
    "frame_length_km": 196.2544090964403,
    "centre_distance_km": 162.89523819629497,
    "along_track_overlap_km": 33.359170900145344,
-   "berlin_grid_share_in_both": 0.40687257530498283
+   "berlin_grid_share_in_both": 0.4058293122913803
   },
   {
    "day": "20180808",
@@ -894,24 +841,24 @@
     "LC08_L2SP_193024_20180808_02_T1"
    ],
    "temperature": {
-    "n": 41163,
-    "median_abs": 0.004306705200065153,
-    "p95_abs": 0.1749940789499763,
-    "mean_signed": -0.023042507726791298
+    "n": 17786,
+    "median_abs": 0.0035400390625,
+    "p95_abs": 0.073638916015625,
+    "mean_signed": -0.013812520782014295
    },
    "block_residual": {
-    "n": 37511,
-    "median_abs": 0.015394303994810343,
-    "p95_abs": 0.15038707292640652,
-    "mean_signed": -6.561595363154773e-16
+    "n": 14768,
+    "median_abs": 0.0061495304107666016,
+    "p95_abs": 0.0985863335430622,
+    "mean_signed": -1.1623874085486818e-09
    },
-   "berlin_cells_clear_in_both": 17454,
-   "berlin_cells_clear_only_north": 31967,
-   "berlin_cells_clear_only_south": 478,
+   "berlin_cells_clear_in_both": 17786,
+   "berlin_cells_clear_only_north": 31437,
+   "berlin_cells_clear_only_south": 491,
    "frame_length_km": 196.20747825908242,
    "centre_distance_km": 162.96617552252036,
    "along_track_overlap_km": 33.24130273656206,
-   "berlin_grid_share_in_both": 0.49032100406805756
+   "berlin_grid_share_in_both": 0.49162787328839586
   },
   {
    "day": "20180817",
@@ -922,24 +869,24 @@
     "LC08_L2SP_192024_20180817_02_T1"
    ],
    "temperature": {
-    "n": 53463,
-    "median_abs": 0.01996123679992934,
-    "p95_abs": 0.217727874000001,
-    "mean_signed": -0.014198521685429484
+    "n": 20633,
+    "median_abs": 0.0133056640625,
+    "p95_abs": 0.1108764648437498,
+    "mean_signed": -0.008977352096667808
    },
    "block_residual": {
-    "n": 50247,
-    "median_abs": 0.027424074270470555,
-    "p95_abs": 0.2082821586398608,
-    "mean_signed": -2.6415384608033655e-15
+    "n": 17662,
+    "median_abs": 0.01518857479095459,
+    "p95_abs": 0.1605711087584496,
+    "mean_signed": -4.1846767717679256e-10
    },
-   "berlin_cells_clear_in_both": 20275,
-   "berlin_cells_clear_only_north": 3393,
-   "berlin_cells_clear_only_south": 12296,
+   "berlin_cells_clear_in_both": 20633,
+   "berlin_cells_clear_only_north": 3500,
+   "berlin_cells_clear_only_south": 12119,
    "frame_length_km": 196.25441260588403,
    "centre_distance_km": 162.9147942016192,
    "along_track_overlap_km": 33.339618404264826,
-   "berlin_grid_share_in_both": 0.4139156333743382
+   "berlin_grid_share_in_both": 0.4128543112374809
   },
   {
    "day": "20180824",
@@ -961,7 +908,7 @@
    "frame_length_km": 196.2736813454856,
    "centre_distance_km": 162.9595220523228,
    "along_track_overlap_km": 33.31415929316281,
-   "berlin_grid_share_in_both": 0.4879851224931235
+   "berlin_grid_share_in_both": 0.4892979811533975
   },
   {
    "day": "20180902",
@@ -983,7 +930,7 @@
    "frame_length_km": 196.24414847273192,
    "centre_distance_km": 162.95802761277437,
    "along_track_overlap_km": 33.28612085995756,
-   "berlin_grid_share_in_both": 0.41446388317269856
+   "berlin_grid_share_in_both": 0.41340115526712756
   },
   {
    "day": "20180909",
@@ -994,24 +941,24 @@
     "LC08_L2SP_193024_20180909_02_T1"
    ],
    "temperature": {
-    "n": 84548,
-    "median_abs": 0.012680854199999203,
-    "p95_abs": 0.15136658844751294,
-    "mean_signed": -0.006114013944203556
+    "n": 49811,
+    "median_abs": 0.009490966796875,
+    "p95_abs": 0.1200408935546875,
+    "mean_signed": -0.0076804824188557745
    },
    "block_residual": {
-    "n": 83613,
-    "median_abs": 0.017864633664771645,
-    "p95_abs": 0.15747700179048224,
-    "mean_signed": 6.356499184918074e-16
+    "n": 48382,
+    "median_abs": 0.013026595115661621,
+    "p95_abs": 0.14431048482656478,
+    "mean_signed": 5.420619855756037e-11
    },
-   "berlin_cells_clear_in_both": 48936,
-   "berlin_cells_clear_only_north": 39793,
+   "berlin_cells_clear_in_both": 49811,
+   "berlin_cells_clear_only_north": 38589,
    "berlin_cells_clear_only_south": 87,
    "frame_length_km": 196.26476151492867,
    "centre_distance_km": 162.94095014168403,
    "along_track_overlap_km": 33.323811373244624,
-   "berlin_grid_share_in_both": 0.4887128659252767
+   "berlin_grid_share_in_both": 0.49002385857675035
   },
   {
    "day": "20180918",
@@ -1022,24 +969,24 @@
     "LC08_L2SP_192024_20180918_02_T1"
    ],
    "temperature": {
-    "n": 22811,
-    "median_abs": 0.020721746250046635,
-    "p95_abs": 0.30138818602497963,
-    "mean_signed": -0.056355034762987914
+    "n": 9196,
+    "median_abs": 0.010986328125,
+    "p95_abs": 0.28826141357421875,
+    "mean_signed": -0.04955090310792396
    },
    "block_residual": {
-    "n": 17180,
-    "median_abs": 0.035803764990816944,
-    "p95_abs": 0.23692137500211166,
-    "mean_signed": -3.010914503104499e-16
+    "n": 6089,
+    "median_abs": 0.024530678987503052,
+    "p95_abs": 0.26239784359931806,
+    "mean_signed": -1.566224927529447e-10
    },
-   "berlin_cells_clear_in_both": 8974,
-   "berlin_cells_clear_only_north": 17174,
-   "berlin_cells_clear_only_south": 1468,
+   "berlin_cells_clear_in_both": 9196,
+   "berlin_cells_clear_only_north": 17764,
+   "berlin_cells_clear_only_south": 1362,
    "frame_length_km": 196.23999067466102,
    "centre_distance_km": 162.90964592328876,
    "along_track_overlap_km": 33.33034475137224,
-   "berlin_grid_share_in_both": 0.4104582475520183
+   "berlin_grid_share_in_both": 0.40940579050701315
   },
   {
    "day": "20180925",
@@ -1050,24 +997,24 @@
     "LC08_L2SP_193024_20180925_02_T1"
    ],
    "temperature": {
-    "n": 3179,
-    "median_abs": 0.011185470450016055,
-    "p95_abs": 0.17967847535998072,
-    "mean_signed": -0.02348834528983895
+    "n": 2276,
+    "median_abs": 0.011962890625,
+    "p95_abs": 0.15479278564453125,
+    "mean_signed": -0.02158820985281195
    },
    "block_residual": {
-    "n": 683,
-    "median_abs": 0.03396955157040793,
-    "p95_abs": 0.30962870937814263,
-    "mean_signed": -8.655513267238702e-15
+    "n": 510,
+    "median_abs": 0.031098365783691406,
+    "p95_abs": 0.31404864937067006,
+    "mean_signed": -5.25923349314894e-09
    },
-   "berlin_cells_clear_in_both": 2249,
-   "berlin_cells_clear_only_north": 2589,
-   "berlin_cells_clear_only_south": 715,
+   "berlin_cells_clear_in_both": 2276,
+   "berlin_cells_clear_only_north": 2551,
+   "berlin_cells_clear_only_south": 734,
    "frame_length_km": 196.25044044581847,
    "centre_distance_km": 162.96165229277622,
    "along_track_overlap_km": 33.28878815304226,
-   "berlin_grid_share_in_both": 0.4868835340420043
+   "berlin_grid_share_in_both": 0.48819921728805044
   },
   {
    "day": "20190507",
@@ -1078,46 +1025,24 @@
     "LC08_L2SP_193024_20190507_02_T1"
    ],
    "temperature": {
-    "n": 12315,
-    "median_abs": 0.006340427099985391,
-    "p95_abs": 0.14936491048501904,
-    "mean_signed": -0.018558034145463875
+    "n": 8807,
+    "median_abs": 0.005401611328125,
+    "p95_abs": 0.11446228027343414,
+    "mean_signed": -0.015797228362160427
    },
    "block_residual": {
-    "n": 8638,
-    "median_abs": 0.009236031226549812,
-    "p95_abs": 0.1560631515420908,
-    "mean_signed": 1.954444941150727e-15
+    "n": 6235,
+    "median_abs": 0.006776094436645508,
+    "p95_abs": 0.13917235136032102,
+    "mean_signed": -3.2455136356190906e-09
    },
-   "berlin_cells_clear_in_both": 8740,
-   "berlin_cells_clear_only_north": 7146,
-   "berlin_cells_clear_only_south": 701,
+   "berlin_cells_clear_in_both": 8807,
+   "berlin_cells_clear_only_north": 7012,
+   "berlin_cells_clear_only_south": 734,
    "frame_length_km": 196.2307137809079,
    "centre_distance_km": 163.02435766100348,
    "along_track_overlap_km": 33.206356119904434,
-   "berlin_grid_share_in_both": 0.48323929563608825
-  },
-  {
-   "day": "20190516",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20190516_02_T2",
-    "LC08_L2SP_192024_20190516_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.2422120405459,
-   "centre_distance_km": 162.9053319920757,
-   "along_track_overlap_km": 33.33688004847019,
-   "berlin_grid_share_in_both": 0.4297439368282226
+   "berlin_grid_share_in_both": 0.4845643230831752
   },
   {
    "day": "20190523",
@@ -1128,24 +1053,24 @@
     "LC08_L2SP_193024_20190523_02_T1"
    ],
    "temperature": {
-    "n": 49165,
-    "median_abs": 0.006460057800040886,
-    "p95_abs": 0.12013314893999807,
-    "mean_signed": -0.01804776133311616
+    "n": 30991,
+    "median_abs": 0.00634765625,
+    "p95_abs": 0.0580902099609375,
+    "mean_signed": -0.011231623831124863
    },
    "block_residual": {
-    "n": 46759,
-    "median_abs": 0.013792907007086797,
-    "p95_abs": 0.12104374056372066,
-    "mean_signed": 2.7972520113500982e-15
+    "n": 29279,
+    "median_abs": 0.01027899980545044,
+    "p95_abs": 0.0821955382823944,
+    "mean_signed": 1.921745429456223e-09
    },
-   "berlin_cells_clear_in_both": 30335,
-   "berlin_cells_clear_only_north": 29518,
-   "berlin_cells_clear_only_south": 888,
+   "berlin_cells_clear_in_both": 30991,
+   "berlin_cells_clear_only_north": 28651,
+   "berlin_cells_clear_only_south": 912,
    "frame_length_km": 196.22086378136976,
    "centre_distance_km": 162.97022257177414,
    "along_track_overlap_km": 33.25064120959561,
-   "berlin_grid_share_in_both": 0.47806357436658986
+   "berlin_grid_share_in_both": 0.479401872893855
   },
   {
    "day": "20190601",
@@ -1156,21 +1081,21 @@
     "LC08_L2SP_192024_20190601_02_T1"
    ],
    "temperature": {
-    "n": 32,
-    "median_abs": 0.03364186185001472,
-    "p95_abs": 0.6742258076249783,
-    "mean_signed": -0.16767203923123652
+    "n": 30,
+    "median_abs": 0.0281219482421875,
+    "p95_abs": 0.6759445190429687,
+    "mean_signed": -0.1736846923828125
    },
    "block_residual": {
     "n": 0
    },
-   "berlin_cells_clear_in_both": 29,
-   "berlin_cells_clear_only_north": 180,
+   "berlin_cells_clear_in_both": 30,
+   "berlin_cells_clear_only_north": 187,
    "berlin_cells_clear_only_south": 13,
    "frame_length_km": 196.23194960315573,
    "centre_distance_km": 162.92828826907268,
    "along_track_overlap_km": 33.30366133408304,
-   "berlin_grid_share_in_both": 0.4364813952211045
+   "berlin_grid_share_in_both": 0.435362212156435
   },
   {
    "day": "20190608",
@@ -1192,7 +1117,7 @@
    "frame_length_km": 196.22532023549593,
    "centre_distance_km": 162.9797428025383,
    "along_track_overlap_km": 33.245577432957624,
-   "berlin_grid_share_in_both": 0.4764952008435048
+   "berlin_grid_share_in_both": 0.47783752084134196
   },
   {
    "day": "20190617",
@@ -1203,24 +1128,24 @@
     "LC08_L2SP_192024_20190617_02_T1"
    ],
    "temperature": {
-    "n": 62375,
-    "median_abs": 0.0072547474500197495,
-    "p95_abs": 0.2236419031050155,
-    "mean_signed": -0.0260045818680549
+    "n": 37301,
+    "median_abs": 0.006988525390625,
+    "p95_abs": 0.096893310546875,
+    "mean_signed": -0.015129428271496156
    },
    "block_residual": {
-    "n": 59165,
-    "median_abs": 0.018448933850947924,
-    "p95_abs": 0.18897002092802492,
-    "mean_signed": -1.8340925649502664e-15
+    "n": 35361,
+    "median_abs": 0.010521888732910156,
+    "p95_abs": 0.13593244552612305,
+    "mean_signed": 4.0285935698491926e-10
    },
-   "berlin_cells_clear_in_both": 36540,
-   "berlin_cells_clear_only_north": 546,
-   "berlin_cells_clear_only_south": 15133,
+   "berlin_cells_clear_in_both": 37301,
+   "berlin_cells_clear_only_north": 643,
+   "berlin_cells_clear_only_south": 14703,
    "frame_length_km": 196.19480397777167,
    "centre_distance_km": 163.00031720306058,
    "along_track_overlap_km": 33.19448677471108,
-   "berlin_grid_share_in_both": 0.43663293511580437
+   "berlin_grid_share_in_both": 0.4355133634873023
   },
   {
    "day": "20190624",
@@ -1231,24 +1156,24 @@
     "LC08_L2SP_193024_20190624_02_T1"
    ],
    "temperature": {
-    "n": 83245,
-    "median_abs": 0.005417561700028273,
-    "p95_abs": 0.19392990974999988,
-    "mean_signed": -0.02269711505532805
+    "n": 46021,
+    "median_abs": 0.005126953125,
+    "p95_abs": 0.14508056640625,
+    "mean_signed": -0.01773640845305336
    },
    "block_residual": {
-    "n": 82286,
-    "median_abs": 0.016232078177779385,
-    "p95_abs": 0.16441981629593272,
-    "mean_signed": 7.211983726354856e-16
+    "n": 44078,
+    "median_abs": 0.010034650564193726,
+    "p95_abs": 0.1392229169607163,
+    "mean_signed": 5.4090152495911425e-12
    },
-   "berlin_cells_clear_in_both": 45107,
-   "berlin_cells_clear_only_north": 43854,
+   "berlin_cells_clear_in_both": 46021,
+   "berlin_cells_clear_only_north": 42613,
    "berlin_cells_clear_only_south": 24,
    "frame_length_km": 196.22532332053595,
    "centre_distance_km": 162.9718947463267,
    "along_track_overlap_km": 33.25342857420922,
-   "berlin_grid_share_in_both": 0.4787339121427334
+   "berlin_grid_share_in_both": 0.48007049185518796
   },
   {
    "day": "20190703",
@@ -1259,16 +1184,10 @@
     "LC08_L2SP_192024_20190703_02_T1"
    ],
    "temperature": {
-    "n": 164,
-    "median_abs": 0.07587577147501179,
-    "p95_abs": 0.22583199941999793,
-    "mean_signed": -0.078844498998481
+    "n": 0
    },
    "block_residual": {
-    "n": 117,
-    "median_abs": 0.042970404537982176,
-    "p95_abs": 0.16302087075505367,
-    "mean_signed": 5.3442530552896424e-14
+    "n": 0
    },
    "berlin_cells_clear_in_both": 0,
    "berlin_cells_clear_only_north": 0,
@@ -1276,7 +1195,7 @@
    "frame_length_km": 196.2524519047127,
    "centre_distance_km": 162.94733753426019,
    "along_track_overlap_km": 33.30511437045253,
-   "berlin_grid_share_in_both": 0.4293583246583711
+   "berlin_grid_share_in_both": 0.4282574058771958
   },
   {
    "day": "20190710",
@@ -1287,46 +1206,24 @@
     "LC08_L2SP_193024_20190710_02_T1"
    ],
    "temperature": {
-    "n": 6613,
-    "median_abs": 0.012962840850036628,
-    "p95_abs": 0.265335765570012,
-    "mean_signed": -0.030768977089896486
+    "n": 1123,
+    "median_abs": 0.0081787109375,
+    "p95_abs": 0.09557189941406208,
+    "mean_signed": -0.014182032163081589
    },
    "block_residual": {
-    "n": 4584,
-    "median_abs": 0.02867702223966262,
-    "p95_abs": 0.2202990795449153,
-    "mean_signed": -3.707718638608551e-15
+    "n": 556,
+    "median_abs": 0.0156402587890625,
+    "p95_abs": 0.12008150666952133,
+    "mean_signed": 1.1577880876245672e-08
    },
-   "berlin_cells_clear_in_both": 1130,
+   "berlin_cells_clear_in_both": 1123,
    "berlin_cells_clear_only_north": 288,
    "berlin_cells_clear_only_south": 11,
    "frame_length_km": 196.2835515574906,
    "centre_distance_km": 162.98499834563486,
    "along_track_overlap_km": 33.29855321185573,
-   "berlin_grid_share_in_both": 0.48532660732856187
-  },
-  {
-   "day": "20190719",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20190719_02_T1",
-    "LC08_L2SP_192024_20190719_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.24610719987518,
-   "centre_distance_km": 162.91904139927883,
-   "along_track_overlap_km": 33.32706580059635,
-   "berlin_grid_share_in_both": 0.40739081511235514
+   "berlin_grid_share_in_both": 0.48664628269438603
   },
   {
    "day": "20190726",
@@ -1337,24 +1234,24 @@
     "LC08_L2SP_193024_20190726_02_T1"
    ],
    "temperature": {
-    "n": 85319,
-    "median_abs": 0.005127029999982824,
-    "p95_abs": 0.18447908444995278,
-    "mean_signed": -0.02358511368524181
+    "n": 48257,
+    "median_abs": 0.004913330078125,
+    "p95_abs": 0.14353637695312482,
+    "mean_signed": -0.01947797941312271
    },
    "block_residual": {
-    "n": 84531,
-    "median_abs": 0.016634392483524607,
-    "p95_abs": 0.1548581386027763,
-    "mean_signed": 3.46987544595201e-16
+    "n": 46627,
+    "median_abs": 0.0117340087890625,
+    "p95_abs": 0.1328749388456343,
+    "mean_signed": -6.442777977788694e-10
    },
-   "berlin_cells_clear_in_both": 47434,
-   "berlin_cells_clear_only_north": 39758,
+   "berlin_cells_clear_in_both": 48257,
+   "berlin_cells_clear_only_north": 38617,
    "berlin_cells_clear_only_south": 43,
    "frame_length_km": 196.25044233536488,
    "centre_distance_km": 162.98529668012822,
    "along_track_overlap_km": 33.26514565523667,
-   "berlin_grid_share_in_both": 0.48753976859754444
+   "berlin_grid_share_in_both": 0.4888537691908841
   },
   {
    "day": "20190804",
@@ -1365,24 +1262,24 @@
     "LC08_L2SP_192024_20190804_02_T1"
    ],
    "temperature": {
-    "n": 12850,
-    "median_abs": 0.0070112135249473795,
-    "p95_abs": 0.055809430560020676,
-    "mean_signed": -0.012598170304116073
+    "n": 12309,
+    "median_abs": 0.006988525390625,
+    "p95_abs": 0.03808593749999978,
+    "mean_signed": -0.008190073522644762
    },
    "block_residual": {
-    "n": 10172,
-    "median_abs": 0.009005200942482361,
-    "p95_abs": 0.09196854878190906,
-    "mean_signed": -3.101464556404684e-15
+    "n": 10006,
+    "median_abs": 0.008608996868133545,
+    "p95_abs": 0.0715874433517456,
+    "mean_signed": 3.8124098322711575e-10
    },
-   "berlin_cells_clear_in_both": 11775,
-   "berlin_cells_clear_only_north": 222,
-   "berlin_cells_clear_only_south": 9521,
+   "berlin_cells_clear_in_both": 12309,
+   "berlin_cells_clear_only_north": 300,
+   "berlin_cells_clear_only_south": 9132,
    "frame_length_km": 196.23999601523673,
    "centre_distance_km": 162.88877329587476,
    "along_track_overlap_km": 33.35122271936195,
-   "berlin_grid_share_in_both": 0.41566922488576585
+   "berlin_grid_share_in_both": 0.4146034063604177
   },
   {
    "day": "20190811",
@@ -1393,24 +1290,24 @@
     "LC08_L2SP_193024_20190811_02_T1"
    ],
    "temperature": {
-    "n": 4807,
-    "median_abs": 0.013407183449999138,
-    "p95_abs": 0.19921245966000353,
-    "mean_signed": -0.03171579300346419
+    "n": 2683,
+    "median_abs": 0.011993408203125,
+    "p95_abs": 0.21167297363281273,
+    "mean_signed": -0.03359519000200918
    },
    "block_residual": {
-    "n": 2264,
-    "median_abs": 0.018036935014805522,
-    "p95_abs": 0.17800068543651262,
-    "mean_signed": 4.0674177806761916e-15
+    "n": 1086,
+    "median_abs": 0.019607216119766235,
+    "p95_abs": 0.20600846409797668,
+    "mean_signed": 8.507108351096804e-10
    },
-   "berlin_cells_clear_in_both": 2597,
-   "berlin_cells_clear_only_north": 3234,
-   "berlin_cells_clear_only_south": 203,
+   "berlin_cells_clear_in_both": 2683,
+   "berlin_cells_clear_only_north": 3106,
+   "berlin_cells_clear_only_south": 219,
    "frame_length_km": 196.23611901715725,
    "centre_distance_km": 162.96773660402553,
    "along_track_overlap_km": 33.26838241313171,
-   "berlin_grid_share_in_both": 0.4853867893331208
+   "berlin_grid_share_in_both": 0.4867063103861128
   },
   {
    "day": "20190820",
@@ -1421,21 +1318,21 @@
     "LC08_L2SP_192024_20190820_02_T1"
    ],
    "temperature": {
-    "n": 13,
-    "median_abs": 0.0045801467999808665,
-    "p95_abs": 0.8347027011300264,
-    "mean_signed": -0.13397060852308693
+    "n": 9,
+    "median_abs": 0.003936767578125,
+    "p95_abs": 0.9185913085937498,
+    "mean_signed": -0.1946648491753472
    },
    "block_residual": {
     "n": 0
    },
    "berlin_cells_clear_in_both": 9,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 675,
+   "berlin_cells_clear_only_south": 832,
    "frame_length_km": 196.26881817033933,
    "centre_distance_km": 162.8952440317937,
    "along_track_overlap_km": 33.373574138545635,
-   "berlin_grid_share_in_both": 0.42113670893682537
+   "berlin_grid_share_in_both": 0.42005687122160273
   },
   {
    "day": "20190827",
@@ -1446,24 +1343,24 @@
     "LC08_L2SP_193024_20190827_02_T1"
    ],
    "temperature": {
-    "n": 56790,
-    "median_abs": 0.011330736300010358,
-    "p95_abs": 0.16570048256998546,
-    "mean_signed": -0.008583811874198079
+    "n": 30932,
+    "median_abs": 0.008575439453125,
+    "p95_abs": 0.1214675903320308,
+    "mean_signed": -0.007479569126683128
    },
    "block_residual": {
-    "n": 51667,
-    "median_abs": 0.017469756571472317,
-    "p95_abs": 0.16118758531348473,
-    "mean_signed": 7.052205757984388e-16
+    "n": 26648,
+    "median_abs": 0.011954814195632935,
+    "p95_abs": 0.1435344338417053,
+    "mean_signed": 7.873324214813238e-10
    },
-   "berlin_cells_clear_in_both": 30495,
-   "berlin_cells_clear_only_north": 16358,
-   "berlin_cells_clear_only_south": 12519,
+   "berlin_cells_clear_in_both": 30932,
+   "berlin_cells_clear_only_north": 15742,
+   "berlin_cells_clear_only_south": 12749,
    "frame_length_km": 196.27908223036303,
    "centre_distance_km": 162.95693212480185,
    "along_track_overlap_km": 33.322150105561185,
-   "berlin_grid_share_in_both": 0.4868081342749379
+   "berlin_grid_share_in_both": 0.4881240108537201
   },
   {
    "day": "20190905",
@@ -1474,24 +1371,24 @@
     "LC08_L2SP_192024_20190905_02_T1"
    ],
    "temperature": {
-    "n": 17100,
-    "median_abs": 0.018948648375015864,
-    "p95_abs": 0.18617228610750372,
-    "mean_signed": -0.007589668863607271
+    "n": 7742,
+    "median_abs": 0.014434814453125,
+    "p95_abs": 0.14307098388671854,
+    "mean_signed": -0.006457810437639257
    },
    "block_residual": {
-    "n": 11245,
-    "median_abs": 0.022506892645537846,
-    "p95_abs": 0.19581647689424236,
-    "mean_signed": -2.1534278732507084e-15
+    "n": 4590,
+    "median_abs": 0.018568847328424454,
+    "p95_abs": 0.18518729209899956,
+    "mean_signed": -2.882839078566235e-09
    },
-   "berlin_cells_clear_in_both": 7366,
-   "berlin_cells_clear_only_north": 779,
-   "berlin_cells_clear_only_south": 4420,
+   "berlin_cells_clear_in_both": 7742,
+   "berlin_cells_clear_only_north": 938,
+   "berlin_cells_clear_only_south": 4310,
    "frame_length_km": 196.2646709049875,
    "centre_distance_km": 162.9353499294574,
    "along_track_overlap_km": 33.32932097553008,
-   "berlin_grid_share_in_both": 0.41659541666420974
+   "berlin_grid_share_in_both": 0.4155272232881477
   },
   {
    "day": "20190912",
@@ -1502,24 +1399,24 @@
     "LC08_L2SP_193024_20190912_02_T1"
    ],
    "temperature": {
-    "n": 548,
-    "median_abs": 0.004768137899986868,
-    "p95_abs": 0.10871867115006065,
-    "mean_signed": -0.015477050287773925
+    "n": 395,
+    "median_abs": 0.005279541015625,
+    "p95_abs": 0.1097869873046872,
+    "mean_signed": -0.01564547381823576
    },
    "block_residual": {
-    "n": 327,
-    "median_abs": 0.010023188285515516,
-    "p95_abs": 0.05378349218493097,
-    "mean_signed": -2.3641299587369693e-14
+    "n": 238,
+    "median_abs": 0.008798226714134216,
+    "p95_abs": 0.04437529444694508,
+    "mean_signed": 8.13929013077086e-09
    },
    "berlin_cells_clear_in_both": 395,
-   "berlin_cells_clear_only_north": 1286,
-   "berlin_cells_clear_only_south": 348,
+   "berlin_cells_clear_only_north": 1280,
+   "berlin_cells_clear_only_south": 347,
    "frame_length_km": 196.2173397155553,
    "centre_distance_km": 162.98953214458882,
    "along_track_overlap_km": 33.22780757096648,
-   "berlin_grid_share_in_both": 0.484692634777992
+   "berlin_grid_share_in_both": 0.48601393571445867
   },
   {
    "day": "20190921",
@@ -1530,24 +1427,24 @@
     "LC08_L2SP_192024_20190921_02_T1"
    ],
    "temperature": {
-    "n": 74280,
-    "median_abs": 0.005263750799997524,
-    "p95_abs": 0.18863326050742735,
-    "mean_signed": -0.024289602549995758
+    "n": 38989,
+    "median_abs": 0.004425048828125,
+    "p95_abs": 0.09113159179687491,
+    "mean_signed": -0.015734765127814496
    },
    "block_residual": {
-    "n": 73250,
-    "median_abs": 0.016708178990285205,
-    "p95_abs": 0.16229984320174548,
-    "mean_signed": -3.686092008038745e-16
+    "n": 37116,
+    "median_abs": 0.008345924317836761,
+    "p95_abs": 0.12396121025085449,
+    "mean_signed": -3.211803219216325e-12
    },
-   "berlin_cells_clear_in_both": 38091,
-   "berlin_cells_clear_only_north": 1530,
-   "berlin_cells_clear_only_south": 17910,
+   "berlin_cells_clear_in_both": 38989,
+   "berlin_cells_clear_only_north": 1580,
+   "berlin_cells_clear_only_south": 17371,
    "frame_length_km": 196.239997859444,
    "centre_distance_km": 162.93529530156238,
    "along_track_overlap_km": 33.304702557881626,
-   "berlin_grid_share_in_both": 0.43229334409805353
+   "berlin_grid_share_in_both": 0.43118489962600726
   },
   {
    "day": "20190928",
@@ -1558,24 +1455,24 @@
     "LC08_L2SP_193024_20190928_02_T1"
    ],
    "temperature": {
-    "n": 21425,
-    "median_abs": 0.008784311399949729,
-    "p95_abs": 0.1052425448100166,
-    "mean_signed": 0.007153829776885435
+    "n": 13261,
+    "median_abs": 0.0057373046875,
+    "p95_abs": 0.096343994140625,
+    "mean_signed": 0.0037752989595017817
    },
    "block_residual": {
-    "n": 18157,
-    "median_abs": 0.013456488388385424,
-    "p95_abs": 0.1143102086197019,
-    "mean_signed": 7.228697149837842e-15
+    "n": 11193,
+    "median_abs": 0.009830936789512634,
+    "p95_abs": 0.1122914671897888,
+    "mean_signed": -1.5442996881276372e-10
    },
-   "berlin_cells_clear_in_both": 12887,
-   "berlin_cells_clear_only_north": 15390,
-   "berlin_cells_clear_only_south": 359,
+   "berlin_cells_clear_in_both": 13261,
+   "berlin_cells_clear_only_north": 14932,
+   "berlin_cells_clear_only_south": 372,
    "frame_length_km": 196.240575302409,
    "centre_distance_km": 162.96800917348017,
    "along_track_overlap_km": 33.27256612892882,
-   "berlin_grid_share_in_both": 0.47811597146512824
+   "berlin_grid_share_in_both": 0.4794541356408587
   },
   {
    "day": "20200502",
@@ -1586,24 +1483,24 @@
     "LC08_L2SP_192024_20200502_02_T1"
    ],
    "temperature": {
-    "n": 3818,
-    "median_abs": 0.012074155650026341,
-    "p95_abs": 0.36818612363254277,
-    "mean_signed": -0.052827695513011044
+    "n": 648,
+    "median_abs": 0.0182037353515625,
+    "p95_abs": 0.41621398925781244,
+    "mean_signed": -0.06096517303843557
    },
    "block_residual": {
-    "n": 2658,
-    "median_abs": 0.04915639285874818,
-    "p95_abs": 0.30308720360614305,
-    "mean_signed": 3.250639453289247e-15
+    "n": 376,
+    "median_abs": 0.02465343475341797,
+    "p95_abs": 0.27695049345493317,
+    "mean_signed": -2.037020507827947e-08
    },
-   "berlin_cells_clear_in_both": 650,
+   "berlin_cells_clear_in_both": 648,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 190,
+   "berlin_cells_clear_only_south": 189,
    "frame_length_km": 196.21727455678442,
    "centre_distance_km": 162.9095863031539,
    "along_track_overlap_km": 33.30768825363054,
-   "berlin_grid_share_in_both": 0.5080157389157139
+   "berlin_grid_share_in_both": 0.5067131344569556
   },
   {
    "day": "20200509",
@@ -1614,24 +1511,24 @@
     "LC08_L2SP_193024_20200509_02_T1"
    ],
    "temperature": {
-    "n": 84416,
-    "median_abs": 0.007904171249947467,
-    "p95_abs": 0.18812782079999124,
-    "mean_signed": -0.027207996075806998
+    "n": 47712,
+    "median_abs": 0.007781982421875,
+    "p95_abs": 0.14167633056640616,
+    "mean_signed": -0.02179391171450906
    },
    "block_residual": {
-    "n": 83557,
-    "median_abs": 0.018917288041507163,
-    "p95_abs": 0.15650664110372642,
-    "mean_signed": -2.871525677219989e-15
+    "n": 46208,
+    "median_abs": 0.014590859413146973,
+    "p95_abs": 0.12937167882919315,
+    "mean_signed": 3.7149708309591745e-10
    },
-   "berlin_cells_clear_in_both": 46828,
-   "berlin_cells_clear_only_north": 41188,
-   "berlin_cells_clear_only_south": 285,
+   "berlin_cells_clear_in_both": 47712,
+   "berlin_cells_clear_only_north": 39981,
+   "berlin_cells_clear_only_south": 299,
    "frame_length_km": 196.2441023766636,
    "centre_distance_km": 162.94525865831253,
    "along_track_overlap_km": 33.298843718351065,
-   "berlin_grid_share_in_both": 0.4785578034199046
+   "berlin_grid_share_in_both": 0.47989483469318694
   },
   {
    "day": "20200518",
@@ -1653,29 +1550,7 @@
    "frame_length_km": 196.2524615573096,
    "centre_distance_km": 162.93105517844245,
    "along_track_overlap_km": 33.32140637886716,
-   "berlin_grid_share_in_both": 0.4234083837557615
-  },
-  {
-   "day": "20200525",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20200525_02_T2",
-    "LC08_L2SP_193024_20200525_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.22180160261317,
-   "centre_distance_km": 162.96464199614317,
-   "along_track_overlap_km": 33.25715960647,
-   "berlin_grid_share_in_both": 0.485842104334274
+   "berlin_grid_share_in_both": 0.4223227212333108
   },
   {
    "day": "20200603",
@@ -1686,24 +1561,24 @@
     "LC08_L2SP_192024_20200603_02_T1"
    ],
    "temperature": {
-    "n": 73563,
-    "median_abs": 0.00836560394998287,
-    "p95_abs": 0.2420376867449988,
-    "mean_signed": -0.030751258017540018
+    "n": 37967,
+    "median_abs": 0.007598876953125,
+    "p95_abs": 0.10142211914062482,
+    "mean_signed": -0.01744737775079551
    },
    "block_residual": {
-    "n": 72942,
-    "median_abs": 0.02264874047548915,
-    "p95_abs": 0.1998511722398092,
-    "mean_signed": 8.494327898642858e-16
+    "n": 36604,
+    "median_abs": 0.012359142303466797,
+    "p95_abs": 0.13690451383590688,
+    "mean_signed": 1.3873663329277974e-09
    },
-   "berlin_cells_clear_in_both": 36995,
+   "berlin_cells_clear_in_both": 37967,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 18393,
+   "berlin_cells_clear_only_south": 17834,
    "frame_length_km": 196.24830645678193,
    "centre_distance_km": 162.91796228292165,
    "along_track_overlap_km": 33.33034417386027,
-   "berlin_grid_share_in_both": 0.41348731671428574
+   "berlin_grid_share_in_both": 0.41242709282527473
   },
   {
    "day": "20200610",
@@ -1714,46 +1589,24 @@
     "LC08_L2SP_193024_20200610_02_T1"
    ],
    "temperature": {
-    "n": 10792,
-    "median_abs": 0.01131364619999431,
-    "p95_abs": 0.1838617045875049,
-    "mean_signed": -0.018988628472262202
+    "n": 7541,
+    "median_abs": 0.00897216796875,
+    "p95_abs": 0.16851806640625,
+    "mean_signed": -0.017904931394574244
    },
    "block_residual": {
-    "n": 9582,
-    "median_abs": 0.018120462128962345,
-    "p95_abs": 0.14896710148445022,
-    "mean_signed": 4.508557538532049e-15
+    "n": 6503,
+    "median_abs": 0.013800978660583496,
+    "p95_abs": 0.12993476390838618,
+    "mean_signed": -1.64982871808661e-09
    },
-   "berlin_cells_clear_in_both": 7344,
-   "berlin_cells_clear_only_north": 13556,
-   "berlin_cells_clear_only_south": 752,
+   "berlin_cells_clear_in_both": 7541,
+   "berlin_cells_clear_only_north": 13428,
+   "berlin_cells_clear_only_south": 836,
    "frame_length_km": 196.24504201085446,
    "centre_distance_km": 162.99736915486486,
    "along_track_overlap_km": 33.2476728559896,
-   "berlin_grid_share_in_both": 0.4836158997758955
-  },
-  {
-   "day": "20200619",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20200619_02_T2",
-    "LC08_L2SP_192024_20200619_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.25662101747096,
-   "centre_distance_km": 162.96156853992946,
-   "along_track_overlap_km": 33.295052477541496,
-   "berlin_grid_share_in_both": 0.42413185442643636
+   "berlin_grid_share_in_both": 0.4849399615713419
   },
   {
    "day": "20200626",
@@ -1764,24 +1617,24 @@
     "LC08_L2SP_193024_20200626_02_T1"
    ],
    "temperature": {
-    "n": 32000,
-    "median_abs": 0.016073239050029997,
-    "p95_abs": 0.20073433306499722,
-    "mean_signed": -0.036077726480530474
+    "n": 17715,
+    "median_abs": 0.0155029296875,
+    "p95_abs": 0.15058288574218748,
+    "mean_signed": -0.030594937558433885
    },
    "block_residual": {
-    "n": 25189,
-    "median_abs": 0.0214559632385658,
-    "p95_abs": 0.1705460446133201,
-    "mean_signed": -3.0532830091973976e-15
+    "n": 13696,
+    "median_abs": 0.016380131244659424,
+    "p95_abs": 0.13986021280288696,
+    "mean_signed": 4.351974780547607e-09
    },
-   "berlin_cells_clear_in_both": 17460,
-   "berlin_cells_clear_only_north": 11011,
-   "berlin_cells_clear_only_south": 2620,
+   "berlin_cells_clear_in_both": 17715,
+   "berlin_cells_clear_only_north": 10651,
+   "berlin_cells_clear_only_south": 2761,
    "frame_length_km": 196.22085267461696,
    "centre_distance_km": 162.95941155088747,
    "along_track_overlap_km": 33.26144112372951,
-   "berlin_grid_share_in_both": 0.4818043950193138
+   "berlin_grid_share_in_both": 0.48313310169875145
   },
   {
    "day": "20200705",
@@ -1803,7 +1656,7 @@
    "frame_length_km": 196.26687385762295,
    "centre_distance_km": 162.93752159938427,
    "along_track_overlap_km": 33.32935225823871,
-   "berlin_grid_share_in_both": 0.4239006926008701
+   "berlin_grid_share_in_both": 0.42281376774804735
   },
   {
    "day": "20200712",
@@ -1814,24 +1667,24 @@
     "LC08_L2SP_193024_20200712_02_T1"
    ],
    "temperature": {
-    "n": 9865,
-    "median_abs": 0.015748527149980873,
-    "p95_abs": 0.2238239126700245,
-    "mean_signed": -0.04089679963785278
+    "n": 6236,
+    "median_abs": 0.0114898681640625,
+    "p95_abs": 0.17293548583984375,
+    "mean_signed": -0.028656020540698664
    },
    "block_residual": {
-    "n": 6252,
-    "median_abs": 0.020557549385330276,
-    "p95_abs": 0.1670109967791516,
-    "mean_signed": 1.9729721517586914e-15
+    "n": 3990,
+    "median_abs": 0.013287127017974854,
+    "p95_abs": 0.13881925940513606,
+    "mean_signed": 2.2706532210037267e-09
    },
-   "berlin_cells_clear_in_both": 6241,
-   "berlin_cells_clear_only_north": 7754,
-   "berlin_cells_clear_only_south": 464,
+   "berlin_cells_clear_in_both": 6236,
+   "berlin_cells_clear_only_north": 7698,
+   "berlin_cells_clear_only_south": 494,
    "frame_length_km": 196.26828473052987,
    "centre_distance_km": 162.9846232279392,
    "along_track_overlap_km": 33.28366150259067,
-   "berlin_grid_share_in_both": 0.4823842626286833
+   "berlin_grid_share_in_both": 0.4837114824680969
   },
   {
    "day": "20200721",
@@ -1842,24 +1695,24 @@
     "LC08_L2SP_192024_20200721_02_T1"
    ],
    "temperature": {
-    "n": 46761,
-    "median_abs": 0.011988705149917678,
-    "p95_abs": 0.1961687128500671,
-    "mean_signed": -0.02260708793691419
+    "n": 27107,
+    "median_abs": 0.011627197265625,
+    "p95_abs": 0.094024658203125,
+    "mean_signed": -0.015294910968064637
    },
    "block_residual": {
-    "n": 41962,
-    "median_abs": 0.021681353584682483,
-    "p95_abs": 0.16471009950797347,
-    "mean_signed": 8.750976737067341e-16
+    "n": 23972,
+    "median_abs": 0.015228271484375,
+    "p95_abs": 0.1371182560920716,
+    "mean_signed": -1.3227795525594388e-09
    },
-   "berlin_cells_clear_in_both": 26483,
-   "berlin_cells_clear_only_north": 1157,
-   "berlin_cells_clear_only_south": 13022,
+   "berlin_cells_clear_in_both": 27107,
+   "berlin_cells_clear_only_north": 1245,
+   "berlin_cells_clear_only_south": 12784,
    "frame_length_km": 196.2297390358327,
    "centre_distance_km": 162.95465270453963,
    "along_track_overlap_km": 33.275086331293075,
-   "berlin_grid_share_in_both": 0.4196844359197519
+   "berlin_grid_share_in_both": 0.4186083219814961
   },
   {
    "day": "20200728",
@@ -1870,24 +1723,24 @@
     "LC08_L2SP_193024_20200728_02_T1"
    ],
    "temperature": {
-    "n": 4228,
-    "median_abs": 0.03305652592501929,
-    "p95_abs": 0.20214383906251768,
-    "mean_signed": 0.0003447446662240904
+    "n": 473,
+    "median_abs": 0.018310546875,
+    "p95_abs": 0.09188842773437499,
+    "mean_signed": 0.008009670652748414
    },
    "block_residual": {
-    "n": 2701,
-    "median_abs": 0.028118097385629426,
-    "p95_abs": 0.19454821666988664,
-    "mean_signed": -5.029832324225515e-15
+    "n": 80,
+    "median_abs": 0.009423792362213135,
+    "p95_abs": 0.02325906455516815,
+    "mean_signed": -3.278255533700758e-08
    },
-   "berlin_cells_clear_in_both": 466,
-   "berlin_cells_clear_only_north": 3080,
-   "berlin_cells_clear_only_south": 162,
+   "berlin_cells_clear_in_both": 473,
+   "berlin_cells_clear_only_north": 3060,
+   "berlin_cells_clear_only_south": 164,
    "frame_length_km": 196.26476515253353,
    "centre_distance_km": 162.99668171408283,
    "along_track_overlap_km": 33.2680834384507,
-   "berlin_grid_share_in_both": 0.485893373856139
+   "berlin_grid_share_in_both": 0.48721159597445657
   },
   {
    "day": "20200806",
@@ -1898,24 +1751,24 @@
     "LC08_L2SP_192024_20200806_02_T1"
    ],
    "temperature": {
-    "n": 72357,
-    "median_abs": 0.0140566072499837,
-    "p95_abs": 0.25021615409999626,
-    "mean_signed": -0.03915218726294214
+    "n": 36913,
+    "median_abs": 0.010406494140625,
+    "p95_abs": 0.1343994140625,
+    "mean_signed": -0.02463571983897314
    },
    "block_residual": {
-    "n": 71614,
-    "median_abs": 0.025036569247504303,
-    "p95_abs": 0.20175138111601068,
-    "mean_signed": 2.3415545234086025e-16
+    "n": 35540,
+    "median_abs": 0.012370705604553223,
+    "p95_abs": 0.15520694032311433,
+    "mean_signed": 1.1605630900746178e-09
    },
-   "berlin_cells_clear_in_both": 35940,
+   "berlin_cells_clear_in_both": 36913,
    "berlin_cells_clear_only_north": 69,
-   "berlin_cells_clear_only_south": 18562,
+   "berlin_cells_clear_only_south": 18014,
    "frame_length_km": 196.23584079001424,
    "centre_distance_km": 162.89999248494595,
    "along_track_overlap_km": 33.335848305068296,
-   "berlin_grid_share_in_both": 0.4091374615823079
+   "berlin_grid_share_in_both": 0.4080883911679943
   },
   {
    "day": "20200813",
@@ -1926,46 +1779,24 @@
     "LC08_L2SP_193024_20200813_02_T1"
    ],
    "temperature": {
-    "n": 555,
-    "median_abs": 0.04313541239997676,
-    "p95_abs": 0.09936611392510022,
-    "mean_signed": 0.014245999430270965
+    "n": 208,
+    "median_abs": 0.0403594970703125,
+    "p95_abs": 0.13636322021484368,
+    "mean_signed": 0.0053536341740534855
    },
    "block_residual": {
-    "n": 155,
-    "median_abs": 0.03338041618559373,
-    "p95_abs": 0.10648670408997406,
-    "mean_signed": -1.6869659790949474e-14
+    "n": 51,
+    "median_abs": 0.02693629264831543,
+    "p95_abs": 0.0718841552734375,
+    "mean_signed": 1.2359198819922312e-07
    },
-   "berlin_cells_clear_in_both": 197,
-   "berlin_cells_clear_only_north": 4272,
+   "berlin_cells_clear_in_both": 208,
+   "berlin_cells_clear_only_north": 4255,
    "berlin_cells_clear_only_south": 536,
    "frame_length_km": 196.236113883798,
    "centre_distance_km": 162.96675945645933,
    "along_track_overlap_km": 33.2693544273387,
-   "berlin_grid_share_in_both": 0.4918097204801202
-  },
-  {
-   "day": "20200822",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20200822_02_T1",
-    "LC08_L2SP_192024_20200822_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.23998690072818,
-   "centre_distance_km": 162.90457836792385,
-   "along_track_overlap_km": 33.335408532804344,
-   "berlin_grid_share_in_both": 0.4147611123651009
+   "berlin_grid_share_in_both": 0.4931127724788891
   },
   {
    "day": "20200829",
@@ -1976,24 +1807,24 @@
     "LC08_L2SP_193024_20200829_02_T1"
    ],
    "temperature": {
-    "n": 21241,
-    "median_abs": 0.012262146750003922,
-    "p95_abs": 0.19670705099997576,
-    "mean_signed": -0.02303613785546933
+    "n": 15351,
+    "median_abs": 0.011383056640625,
+    "p95_abs": 0.2190704345703125,
+    "mean_signed": -0.02539113591248636
    },
    "block_residual": {
-    "n": 18040,
-    "median_abs": 0.02134946525998771,
-    "p95_abs": 0.17627520411627384,
-    "mean_signed": -3.992273375645441e-15
+    "n": 13358,
+    "median_abs": 0.020610451698303223,
+    "p95_abs": 0.19192840754985807,
+    "mean_signed": -1.1601443139497292e-09
    },
-   "berlin_cells_clear_in_both": 15196,
-   "berlin_cells_clear_only_north": 6686,
-   "berlin_cells_clear_only_south": 2696,
+   "berlin_cells_clear_in_both": 15351,
+   "berlin_cells_clear_only_north": 6456,
+   "berlin_cells_clear_only_south": 2694,
    "frame_length_km": 196.2361256333031,
    "centre_distance_km": 162.98152894185102,
    "along_track_overlap_km": 33.25459669145205,
-   "berlin_grid_share_in_both": 0.4839031615796808
+   "berlin_grid_share_in_both": 0.48522648680639957
   },
   {
    "day": "20200907",
@@ -2004,24 +1835,24 @@
     "LC08_L2SP_192024_20200907_02_T1"
    ],
    "temperature": {
-    "n": 10488,
-    "median_abs": 0.01053604664997465,
-    "p95_abs": 0.21014499663002342,
-    "mean_signed": -0.03913697303576264
+    "n": 5268,
+    "median_abs": 0.0071258544921875,
+    "p95_abs": 0.1047439575195312,
+    "mean_signed": -0.018527072220022422
    },
    "block_residual": {
-    "n": 8135,
-    "median_abs": 0.020672705093431887,
-    "p95_abs": 0.15216124288012275,
-    "mean_signed": -5.7367482341393215e-15
+    "n": 3906,
+    "median_abs": 0.009798884391784668,
+    "p95_abs": 0.08026741445064545,
+    "mean_signed": 2.624679806828567e-09
    },
-   "berlin_cells_clear_in_both": 4975,
-   "berlin_cells_clear_only_north": 1576,
-   "berlin_cells_clear_only_south": 3035,
+   "berlin_cells_clear_in_both": 5268,
+   "berlin_cells_clear_only_north": 1868,
+   "berlin_cells_clear_only_south": 2948,
    "frame_length_km": 196.2255867076153,
    "centre_distance_km": 162.94489405851834,
    "along_track_overlap_km": 33.28069264909695,
-   "berlin_grid_share_in_both": 0.43033797611603164
+   "berlin_grid_share_in_both": 0.42923454540804185
   },
   {
    "day": "20200914",
@@ -2032,24 +1863,24 @@
     "LC08_L2SP_193024_20200914_02_T1"
    ],
    "temperature": {
-    "n": 76648,
-    "median_abs": 0.003178758599972298,
-    "p95_abs": 0.17926062241497495,
-    "mean_signed": -0.022612336162236922
+    "n": 41570,
+    "median_abs": 0.002960205078125,
+    "p95_abs": 0.13963470458984362,
+    "mean_signed": -0.018121196204491295
    },
    "block_residual": {
-    "n": 74398,
-    "median_abs": 0.015075561737177168,
-    "p95_abs": 0.15112018184480816,
-    "mean_signed": 1.0406292707925013e-15
+    "n": 38742,
+    "median_abs": 0.00792577862739563,
+    "p95_abs": 0.12822805643081656,
+    "mean_signed": 1.1446454895036595e-09
    },
-   "berlin_cells_clear_in_both": 40867,
-   "berlin_cells_clear_only_north": 39408,
-   "berlin_cells_clear_only_south": 681,
+   "berlin_cells_clear_in_both": 41570,
+   "berlin_cells_clear_only_north": 38426,
+   "berlin_cells_clear_only_south": 699,
    "frame_length_km": 196.2119343385161,
    "centre_distance_km": 162.95812677312037,
    "along_track_overlap_km": 33.25380756539572,
-   "berlin_grid_share_in_both": 0.4784412593882205
+   "berlin_grid_share_in_both": 0.47977858949235325
   },
   {
    "day": "20200923",
@@ -2060,24 +1891,24 @@
     "LC08_L2SP_192024_20200923_02_T1"
    ],
    "temperature": {
-    "n": 49557,
-    "median_abs": 0.008092162350010312,
-    "p95_abs": 0.22839209639997748,
-    "mean_signed": -0.029346867206190085
+    "n": 16857,
+    "median_abs": 0.0069580078125,
+    "p95_abs": 0.14474487304687483,
+    "mean_signed": -0.020669617035949456
    },
    "block_residual": {
-    "n": 47501,
-    "median_abs": 0.024533693054934247,
-    "p95_abs": 0.18839698987494558,
-    "mean_signed": -1.520978197766089e-15
+    "n": 14667,
+    "median_abs": 0.014251708984375,
+    "p95_abs": 0.15061783790588368,
+    "mean_signed": 6.258345508491914e-10
    },
-   "berlin_cells_clear_in_both": 16319,
-   "berlin_cells_clear_only_north": 1448,
-   "berlin_cells_clear_only_south": 12317,
+   "berlin_cells_clear_in_both": 16857,
+   "berlin_cells_clear_only_north": 1591,
+   "berlin_cells_clear_only_south": 12052,
    "frame_length_km": 196.2111702448665,
    "centre_distance_km": 162.90116079061687,
    "along_track_overlap_km": 33.31000945424964,
-   "berlin_grid_share_in_both": 0.4416852555759603
+   "berlin_grid_share_in_both": 0.44055272927961164
   },
   {
    "day": "20200930",
@@ -2088,24 +1919,24 @@
     "LC08_L2SP_193024_20200930_02_T1"
    ],
    "temperature": {
-    "n": 71485,
-    "median_abs": 0.008177612849920024,
-    "p95_abs": 0.17920507958999693,
-    "mean_signed": -0.025117984292565943
+    "n": 39585,
+    "median_abs": 0.0079345703125,
+    "p95_abs": 0.1321533203124996,
+    "mean_signed": -0.020318802417612022
    },
    "block_residual": {
-    "n": 70336,
-    "median_abs": 0.018949801956722467,
-    "p95_abs": 0.14650436954697454,
-    "mean_signed": -6.869441826616074e-17
+    "n": 37989,
+    "median_abs": 0.013968616724014282,
+    "p95_abs": 0.12098455131053924,
+    "mean_signed": -8.158786979350907e-10
    },
-   "berlin_cells_clear_in_both": 38912,
-   "berlin_cells_clear_only_north": 39475,
-   "berlin_cells_clear_only_south": 601,
+   "berlin_cells_clear_in_both": 39585,
+   "berlin_cells_clear_only_north": 38524,
+   "berlin_cells_clear_only_south": 612,
    "frame_length_km": 196.21639425901418,
    "centre_distance_km": 162.9645414277207,
    "along_track_overlap_km": 33.251852831293476,
-   "berlin_grid_share_in_both": 0.4761554805002868
+   "berlin_grid_share_in_both": 0.47749867157592707
   },
   {
    "day": "20210505",
@@ -2116,46 +1947,24 @@
     "LC08_L2SP_192024_20210505_02_T1"
    ],
    "temperature": {
-    "n": 18587,
-    "median_abs": 0.0038538175499525096,
-    "p95_abs": 0.2235726881999598,
-    "mean_signed": -0.029252338349858978
+    "n": 9721,
+    "median_abs": 0.00335693359375,
+    "p95_abs": 0.190093994140625,
+    "mean_signed": -0.026008206475309575
    },
    "block_residual": {
-    "n": 16337,
-    "median_abs": 0.014679712296015168,
-    "p95_abs": 0.18847592384566947,
-    "mean_signed": -5.25393661503459e-16
+    "n": 8420,
+    "median_abs": 0.011706322431564331,
+    "p95_abs": 0.185653755068779,
+    "mean_signed": 3.29170535273704e-09
    },
-   "berlin_cells_clear_in_both": 9459,
-   "berlin_cells_clear_only_north": 438,
-   "berlin_cells_clear_only_south": 5596,
+   "berlin_cells_clear_in_both": 9721,
+   "berlin_cells_clear_only_north": 440,
+   "berlin_cells_clear_only_south": 5301,
    "frame_length_km": 196.2316928808158,
    "centre_distance_km": 162.88460133825856,
    "along_track_overlap_km": 33.34709154255726,
-   "berlin_grid_share_in_both": 0.5008057803316807
-  },
-  {
-   "day": "20210512",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20210512_02_T2",
-    "LC08_L2SP_193024_20210512_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.21546285822987,
-   "centre_distance_km": 162.9419599472885,
-   "along_track_overlap_km": 33.273502910941374,
-   "berlin_grid_share_in_both": 0.4757340239669654
+   "berlin_grid_share_in_both": 0.4995216629462148
   },
   {
    "day": "20210521",
@@ -2166,24 +1975,24 @@
     "LC08_L2SP_192024_20210521_02_T1"
    ],
    "temperature": {
-    "n": 6602,
-    "median_abs": 0.011851984349988243,
-    "p95_abs": 0.32465806618496335,
-    "mean_signed": -0.041922324693504376
+    "n": 2660,
+    "median_abs": 0.008514404296875,
+    "p95_abs": 0.19571380615234374,
+    "mean_signed": -0.02400732972568139
    },
    "block_residual": {
-    "n": 4320,
-    "median_abs": 0.0417542529625905,
-    "p95_abs": 0.2809973699559664,
-    "mean_signed": -2.157944604901045e-15
+    "n": 1442,
+    "median_abs": 0.020754210650920868,
+    "p95_abs": 0.16505373418331146,
+    "mean_signed": 4.650154220020575e-11
    },
-   "berlin_cells_clear_in_both": 2648,
-   "berlin_cells_clear_only_north": 509,
-   "berlin_cells_clear_only_south": 2245,
+   "berlin_cells_clear_in_both": 2660,
+   "berlin_cells_clear_only_north": 544,
+   "berlin_cells_clear_only_south": 2326,
    "frame_length_km": 196.2649400958875,
    "centre_distance_km": 162.95790442597922,
    "along_track_overlap_km": 33.30703566990831,
-   "berlin_grid_share_in_both": 0.45080432563287154
+   "berlin_grid_share_in_both": 0.44964841710560777
   },
   {
    "day": "20210528",
@@ -2194,21 +2003,18 @@
     "LC08_L2SP_193024_20210528_02_T1"
    ],
    "temperature": {
-    "n": 1,
-    "median_abs": 0.019901421449958434,
-    "p95_abs": 0.019901421449958434,
-    "mean_signed": -0.019901421449958434
+    "n": 0
    },
    "block_residual": {
     "n": 0
    },
    "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 2,
+   "berlin_cells_clear_only_north": 11,
    "berlin_cells_clear_only_south": 0,
    "frame_length_km": 196.24857518532966,
    "centre_distance_km": 162.97573442907148,
    "along_track_overlap_km": 33.27284075625817,
-   "berlin_grid_share_in_both": 0.47120009951737585
+   "berlin_grid_share_in_both": 0.4725559966981005
   },
   {
    "day": "20210606",
@@ -2219,90 +2025,24 @@
     "LC08_L2SP_192024_20210606_02_T1"
    ],
    "temperature": {
-    "n": 24777,
-    "median_abs": 0.011706718499965518,
-    "p95_abs": 0.27520700733002273,
-    "mean_signed": -0.05609782767679377
+    "n": 11982,
+    "median_abs": 0.007293701171875,
+    "p95_abs": 0.15054016113281243,
+    "mean_signed": -0.03578819716798505
    },
    "block_residual": {
-    "n": 20044,
-    "median_abs": 0.02558662896794317,
-    "p95_abs": 0.21352003592804164,
-    "mean_signed": 4.390022570172162e-15
+    "n": 9185,
+    "median_abs": 0.010579109191894531,
+    "p95_abs": 0.20285887718200662,
+    "mean_signed": 1.12914622096838e-09
    },
-   "berlin_cells_clear_in_both": 11805,
-   "berlin_cells_clear_only_north": 3032,
-   "berlin_cells_clear_only_south": 5094,
+   "berlin_cells_clear_in_both": 11982,
+   "berlin_cells_clear_only_north": 3147,
+   "berlin_cells_clear_only_south": 4979,
    "frame_length_km": 196.23611629498984,
    "centre_distance_km": 162.9151173208062,
    "along_track_overlap_km": 33.32099897418363,
-   "berlin_grid_share_in_both": 0.4526614093767622
-  },
-  {
-   "day": "20210613",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20210613_02_T2",
-    "LC08_L2SP_193024_20210613_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.2342493507322,
-   "centre_distance_km": 162.95694176182957,
-   "along_track_overlap_km": 33.27730758890262,
-   "berlin_grid_share_in_both": 0.47161865234255296
-  },
-  {
-   "day": "20210622",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20210622_02_T1",
-    "LC08_L2SP_192024_20210622_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.23195719768805,
-   "centre_distance_km": 162.95376565814246,
-   "along_track_overlap_km": 33.2781915395456,
-   "berlin_grid_share_in_both": 0.44439606551905947
-  },
-  {
-   "day": "20210629",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20210629_02_T1",
-    "LC08_L2SP_193024_20210629_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.22085331984934,
-   "centre_distance_km": 162.9670439657859,
-   "along_track_overlap_km": 33.25380935406344,
-   "berlin_grid_share_in_both": 0.4785996870772798
+   "berlin_grid_share_in_both": 0.45150073909630895
   },
   {
    "day": "20210708",
@@ -2324,7 +2064,7 @@
    "frame_length_km": 196.2482995705595,
    "centre_distance_km": 162.89389093065665,
    "along_track_overlap_km": 33.35440863990286,
-   "berlin_grid_share_in_both": 0.418365891853544
+   "berlin_grid_share_in_both": 0.4172931587975093
   },
   {
    "day": "20210715",
@@ -2335,24 +2075,24 @@
     "LC08_L2SP_193024_20210715_02_T1"
    ],
    "temperature": {
-    "n": 25268,
-    "median_abs": 0.010236969900006443,
-    "p95_abs": 0.10027616174994591,
-    "mean_signed": -0.002339567023632802
+    "n": 15752,
+    "median_abs": 0.00811767578125,
+    "p95_abs": 0.0731719970703123,
+    "mean_signed": -0.0031696627623178804
    },
    "block_residual": {
-    "n": 22197,
-    "median_abs": 0.01252302712657638,
-    "p95_abs": 0.1051022766594656,
-    "mean_signed": -4.017990007325664e-15
+    "n": 13696,
+    "median_abs": 0.00885164737701416,
+    "p95_abs": 0.07225257158279419,
+    "mean_signed": -3.0463823130766343e-10
    },
-   "berlin_cells_clear_in_both": 15609,
-   "berlin_cells_clear_only_north": 11429,
-   "berlin_cells_clear_only_south": 3969,
+   "berlin_cells_clear_in_both": 15752,
+   "berlin_cells_clear_only_north": 11176,
+   "berlin_cells_clear_only_south": 4085,
    "frame_length_km": 196.25043511886895,
    "centre_distance_km": 162.92225189809724,
    "along_track_overlap_km": 33.32818322077169,
-   "berlin_grid_share_in_both": 0.49046122302316786
+   "berlin_grid_share_in_both": 0.49176773270772384
   },
   {
    "day": "20210724",
@@ -2363,24 +2103,24 @@
     "LC08_L2SP_192024_20210724_02_T1"
    ],
    "temperature": {
-    "n": 73436,
-    "median_abs": 0.01756007775000512,
-    "p95_abs": 0.2726020488374843,
-    "mean_signed": -0.05735309124860427
+    "n": 38185,
+    "median_abs": 0.01324462890625,
+    "p95_abs": 0.172119140625,
+    "mean_signed": -0.036998769258881514
    },
    "block_residual": {
-    "n": 72730,
-    "median_abs": 0.03196109324017016,
-    "p95_abs": 0.21041633614774213,
-    "mean_signed": 1.7100701287975791e-15
+    "n": 36592,
+    "median_abs": 0.018574975430965424,
+    "p95_abs": 0.15813233107328412,
+    "mean_signed": -1.824366074876238e-10
    },
-   "berlin_cells_clear_in_both": 37232,
-   "berlin_cells_clear_only_north": 185,
-   "berlin_cells_clear_only_south": 18437,
+   "berlin_cells_clear_in_both": 38185,
+   "berlin_cells_clear_only_north": 184,
+   "berlin_cells_clear_only_south": 17885,
    "frame_length_km": 196.24414463397534,
    "centre_distance_km": 162.9565768630869,
    "along_track_overlap_km": 33.287567770888444,
-   "berlin_grid_share_in_both": 0.416710593993531
+   "berlin_grid_share_in_both": 0.41564210529098344
   },
   {
    "day": "20210731",
@@ -2391,24 +2131,24 @@
     "LC08_L2SP_193024_20210731_02_T1"
    ],
    "temperature": {
-    "n": 9647,
-    "median_abs": 0.013185012150017883,
-    "p95_abs": 0.23111454932993594,
-    "mean_signed": -0.047315170507828026
+    "n": 5234,
+    "median_abs": 0.0086212158203125,
+    "p95_abs": 0.1616577148437498,
+    "mean_signed": -0.03541254168209066
    },
    "block_residual": {
-    "n": 7149,
-    "median_abs": 0.02683948934691216,
-    "p95_abs": 0.1786419607949824,
-    "mean_signed": 5.39889234948785e-15
+    "n": 3860,
+    "median_abs": 0.01623508334159851,
+    "p95_abs": 0.1508660316467284,
+    "mean_signed": 1.976527164160302e-09
    },
-   "berlin_cells_clear_in_both": 5172,
-   "berlin_cells_clear_only_north": 1266,
-   "berlin_cells_clear_only_south": 159,
+   "berlin_cells_clear_in_both": 5234,
+   "berlin_cells_clear_only_north": 1197,
+   "berlin_cells_clear_only_south": 174,
    "frame_length_km": 196.24056992529378,
    "centre_distance_km": 162.9349101806367,
    "along_track_overlap_km": 33.305659744657085,
-   "berlin_grid_share_in_both": 0.48476808667328963
+   "berlin_grid_share_in_both": 0.4860891941433581
   },
   {
    "day": "20210809",
@@ -2420,20 +2160,20 @@
    ],
    "temperature": {
     "n": 113,
-    "median_abs": 0.022379485950068556,
-    "p95_abs": 0.08080370180997533,
-    "mean_signed": 0.016499962210624608
+    "median_abs": 0.022369384765625,
+    "p95_abs": 0.08081054687499999,
+    "mean_signed": 0.016498396881913718
    },
    "block_residual": {
     "n": 0
    },
    "berlin_cells_clear_in_both": 113,
-   "berlin_cells_clear_only_north": 2760,
+   "berlin_cells_clear_only_north": 2744,
    "berlin_cells_clear_only_south": 1,
    "frame_length_km": 196.21116778791975,
    "centre_distance_km": 162.98119195760643,
    "along_track_overlap_km": 33.229975830313315,
-   "berlin_grid_share_in_both": 0.42251526879075757
+   "berlin_grid_share_in_both": 0.4214318963066787
   },
   {
    "day": "20210816",
@@ -2444,24 +2184,24 @@
     "LC08_L2SP_193024_20210816_02_T1"
    ],
    "temperature": {
-    "n": 7956,
-    "median_abs": 0.011125655099988307,
-    "p95_abs": 0.1570024761750375,
-    "mean_signed": -0.024449617753846246
+    "n": 6155,
+    "median_abs": 0.010284423828125,
+    "p95_abs": 0.14070434570312496,
+    "mean_signed": -0.02186255001808743
    },
    "block_residual": {
-    "n": 4457,
-    "median_abs": 0.013643682813665237,
-    "p95_abs": 0.135199613227644,
-    "mean_signed": -1.7727698500453925e-15
+    "n": 3708,
+    "median_abs": 0.011533021926879883,
+    "p95_abs": 0.12396551072597482,
+    "mean_signed": -2.2504451635541045e-09
    },
-   "berlin_cells_clear_in_both": 6152,
-   "berlin_cells_clear_only_north": 10986,
-   "berlin_cells_clear_only_south": 327,
+   "berlin_cells_clear_in_both": 6155,
+   "berlin_cells_clear_only_north": 10955,
+   "berlin_cells_clear_only_south": 341,
    "frame_length_km": 196.24503791297832,
    "centre_distance_km": 162.9741248034385,
    "along_track_overlap_km": 33.270913109539805,
-   "berlin_grid_share_in_both": 0.4831913676009822
+   "berlin_grid_share_in_both": 0.48451651794046685
   },
   {
    "day": "20210825",
@@ -2483,7 +2223,7 @@
    "frame_length_km": 196.24414828466485,
    "centre_distance_km": 162.93714111143294,
    "along_track_overlap_km": 33.307007173231916,
-   "berlin_grid_share_in_both": 0.42448247741892464
+   "berlin_grid_share_in_both": 0.4233940608101582
   },
   {
    "day": "20210901",
@@ -2505,7 +2245,7 @@
    "frame_length_km": 196.24503310305718,
    "centre_distance_km": 162.97248484532008,
    "along_track_overlap_km": 33.2725482577371,
-   "berlin_grid_share_in_both": 0.4829586304893602
+   "berlin_grid_share_in_both": 0.48428437759066956
   },
   {
    "day": "20210910",
@@ -2516,46 +2256,24 @@
     "LC08_L2SP_192024_20210910_02_T1"
    ],
    "temperature": {
-    "n": 74151,
-    "median_abs": 0.006323337000026186,
-    "p95_abs": 0.2072131899750218,
-    "mean_signed": -0.024622438817013932
+    "n": 38889,
+    "median_abs": 0.005218505859375,
+    "p95_abs": 0.09135742187499996,
+    "mean_signed": -0.01489647747560565
    },
    "block_residual": {
-    "n": 73195,
-    "median_abs": 0.017934094588497373,
-    "p95_abs": 0.17563498333514646,
-    "mean_signed": 3.277262485041462e-15
+    "n": 37318,
+    "median_abs": 0.008421458303928375,
+    "p95_abs": 0.12258751392364516,
+    "mean_signed": -1.5652648621689025e-10
    },
-   "berlin_cells_clear_in_both": 37966,
-   "berlin_cells_clear_only_north": 130,
-   "berlin_cells_clear_only_south": 19331,
+   "berlin_cells_clear_in_both": 38889,
+   "berlin_cells_clear_only_north": 129,
+   "berlin_cells_clear_only_south": 18788,
    "frame_length_km": 196.24415095449612,
    "centre_distance_km": 162.9342316504593,
    "along_track_overlap_km": 33.3099193040368,
-   "berlin_grid_share_in_both": 0.4297178967783515
-  },
-  {
-   "day": "20210917",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20210917_02_T2",
-    "LC08_L2SP_193024_20210917_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.23612523840322,
-   "centre_distance_km": 163.00432596395132,
-   "along_track_overlap_km": 33.23179927445189,
-   "berlin_grid_share_in_both": 0.48100608478060863
+   "berlin_grid_share_in_both": 0.42861605601738134
   },
   {
    "day": "20210926",
@@ -2566,24 +2284,24 @@
     "LC08_L2SP_192024_20210926_02_T1"
    ],
    "temperature": {
-    "n": 73051,
-    "median_abs": 0.003606011100032447,
-    "p95_abs": 0.19552783409997687,
-    "mean_signed": -0.025474550864077905
+    "n": 36838,
+    "median_abs": 0.0029296875,
+    "p95_abs": 0.08760375976562518,
+    "mean_signed": -0.015670438369145397
    },
    "block_residual": {
-    "n": 71899,
-    "median_abs": 0.01660645016994522,
-    "p95_abs": 0.16728722999471302,
-    "mean_signed": -6.569894028196701e-16
+    "n": 34898,
+    "median_abs": 0.006021589040756226,
+    "p95_abs": 0.12106466293334962,
+    "mean_signed": -1.0111166348636402e-09
    },
-   "berlin_cells_clear_in_both": 36118,
-   "berlin_cells_clear_only_north": 1251,
-   "berlin_cells_clear_only_south": 8844,
+   "berlin_cells_clear_in_both": 36838,
+   "berlin_cells_clear_only_north": 1416,
+   "berlin_cells_clear_only_south": 8367,
    "frame_length_km": 196.25441341894398,
    "centre_distance_km": 162.97804984736018,
    "along_track_overlap_km": 33.276363571583815,
-   "berlin_grid_share_in_both": 0.4340020765521338
+   "berlin_grid_share_in_both": 0.43288925071482065
   },
   {
    "day": "20220507",
@@ -2594,24 +2312,24 @@
     "LC09_L2SP_193024_20220507_02_T1"
    ],
    "temperature": {
-    "n": 10237,
-    "median_abs": 0.033522231149959225,
-    "p95_abs": 0.49198467177000055,
-    "mean_signed": -0.044853801010735085
+    "n": 8451,
+    "median_abs": 0.03045654296875,
+    "p95_abs": 0.318084716796875,
+    "mean_signed": -0.01520526864770996
    },
    "block_residual": {
-    "n": 7881,
-    "median_abs": 0.027045937755019622,
-    "p95_abs": 0.2490875238959802,
-    "mean_signed": 2.3874091667209052e-15
+    "n": 6991,
+    "median_abs": 0.023999392986297607,
+    "p95_abs": 0.1865212321281433,
+    "mean_signed": 3.342157217645081e-09
    },
-   "berlin_cells_clear_in_both": 8294,
-   "berlin_cells_clear_only_north": 12990,
+   "berlin_cells_clear_in_both": 8451,
+   "berlin_cells_clear_only_north": 12753,
    "berlin_cells_clear_only_south": 218,
    "frame_length_km": 196.30232652252633,
    "centre_distance_km": 162.93938975786634,
    "along_track_overlap_km": 33.36293676466,
-   "berlin_grid_share_in_both": 0.4427132095402863
+   "berlin_grid_share_in_both": 0.44414215002864454
   },
   {
    "day": "20220508",
@@ -2622,24 +2340,24 @@
     "LC08_L2SP_192024_20220508_02_T1"
    ],
    "temperature": {
-    "n": 75139,
-    "median_abs": 0.009766992149991438,
-    "p95_abs": 0.2430195129900185,
-    "mean_signed": -0.025615477451127
+    "n": 42112,
+    "median_abs": 0.009063720703125,
+    "p95_abs": 0.09647979736328116,
+    "mean_signed": -0.012489943518827026
    },
    "block_residual": {
-    "n": 73632,
-    "median_abs": 0.019678609271210235,
-    "p95_abs": 0.20404224155074074,
-    "mean_signed": 5.589232297808698e-16
+    "n": 40710,
+    "median_abs": 0.007057070732116699,
+    "p95_abs": 0.14511878713965087,
+    "mean_signed": 1.0600285094142237e-09
    },
-   "berlin_cells_clear_in_both": 41142,
-   "berlin_cells_clear_only_north": 53,
-   "berlin_cells_clear_only_south": 17122,
+   "berlin_cells_clear_in_both": 42112,
+   "berlin_cells_clear_only_north": 55,
+   "berlin_cells_clear_only_south": 16545,
    "frame_length_km": 196.2505165744126,
    "centre_distance_km": 162.89193808677084,
    "along_track_overlap_km": 33.35857848764176,
-   "berlin_grid_share_in_both": 0.44619684304881757
+   "berlin_grid_share_in_both": 0.44505274857946164
   },
   {
    "day": "20220515",
@@ -2650,24 +2368,24 @@
     "LC08_L2SP_193024_20220515_02_T1"
    ],
    "temperature": {
-    "n": 81060,
-    "median_abs": 0.00988662284999009,
-    "p95_abs": 0.187542484874925,
-    "mean_signed": -0.02410633894085918
+    "n": 44676,
+    "median_abs": 0.00933837890625,
+    "p95_abs": 0.13401031494140625,
+    "mean_signed": -0.018258887082698554
    },
    "block_residual": {
-    "n": 80047,
-    "median_abs": 0.02089495441350664,
-    "p95_abs": 0.1599790109820786,
-    "mean_signed": -1.2043729107640561e-15
+    "n": 42892,
+    "median_abs": 0.01652449369430542,
+    "p95_abs": 0.13285150304436638,
+    "mean_signed": -6.809259267548384e-10
    },
-   "berlin_cells_clear_in_both": 43898,
-   "berlin_cells_clear_only_north": 43760,
-   "berlin_cells_clear_only_south": 30,
+   "berlin_cells_clear_in_both": 44676,
+   "berlin_cells_clear_only_north": 42656,
+   "berlin_cells_clear_only_south": 41,
    "frame_length_km": 196.24410680553365,
    "centre_distance_km": 163.01100324820203,
    "along_track_overlap_km": 33.2331035573316,
-   "berlin_grid_share_in_both": 0.4728013107439163
+   "berlin_grid_share_in_both": 0.4741531022548293
   },
   {
    "day": "20220516",
@@ -2678,24 +2396,24 @@
     "LC09_L2SP_192024_20220516_02_T1"
    ],
    "temperature": {
-    "n": 60307,
-    "median_abs": 0.012022885350006618,
-    "p95_abs": 0.26629537468500075,
-    "mean_signed": -0.039363944448306244
+    "n": 26634,
+    "median_abs": 0.00921630859375,
+    "p95_abs": 0.10459747314453094,
+    "mean_signed": -0.021989982085354364
    },
    "block_residual": {
-    "n": 57099,
-    "median_abs": 0.02532223026895508,
-    "p95_abs": 0.2139457494196392,
-    "mean_signed": -1.0701881867522832e-15
+    "n": 23659,
+    "median_abs": 0.012575864791870117,
+    "p95_abs": 0.1397780656814573,
+    "mean_signed": -1.7887188397125442e-09
    },
-   "berlin_cells_clear_in_both": 26395,
-   "berlin_cells_clear_only_north": 9498,
-   "berlin_cells_clear_only_south": 5653,
+   "berlin_cells_clear_in_both": 26634,
+   "berlin_cells_clear_only_north": 9657,
+   "berlin_cells_clear_only_south": 5437,
    "frame_length_km": 196.26051995152096,
    "centre_distance_km": 162.8971304528797,
    "along_track_overlap_km": 33.36338949864125,
-   "berlin_grid_share_in_both": 0.5132275045750677
+   "berlin_grid_share_in_both": 0.5119115366146189
   },
   {
    "day": "20220523",
@@ -2717,7 +2435,7 @@
    "frame_length_km": 196.23166891525779,
    "centre_distance_km": 162.91395433459164,
    "along_track_overlap_km": 33.317714580666156,
-   "berlin_grid_share_in_both": 0.44474972778244143
+   "berlin_grid_share_in_both": 0.44617344642915313
   },
   {
    "day": "20220524",
@@ -2735,11 +2453,11 @@
    },
    "berlin_cells_clear_in_both": 0,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 13432,
+   "berlin_cells_clear_only_south": 13586,
    "frame_length_km": 196.25661451788247,
    "centre_distance_km": 162.87425709017873,
    "along_track_overlap_km": 33.38235742770374,
-   "berlin_grid_share_in_both": 0.432349133969456
+   "berlin_grid_share_in_both": 0.43124054644645743
   },
   {
    "day": "20220531",
@@ -2750,24 +2468,24 @@
     "LC08_L2SP_193024_20220531_02_T1"
    ],
    "temperature": {
-    "n": 876,
-    "median_abs": 0.01984587862497733,
-    "p95_abs": 0.28326413497501335,
-    "mean_signed": -0.04847425464948205
+    "n": 776,
+    "median_abs": 0.01708984375,
+    "p95_abs": 0.303924560546875,
+    "mean_signed": -0.04689737693550661
    },
    "block_residual": {
     "n": 381,
-    "median_abs": 0.031095316597145484,
-    "p95_abs": 0.24410656370281458,
-    "mean_signed": 2.357286136484952e-14
+    "median_abs": 0.031079769134521484,
+    "p95_abs": 0.24412775039672852,
+    "mean_signed": 1.7365133331281868e-08
    },
-   "berlin_cells_clear_in_both": 764,
-   "berlin_cells_clear_only_north": 977,
-   "berlin_cells_clear_only_south": 14,
+   "berlin_cells_clear_in_both": 776,
+   "berlin_cells_clear_only_north": 962,
+   "berlin_cells_clear_only_south": 23,
    "frame_length_km": 196.24950094641883,
    "centre_distance_km": 162.9245147835604,
    "along_track_overlap_km": 33.324986162858465,
-   "berlin_grid_share_in_both": 0.481008707842033
+   "berlin_grid_share_in_both": 0.48233945474500217
   },
   {
    "day": "20220601",
@@ -2778,24 +2496,24 @@
     "LC09_L2SP_192024_20220601_02_T1"
    ],
    "temperature": {
-    "n": 37991,
-    "median_abs": 0.07316271809997943,
-    "p95_abs": 0.4122388471499505,
-    "mean_signed": -0.027989742523277204
+    "n": 17620,
+    "median_abs": 0.07806396484375,
+    "p95_abs": 0.3679550170898437,
+    "mean_signed": -0.006099277457368225
    },
    "block_residual": {
-    "n": 33998,
-    "median_abs": 0.07836590101123875,
-    "p95_abs": 0.3788195664219329,
-    "mean_signed": 2.1568330587223466e-16
+    "n": 14874,
+    "median_abs": 0.07770198583602905,
+    "p95_abs": 0.3412670254707336,
+    "mean_signed": 2.94937607669965e-09
    },
-   "berlin_cells_clear_in_both": 17374,
-   "berlin_cells_clear_only_north": 2453,
-   "berlin_cells_clear_only_south": 1813,
+   "berlin_cells_clear_in_both": 17620,
+   "berlin_cells_clear_only_north": 2537,
+   "berlin_cells_clear_only_south": 1752,
    "frame_length_km": 196.26077680970076,
    "centre_distance_km": 162.93939767301995,
    "along_track_overlap_km": 33.3213791366808,
-   "berlin_grid_share_in_both": 0.4494657524235592
+   "berlin_grid_share_in_both": 0.44831327613529365
   },
   {
    "day": "20220608",
@@ -2806,24 +2524,24 @@
     "LC09_L2SP_193024_20220608_02_T1"
    ],
    "temperature": {
-    "n": 7487,
-    "median_abs": 0.021277174500028195,
-    "p95_abs": 0.16840926341999973,
-    "mean_signed": -0.013754619233228108
+    "n": 3216,
+    "median_abs": 0.019073486328125,
+    "p95_abs": 0.15740966796875,
+    "mean_signed": -0.014698616900847327
    },
    "block_residual": {
-    "n": 5233,
-    "median_abs": 0.027295624115993178,
-    "p95_abs": 0.1718520333153719,
-    "mean_signed": 8.689993328615787e-15
+    "n": 1971,
+    "median_abs": 0.024612069129943848,
+    "p95_abs": 0.17423349618911743,
+    "mean_signed": -1.648124414721508e-09
    },
-   "berlin_cells_clear_in_both": 3209,
-   "berlin_cells_clear_only_north": 2013,
-   "berlin_cells_clear_only_south": 222,
+   "berlin_cells_clear_in_both": 3216,
+   "berlin_cells_clear_only_north": 1960,
+   "berlin_cells_clear_only_south": 236,
    "frame_length_km": 196.240580782949,
    "centre_distance_km": 162.9263062324341,
    "along_track_overlap_km": 33.31427455051491,
-   "berlin_grid_share_in_both": 0.4785405871056853
+   "berlin_grid_share_in_both": 0.47987766252336306
   },
   {
    "day": "20220609",
@@ -2845,7 +2563,7 @@
    "frame_length_km": 196.26493565041758,
    "centre_distance_km": 162.95040783850396,
    "along_track_overlap_km": 33.31452781191361,
-   "berlin_grid_share_in_both": 0.45157163285325824
+   "berlin_grid_share_in_both": 0.45041375687158325
   },
   {
    "day": "20220617",
@@ -2856,24 +2574,24 @@
     "LC09_L2SP_192024_20220617_02_T1"
    ],
    "temperature": {
-    "n": 73372,
-    "median_abs": 0.09843897600001128,
-    "p95_abs": 0.47056137691497746,
-    "mean_signed": -0.05659515307293211
+    "n": 40112,
+    "median_abs": 0.0938568115234375,
+    "p95_abs": 0.42846069335937464,
+    "mean_signed": -0.044617523175099955
    },
    "block_residual": {
-    "n": 71771,
-    "median_abs": 0.09951915577062209,
-    "p95_abs": 0.43694275760103096,
-    "mean_signed": 8.01515095054238e-16
+    "n": 38424,
+    "median_abs": 0.09251183271408081,
+    "p95_abs": 0.40302466154098504,
+    "mean_signed": -9.927902944184552e-10
    },
-   "berlin_cells_clear_in_both": 39171,
-   "berlin_cells_clear_only_north": 91,
-   "berlin_cells_clear_only_south": 17734,
+   "berlin_cells_clear_in_both": 40112,
+   "berlin_cells_clear_only_north": 94,
+   "berlin_cells_clear_only_south": 17180,
    "frame_length_km": 196.25661286497257,
    "centre_distance_km": 162.9026851900812,
    "along_track_overlap_km": 33.35392767489137,
-   "berlin_grid_share_in_both": 0.4436841642472133
+   "berlin_grid_share_in_both": 0.4425465125440153
   },
   {
    "day": "20220624",
@@ -2884,24 +2602,24 @@
     "LC09_L2SP_193024_20220624_02_T1"
    ],
    "temperature": {
-    "n": 79982,
-    "median_abs": 0.12103636072504287,
-    "p95_abs": 0.7332413409449771,
-    "mean_signed": -0.146358757059972
+    "n": 42999,
+    "median_abs": 0.094940185546875,
+    "p95_abs": 0.6390106201171875,
+    "mean_signed": -0.10009380171927146
    },
    "block_residual": {
-    "n": 79210,
-    "median_abs": 0.12882449019602404,
-    "p95_abs": 0.5122121016009432,
-    "mean_signed": 1.3993771844284261e-16
+    "n": 41454,
+    "median_abs": 0.09853425621986389,
+    "p95_abs": 0.4403110846877098,
+    "mean_signed": -2.2372950159166294e-09
    },
-   "berlin_cells_clear_in_both": 42109,
-   "berlin_cells_clear_only_north": 45365,
+   "berlin_cells_clear_in_both": 42999,
+   "berlin_cells_clear_only_north": 44148,
    "berlin_cells_clear_only_south": 563,
    "frame_length_km": 196.23242940388388,
    "centre_distance_km": 162.94644981307962,
    "along_track_overlap_km": 33.28597959080426,
-   "berlin_grid_share_in_both": 0.45311793739675216
+   "berlin_grid_share_in_both": 0.4545201990957349
   },
   {
    "day": "20220625",
@@ -2912,24 +2630,24 @@
     "LC08_L2SP_192024_20220625_02_T1"
    ],
    "temperature": {
-    "n": 1225,
-    "median_abs": 0.030651094349934738,
-    "p95_abs": 0.14726026467001238,
-    "mean_signed": -0.0055201860066109954
+    "n": 1301,
+    "median_abs": 0.03094482421875,
+    "p95_abs": 0.143768310546875,
+    "mean_signed": -0.005511366707100307
    },
    "block_residual": {
-    "n": 852,
-    "median_abs": 0.03262149241450629,
-    "p95_abs": 0.14698535820417918,
-    "mean_signed": 1.027451467671882e-14
+    "n": 918,
+    "median_abs": 0.03264576196670532,
+    "p95_abs": 0.14068964123725888,
+    "mean_signed": -9.739321155111114e-11
    },
-   "berlin_cells_clear_in_both": 1225,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 1257,
+   "berlin_cells_clear_in_both": 1301,
+   "berlin_cells_clear_only_north": 10,
+   "berlin_cells_clear_only_south": 1181,
    "frame_length_km": 196.26910323565826,
    "centre_distance_km": 162.94954153731456,
    "along_track_overlap_km": 33.31956169834369,
-   "berlin_grid_share_in_both": 0.4573519285518397
+   "berlin_grid_share_in_both": 0.4561792312991427
   },
   {
    "day": "20220702",
@@ -2940,24 +2658,24 @@
     "LC08_L2SP_193024_20220702_02_T1"
    ],
    "temperature": {
-    "n": 37157,
-    "median_abs": 0.007673454899986609,
-    "p95_abs": 0.1866324370499567,
-    "mean_signed": -0.02641979168745754
+    "n": 22729,
+    "median_abs": 0.00738525390625,
+    "p95_abs": 0.18982543945312425,
+    "mean_signed": -0.027060363090139525
    },
    "block_residual": {
-    "n": 31562,
-    "median_abs": 0.017576157523507163,
-    "p95_abs": 0.15535804539039716,
-    "mean_signed": -1.280516786326421e-15
+    "n": 19279,
+    "median_abs": 0.015176057815551758,
+    "p95_abs": 0.16058738678693746,
+    "mean_signed": -2.844352531283789e-10
    },
-   "berlin_cells_clear_in_both": 22509,
-   "berlin_cells_clear_only_north": 23795,
-   "berlin_cells_clear_only_south": 348,
+   "berlin_cells_clear_in_both": 22729,
+   "berlin_cells_clear_only_north": 23420,
+   "berlin_cells_clear_only_south": 392,
    "frame_length_km": 196.2628937223959,
    "centre_distance_km": 162.98558084566778,
    "along_track_overlap_km": 33.277312876728104,
-   "berlin_grid_share_in_both": 0.4721014537645868
+   "berlin_grid_share_in_both": 0.473455039780575
   },
   {
    "day": "20220703",
@@ -2968,46 +2686,24 @@
     "LC09_L2SP_192024_20220703_02_T1"
    ],
    "temperature": {
-    "n": 73872,
-    "median_abs": 0.09024427305004679,
-    "p95_abs": 0.43804874342245625,
-    "mean_signed": -0.019703007180378207
+    "n": 42444,
+    "median_abs": 0.085174560546875,
+    "p95_abs": 0.3983718872070312,
+    "mean_signed": -0.005004925952983638
    },
    "block_residual": {
-    "n": 71455,
-    "median_abs": 0.09444766859542142,
-    "p95_abs": 0.42237747206966686,
-    "mean_signed": -2.2353930025732353e-16
+    "n": 40545,
+    "median_abs": 0.0871591567993164,
+    "p95_abs": 0.3872021198272704,
+    "mean_signed": -1.693539308789127e-09
    },
-   "berlin_cells_clear_in_both": 41493,
-   "berlin_cells_clear_only_north": 972,
-   "berlin_cells_clear_only_south": 15817,
+   "berlin_cells_clear_in_both": 42444,
+   "berlin_cells_clear_only_north": 998,
+   "berlin_cells_clear_only_south": 15245,
    "frame_length_km": 196.26909488428524,
    "centre_distance_km": 162.9769534200572,
    "along_track_overlap_km": 33.29214146422802,
-   "berlin_grid_share_in_both": 0.4679027738935121
-  },
-  {
-   "day": "20220710",
-   "platform": "LC09",
-   "path": "193",
-   "frames": [
-    "LC09_L2SP_193023_20220710_02_T1",
-    "LC09_L2SP_193024_20220710_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.26828636473232,
-   "centre_distance_km": 162.9403798569999,
-   "along_track_overlap_km": 33.32790650773241,
-   "berlin_grid_share_in_both": 0.4762615444892083
+   "berlin_grid_share_in_both": 0.46670302319122103
   },
   {
    "day": "20220711",
@@ -3018,24 +2714,24 @@
     "LC08_L2SP_192024_20220711_02_T1"
    ],
    "temperature": {
-    "n": 15026,
-    "median_abs": 0.016833748499976764,
-    "p95_abs": 0.29092904482500614,
-    "mean_signed": -0.04948683756844239
+    "n": 7744,
+    "median_abs": 0.0145416259765625,
+    "p95_abs": 0.2339736938476559,
+    "mean_signed": -0.039868382382984006
    },
    "block_residual": {
-    "n": 10474,
-    "median_abs": 0.028348809068205583,
-    "p95_abs": 0.24546738057805734,
-    "mean_signed": -6.127193039321391e-15
+    "n": 4955,
+    "median_abs": 0.020578861236572266,
+    "p95_abs": 0.21821509599685726,
+    "mean_signed": -3.837312245735802e-09
    },
-   "berlin_cells_clear_in_both": 7646,
-   "berlin_cells_clear_only_north": 1063,
-   "berlin_cells_clear_only_south": 2540,
+   "berlin_cells_clear_in_both": 7744,
+   "berlin_cells_clear_only_north": 1173,
+   "berlin_cells_clear_only_south": 2472,
    "frame_length_km": 196.26271985020117,
    "centre_distance_km": 162.89200334881593,
    "along_track_overlap_km": 33.37071650138524,
-   "berlin_grid_share_in_both": 0.43011183726729746
+   "berlin_grid_share_in_both": 0.4290089864025095
   },
   {
    "day": "20220727",
@@ -3057,7 +2753,7 @@
    "frame_length_km": 196.24635921154217,
    "centre_distance_km": 162.9007706341128,
    "along_track_overlap_km": 33.34558857742939,
-   "berlin_grid_share_in_both": 0.4464655154690942
+   "berlin_grid_share_in_both": 0.4453207320960965
   },
   {
    "day": "20220804",
@@ -3068,24 +2764,24 @@
     "LC09_L2SP_192024_20220804_02_T1"
    ],
    "temperature": {
-    "n": 65536,
-    "median_abs": 0.014800026600028104,
-    "p95_abs": 0.2309598839250384,
-    "mean_signed": -0.044486628231412424
+    "n": 29366,
+    "median_abs": 0.012603759765625,
+    "p95_abs": 0.11003875732421875,
+    "mean_signed": -0.03170423345962646
    },
    "block_residual": {
-    "n": 62347,
-    "median_abs": 0.01905665780708432,
-    "p95_abs": 0.18520583635134924,
-    "mean_signed": -3.6924927644677767e-16
+    "n": 25845,
+    "median_abs": 0.005450977943837643,
+    "p95_abs": 0.12760701179504394,
+    "mean_signed": -2.3523596959229565e-10
    },
-   "berlin_cells_clear_in_both": 28903,
-   "berlin_cells_clear_only_north": 214,
-   "berlin_cells_clear_only_south": 23951,
+   "berlin_cells_clear_in_both": 29366,
+   "berlin_cells_clear_only_north": 229,
+   "berlin_cells_clear_only_south": 23799,
    "frame_length_km": 196.28766331238393,
    "centre_distance_km": 162.92811951181062,
    "along_track_overlap_km": 33.3595438005733,
-   "berlin_grid_share_in_both": 0.46455134351874705
+   "berlin_grid_share_in_both": 0.46336018622767333
   },
   {
    "day": "20220811",
@@ -3096,52 +2792,24 @@
     "LC09_L2SP_193024_20220811_02_T1"
    ],
    "temperature": {
-    "n": 37840,
-    "median_abs": 0.048860595900009685,
-    "p95_abs": 0.6390590816025337,
-    "mean_signed": -0.10599248824246382
+    "n": 22925,
+    "median_abs": 0.0367431640625,
+    "p95_abs": 0.5395019531249999,
+    "mean_signed": -0.06019877359937296
    },
    "block_residual": {
-    "n": 32218,
-    "median_abs": 0.06578299929370246,
-    "p95_abs": 0.4084987507711018,
-    "mean_signed": 1.7008211491035733e-15
+    "n": 19148,
+    "median_abs": 0.031374409794807434,
+    "p95_abs": 0.33440725207328786,
+    "mean_signed": 2.0918280441151182e-09
    },
-   "berlin_cells_clear_in_both": 22508,
-   "berlin_cells_clear_only_north": 21527,
-   "berlin_cells_clear_only_south": 1021,
+   "berlin_cells_clear_in_both": 22925,
+   "berlin_cells_clear_only_north": 20923,
+   "berlin_cells_clear_only_south": 1028,
    "frame_length_km": 196.2816767228828,
    "centre_distance_km": 162.95528886622728,
    "along_track_overlap_km": 33.326387856655494,
-   "berlin_grid_share_in_both": 0.46413693880606055
-  },
-  {
-   "day": "20220827",
-   "platform": "LC09",
-   "path": "193",
-   "frames": [
-    "LC09_L2SP_193023_20220827_02_T2",
-    "LC09_L2SP_193024_20220827_02_T2"
-   ],
-   "temperature": {
-    "n": 18222,
-    "median_abs": 0.003815364824987455,
-    "p95_abs": 0.04209035278501862,
-    "mean_signed": -0.0006662371673676043
-   },
-   "block_residual": {
-    "n": 16998,
-    "median_abs": 0.0037164985964750485,
-    "p95_abs": 0.04290150323339502,
-    "mean_signed": 3.979507497609221e-16
-   },
-   "berlin_cells_clear_in_both": 5462,
-   "berlin_cells_clear_only_north": 2178,
-   "berlin_cells_clear_only_south": 8201,
-   "frame_length_km": 196.27721260110567,
-   "centre_distance_km": 162.93026573339773,
-   "along_track_overlap_km": 33.34694686770794,
-   "berlin_grid_share_in_both": 0.46803180953872014
+   "berlin_grid_share_in_both": 0.46551094665527576
   },
   {
    "day": "20220828",
@@ -3152,21 +2820,18 @@
     "LC08_L2SP_192024_20220828_02_T1"
    ],
    "temperature": {
-    "n": 30,
-    "median_abs": 0.035389324574993,
-    "p95_abs": 0.08917955981993085,
-    "mean_signed": -0.005467977495002666
+    "n": 0
    },
    "block_residual": {
     "n": 0
    },
-   "berlin_cells_clear_in_both": 1,
+   "berlin_cells_clear_in_both": 0,
    "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 842,
+   "berlin_cells_clear_only_south": 836,
    "frame_length_km": 196.2422029271531,
    "centre_distance_km": 162.90029553380634,
    "along_track_overlap_km": 33.341907393346744,
-   "berlin_grid_share_in_both": 0.45432248558708715
+   "berlin_grid_share_in_both": 0.4531575561368638
   },
   {
    "day": "20220904",
@@ -3177,24 +2842,24 @@
     "LC08_L2SP_193024_20220904_02_T1"
    ],
    "temperature": {
-    "n": 65214,
-    "median_abs": 0.010348055549968649,
-    "p95_abs": 0.21962615685747255,
-    "mean_signed": -0.04238661245840914
+    "n": 31818,
+    "median_abs": 0.00604248046875,
+    "p95_abs": 0.18260498046874973,
+    "mean_signed": -0.0333034106072403
    },
    "block_residual": {
-    "n": 61552,
-    "median_abs": 0.021232584040120628,
-    "p95_abs": 0.16230459530290176,
-    "mean_signed": 1.2864388236467632e-15
+    "n": 28467,
+    "median_abs": 0.01190030574798584,
+    "p95_abs": 0.1424903035163879,
+    "mean_signed": 3.5594863168064705e-10
    },
-   "berlin_cells_clear_in_both": 31510,
-   "berlin_cells_clear_only_north": 55950,
+   "berlin_cells_clear_in_both": 31818,
+   "berlin_cells_clear_only_north": 55347,
    "berlin_cells_clear_only_south": 0,
    "frame_length_km": 196.25396728277485,
    "centre_distance_km": 162.9858488696106,
    "along_track_overlap_km": 33.26811841316425,
-   "berlin_grid_share_in_both": 0.4710375388390756
+   "berlin_grid_share_in_both": 0.4723938528420523
   },
   {
    "day": "20220905",
@@ -3205,24 +2870,24 @@
     "LC09_L2SP_192024_20220905_02_T1"
    ],
    "temperature": {
-    "n": 6569,
-    "median_abs": 0.005417561699914586,
-    "p95_abs": 0.1339761299399581,
-    "mean_signed": -0.017603085344263386
+    "n": 6027,
+    "median_abs": 0.0052490234375,
+    "p95_abs": 0.11708984374999998,
+    "mean_signed": -0.016652982112719327
    },
    "block_residual": {
-    "n": 5026,
-    "median_abs": 0.01216325397550122,
-    "p95_abs": 0.12115089726059125,
-    "mean_signed": 1.5833821409695826e-16
+    "n": 4672,
+    "median_abs": 0.010831117630004883,
+    "p95_abs": 0.11513733677566049,
+    "mean_signed": -5.3327786631029994e-09
    },
-   "berlin_cells_clear_in_both": 5695,
-   "berlin_cells_clear_only_north": 213,
-   "berlin_cells_clear_only_south": 15401,
+   "berlin_cells_clear_in_both": 6027,
+   "berlin_cells_clear_only_north": 249,
+   "berlin_cells_clear_only_south": 15207,
    "frame_length_km": 196.27713675325597,
    "centre_distance_km": 162.9421486949774,
    "along_track_overlap_km": 33.33498805827857,
-   "berlin_grid_share_in_both": 0.4431856576191549
+   "berlin_grid_share_in_both": 0.44204928413808015
   },
   {
    "day": "20220920",
@@ -3233,24 +2898,24 @@
     "LC08_L2SP_193024_20220920_02_T1"
    ],
    "temperature": {
-    "n": 5729,
-    "median_abs": 0.04199892075001799,
-    "p95_abs": 0.5777000683200183,
-    "mean_signed": -0.0784146683220362
+    "n": 3745,
+    "median_abs": 0.03521728515625,
+    "p95_abs": 0.4222473144531248,
+    "mean_signed": -0.03405560441265437
    },
    "block_residual": {
-    "n": 3366,
-    "median_abs": 0.04702979380499528,
-    "p95_abs": 0.3855528663396228,
-    "mean_signed": 1.4354398702224246e-15
+    "n": 2056,
+    "median_abs": 0.026458650827407837,
+    "p95_abs": 0.2785688117146492,
+    "mean_signed": 3.0730020750269205e-09
    },
-   "berlin_cells_clear_in_both": 3714,
-   "berlin_cells_clear_only_north": 1711,
-   "berlin_cells_clear_only_south": 1107,
+   "berlin_cells_clear_in_both": 3745,
+   "berlin_cells_clear_only_north": 1657,
+   "berlin_cells_clear_only_south": 1156,
    "frame_length_km": 196.2673586948514,
    "centre_distance_km": 162.9550390115317,
    "along_track_overlap_km": 33.312319683319686,
-   "berlin_grid_share_in_both": 0.46154038058420294
+   "berlin_grid_share_in_both": 0.4629210462750127
   },
   {
    "day": "20220929",
@@ -3261,46 +2926,24 @@
     "LC08_L2SP_192024_20220929_02_T1"
    ],
    "temperature": {
-    "n": 2805,
-    "median_abs": 0.007297472700031449,
-    "p95_abs": 0.03414260178001308,
-    "mean_signed": -0.0056778826118185355
+    "n": 2838,
+    "median_abs": 0.00732421875,
+    "p95_abs": 0.03500823974609381,
+    "mean_signed": -0.006425692213514139
    },
    "block_residual": {
-    "n": 1972,
-    "median_abs": 0.009218861906816755,
-    "p95_abs": 0.04717625564338445,
-    "mean_signed": -2.8825263114000007e-16
+    "n": 1973,
+    "median_abs": 0.009209871292114258,
+    "p95_abs": 0.04717620611190794,
+    "mean_signed": 3.3231176144177255e-10
    },
-   "berlin_cells_clear_in_both": 2802,
-   "berlin_cells_clear_only_north": 826,
-   "berlin_cells_clear_only_south": 2691,
+   "berlin_cells_clear_in_both": 2838,
+   "berlin_cells_clear_only_north": 948,
+   "berlin_cells_clear_only_south": 2742,
    "frame_length_km": 196.2422135775308,
    "centre_distance_km": 162.8760652003065,
    "along_track_overlap_km": 33.366148377224306,
-   "berlin_grid_share_in_both": 0.469961410373969
-  },
-  {
-   "day": "20230502",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20230502_02_T1",
-    "LC08_L2SP_193024_20230502_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 229,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.24056895367244,
-   "centre_distance_km": 162.93785772256402,
-   "along_track_overlap_km": 33.302711231108404,
-   "berlin_grid_share_in_both": 0.44638358572192705
+   "berlin_grid_share_in_both": 0.46875638111659984
   },
   {
    "day": "20230503",
@@ -3311,24 +2954,24 @@
     "LC09_L2SP_192024_20230503_02_T1"
    ],
    "temperature": {
-    "n": 66360,
-    "median_abs": 0.013582356975007315,
-    "p95_abs": 0.2206677984525754,
-    "mean_signed": -0.04226729452399649
+    "n": 39097,
+    "median_abs": 0.010040283203125,
+    "p95_abs": 0.09752807617187464,
+    "mean_signed": -0.019802483883733887
    },
    "block_residual": {
-    "n": 61438,
-    "median_abs": 0.0215642881799738,
-    "p95_abs": 0.18270065470936175,
-    "mean_signed": 1.5451106725080468e-15
+    "n": 35974,
+    "median_abs": 0.01243947446346283,
+    "p95_abs": 0.10887678861618041,
+    "mean_signed": -2.849835700757808e-09
    },
-   "berlin_cells_clear_in_both": 38583,
-   "berlin_cells_clear_only_north": 974,
-   "berlin_cells_clear_only_south": 11978,
+   "berlin_cells_clear_in_both": 39097,
+   "berlin_cells_clear_only_north": 1104,
+   "berlin_cells_clear_only_south": 11682,
    "frame_length_km": 196.25635987929488,
    "centre_distance_km": 162.87362419487891,
    "along_track_overlap_km": 33.38273568441596,
-   "berlin_grid_share_in_both": 0.4938969152887456
+   "berlin_grid_share_in_both": 0.49263051294185134
   },
   {
    "day": "20230510",
@@ -3339,24 +2982,24 @@
     "LC09_L2SP_193024_20230510_02_T1"
    ],
    "temperature": {
-    "n": 78762,
-    "median_abs": 0.04883496074995719,
-    "p95_abs": 0.7114839346350065,
-    "mean_signed": -0.13612294505658246
+    "n": 42031,
+    "median_abs": 0.034912109375,
+    "p95_abs": 0.5545501708984375,
+    "mean_signed": -0.08102210714822096
    },
    "block_residual": {
-    "n": 77982,
-    "median_abs": 0.0872433687360683,
-    "p95_abs": 0.47758267359901935,
-    "mean_signed": -2.889478499708176e-15
+    "n": 40409,
+    "median_abs": 0.03967607021331787,
+    "p95_abs": 0.357164192199707,
+    "mean_signed": -4.484103088842062e-10
    },
-   "berlin_cells_clear_in_both": 41145,
-   "berlin_cells_clear_only_north": 45741,
-   "berlin_cells_clear_only_south": 613,
+   "berlin_cells_clear_in_both": 42031,
+   "berlin_cells_clear_only_north": 44537,
+   "berlin_cells_clear_only_south": 627,
    "frame_length_km": 196.2602994882241,
    "centre_distance_km": 162.85929591113717,
    "along_track_overlap_km": 33.40100357708693,
-   "berlin_grid_share_in_both": 0.44804088676286086
+   "berlin_grid_share_in_both": 0.44945616654039194
   },
   {
    "day": "20230511",
@@ -3367,24 +3010,24 @@
     "LC08_L2SP_192024_20230511_02_T1"
    ],
    "temperature": {
-    "n": 29355,
-    "median_abs": 0.0031445783999970445,
-    "p95_abs": 0.15335715784494797,
-    "mean_signed": -0.02260050517746095
+    "n": 21396,
+    "median_abs": 0.002685546875,
+    "p95_abs": 0.0511627197265625,
+    "mean_signed": -0.013379621692942023
    },
    "block_residual": {
-    "n": 23461,
-    "median_abs": 0.008796518614246907,
-    "p95_abs": 0.1553968612799963,
-    "mean_signed": 3.2224435055997044e-16
+    "n": 17401,
+    "median_abs": 0.003922015428543091,
+    "p95_abs": 0.11220169067382812,
+    "mean_signed": 5.644988920749938e-09
    },
-   "berlin_cells_clear_in_both": 20978,
-   "berlin_cells_clear_only_north": 240,
-   "berlin_cells_clear_only_south": 16203,
+   "berlin_cells_clear_in_both": 21396,
+   "berlin_cells_clear_only_north": 347,
+   "berlin_cells_clear_only_south": 16044,
    "frame_length_km": 196.24196110096295,
    "centre_distance_km": 162.90737640358617,
    "along_track_overlap_km": 33.33458469737676,
-   "berlin_grid_share_in_both": 0.5055915158281123
+   "berlin_grid_share_in_both": 0.504295127325989
   },
   {
    "day": "20230518",
@@ -3395,24 +3038,24 @@
     "LC08_L2SP_193024_20230518_02_T1"
    ],
    "temperature": {
-    "n": 2762,
-    "median_abs": 0.018820472625009188,
-    "p95_abs": 0.3230293796549686,
-    "mean_signed": -0.03359993998538516
+    "n": 1395,
+    "median_abs": 0.015777587890625,
+    "p95_abs": 0.21184997558593743,
+    "mean_signed": -0.027258125770049282
    },
    "block_residual": {
-    "n": 1110,
-    "median_abs": 0.03227286452226963,
-    "p95_abs": 0.29671525270869076,
-    "mean_signed": 4.045612693697147e-15
+    "n": 511,
+    "median_abs": 0.029835224151611328,
+    "p95_abs": 0.22441665083169937,
+    "mean_signed": -8.631592329777504e-09
    },
-   "berlin_cells_clear_in_both": 1411,
-   "berlin_cells_clear_only_north": 2660,
+   "berlin_cells_clear_in_both": 1395,
+   "berlin_cells_clear_only_north": 2640,
    "berlin_cells_clear_only_south": 419,
    "frame_length_km": 196.2441055923202,
    "centre_distance_km": 162.9442819014299,
    "along_track_overlap_km": 33.29982369089031,
-   "berlin_grid_share_in_both": 0.4779150242911015
+   "berlin_grid_share_in_both": 0.47925370371599607
   },
   {
    "day": "20230519",
@@ -3423,24 +3066,24 @@
     "LC09_L2SP_192024_20230519_02_T1"
    ],
    "temperature": {
-    "n": 2897,
-    "median_abs": 0.010254060000022491,
-    "p95_abs": 0.04343619816002046,
-    "mean_signed": -0.006271102185639964
+    "n": 2681,
+    "median_abs": 0.01007080078125,
+    "p95_abs": 0.039398193359375,
+    "mean_signed": -0.00040598282036786646
    },
    "block_residual": {
-    "n": 1323,
-    "median_abs": 0.010270778576057182,
-    "p95_abs": 0.037294537960997305,
-    "mean_signed": 8.120488408686859e-15
+    "n": 1322,
+    "median_abs": 0.010253727436065674,
+    "p95_abs": 0.037292900681495676,
+    "mean_signed": 7.253326383960257e-09
    },
-   "berlin_cells_clear_in_both": 2676,
-   "berlin_cells_clear_only_north": 1410,
-   "berlin_cells_clear_only_south": 771,
+   "berlin_cells_clear_in_both": 2681,
+   "berlin_cells_clear_only_north": 1438,
+   "berlin_cells_clear_only_south": 767,
    "frame_length_km": 196.26052108983603,
    "centre_distance_km": 162.85768747106195,
    "along_track_overlap_km": 33.40283361877408,
-   "berlin_grid_share_in_both": 0.5137263939823329
+   "berlin_grid_share_in_both": 0.5124091468182757
   },
   {
    "day": "20230526",
@@ -3451,24 +3094,24 @@
     "LC09_L2SP_193024_20230526_02_T1"
    ],
    "temperature": {
-    "n": 78153,
-    "median_abs": 0.049347663749983894,
-    "p95_abs": 0.7153522787699899,
-    "mean_signed": -0.13416957291161377
+    "n": 42326,
+    "median_abs": 0.036041259765625,
+    "p95_abs": 0.5627593994140625,
+    "mean_signed": -0.07987992152799107
    },
    "block_residual": {
-    "n": 77195,
-    "median_abs": 0.0858269094524644,
-    "p95_abs": 0.4815182046137524,
-    "mean_signed": 1.248868947314339e-15
+    "n": 40716,
+    "median_abs": 0.03862714767456055,
+    "p95_abs": 0.36044618487358093,
+    "mean_signed": 1.6864267760041685e-09
    },
-   "berlin_cells_clear_in_both": 41436,
-   "berlin_cells_clear_only_north": 47166,
+   "berlin_cells_clear_in_both": 42326,
+   "berlin_cells_clear_only_north": 45953,
    "berlin_cells_clear_only_south": 15,
    "frame_length_km": 196.25585156363434,
    "centre_distance_km": 162.8862571744153,
    "along_track_overlap_km": 33.36959438921904,
-   "berlin_grid_share_in_both": 0.447813879083459
+   "berlin_grid_share_in_both": 0.44922974093196294
   },
   {
    "day": "20230527",
@@ -3479,24 +3122,24 @@
     "LC08_L2SP_192024_20230527_02_T1"
    ],
    "temperature": {
-    "n": 76658,
-    "median_abs": 0.029506057649996364,
-    "p95_abs": 0.31471205523752394,
-    "mean_signed": -0.060525544934739696
+    "n": 40496,
+    "median_abs": 0.023223876953125,
+    "p95_abs": 0.17450714111328125,
+    "mean_signed": -0.034239237320748114
    },
    "block_residual": {
-    "n": 76040,
-    "median_abs": 0.039011656720504106,
-    "p95_abs": 0.24299732576772612,
-    "mean_signed": -2.143962720841628e-15
+    "n": 39140,
+    "median_abs": 0.026728808879852295,
+    "p95_abs": 0.1731953620910643,
+    "mean_signed": -7.035602100913252e-10
    },
-   "berlin_cells_clear_in_both": 39543,
-   "berlin_cells_clear_only_north": 1,
-   "berlin_cells_clear_only_south": 18345,
+   "berlin_cells_clear_in_both": 40496,
+   "berlin_cells_clear_only_north": 0,
+   "berlin_cells_clear_only_south": 17786,
    "frame_length_km": 196.25661902457847,
    "centre_distance_km": 162.94021402020076,
    "along_track_overlap_km": 33.31640500437774,
-   "berlin_grid_share_in_both": 0.4302333387688944
+   "berlin_grid_share_in_both": 0.4291301763617947
   },
   {
    "day": "20230603",
@@ -3507,24 +3150,24 @@
     "LC08_L2SP_193024_20230603_02_T1"
    ],
    "temperature": {
-    "n": 32105,
-    "median_abs": 0.016415041050038326,
-    "p95_abs": 0.16553470859994343,
-    "mean_signed": -0.022464940082047125
+    "n": 20123,
+    "median_abs": 0.015960693359375,
+    "p95_abs": 0.11312561035156243,
+    "mean_signed": -0.014257326293393288
    },
    "block_residual": {
-    "n": 25937,
-    "median_abs": 0.024145747785098592,
-    "p95_abs": 0.14186199258349394,
-    "mean_signed": 2.522526703504261e-15
+    "n": 16519,
+    "median_abs": 0.019801825284957886,
+    "p95_abs": 0.11006283760070798,
+    "mean_signed": 3.824742744740206e-10
    },
-   "berlin_cells_clear_in_both": 19588,
-   "berlin_cells_clear_only_north": 37224,
-   "berlin_cells_clear_only_south": 2134,
+   "berlin_cells_clear_in_both": 20123,
+   "berlin_cells_clear_only_north": 36453,
+   "berlin_cells_clear_only_south": 2164,
    "frame_length_km": 196.2450363925416,
    "centre_distance_km": 162.94382281055215,
    "along_track_overlap_km": 33.30121358198946,
-   "berlin_grid_share_in_both": 0.48580473632313514
+   "berlin_grid_share_in_both": 0.4871231857171784
   },
   {
    "day": "20230604",
@@ -3535,24 +3178,24 @@
     "LC09_L2SP_192024_20230604_02_T1"
    ],
    "temperature": {
-    "n": 95115,
-    "median_abs": 0.009203018850087119,
-    "p95_abs": 0.21333828181500963,
-    "mean_signed": -0.02842795060723063
+    "n": 55329,
+    "median_abs": 0.00848388671875,
+    "p95_abs": 0.10319824218749996,
+    "mean_signed": -0.01720551976144263
    },
    "block_residual": {
-    "n": 94378,
-    "median_abs": 0.02108518837329143,
-    "p95_abs": 0.17959776736271635,
-    "mean_signed": 2.1122493583764616e-15
+    "n": 53793,
+    "median_abs": 0.013309329748153687,
+    "p95_abs": 0.12879865169525137,
+    "mean_signed": -2.4022246414290294e-09
    },
-   "berlin_cells_clear_in_both": 54298,
-   "berlin_cells_clear_only_north": 405,
-   "berlin_cells_clear_only_south": 16316,
+   "berlin_cells_clear_in_both": 55329,
+   "berlin_cells_clear_only_north": 404,
+   "berlin_cells_clear_only_south": 15656,
    "frame_length_km": 196.27297344111233,
    "centre_distance_km": 162.8910368926415,
    "along_track_overlap_km": 33.38193654847084,
-   "berlin_grid_share_in_both": 0.5354700369826624
+   "berlin_grid_share_in_both": 0.534097036887835
   },
   {
    "day": "20230611",
@@ -3563,24 +3206,24 @@
     "LC09_L2SP_193024_20230611_02_T1"
    ],
    "temperature": {
-    "n": 70789,
-    "median_abs": 0.05614952355006153,
-    "p95_abs": 0.7045820977500167,
-    "mean_signed": -0.1327700392041389
+    "n": 35355,
+    "median_abs": 0.03924560546875,
+    "p95_abs": 0.5596191406249997,
+    "mean_signed": -0.07799516196905715
    },
    "block_residual": {
-    "n": 69182,
-    "median_abs": 0.09058276602306137,
-    "p95_abs": 0.47293883911715107,
-    "mean_signed": -5.143531584352261e-16
+    "n": 33171,
+    "median_abs": 0.0415826141834259,
+    "p95_abs": 0.3560398817062378,
+    "mean_signed": 7.115685263237026e-10
    },
-   "berlin_cells_clear_in_both": 34698,
-   "berlin_cells_clear_only_north": 38925,
-   "berlin_cells_clear_only_south": 190,
+   "berlin_cells_clear_in_both": 35355,
+   "berlin_cells_clear_only_north": 38004,
+   "berlin_cells_clear_only_south": 192,
    "frame_length_km": 196.2736896962542,
    "centre_distance_km": 162.95597772646087,
    "along_track_overlap_km": 33.317711969793336,
-   "berlin_grid_share_in_both": 0.4365789931226201
+   "berlin_grid_share_in_both": 0.43802366237102364
   },
   {
    "day": "20230612",
@@ -3591,24 +3234,24 @@
     "LC08_L2SP_192024_20230612_02_T1"
    ],
    "temperature": {
-    "n": 19340,
-    "median_abs": 0.007647819749990958,
-    "p95_abs": 0.33999472192505475,
-    "mean_signed": -0.03881053368936862
+    "n": 9586,
+    "median_abs": 0.00494384765625,
+    "p95_abs": 0.2017364501953125,
+    "mean_signed": -0.026007636563901784
    },
    "block_residual": {
-    "n": 16232,
-    "median_abs": 0.03223066665705687,
-    "p95_abs": 0.27996873600906386,
-    "mean_signed": 1.4322916654799457e-15
+    "n": 7725,
+    "median_abs": 0.013891458511352539,
+    "p95_abs": 0.18709259033203107,
+    "mean_signed": -3.79617937085186e-09
    },
-   "berlin_cells_clear_in_both": 9473,
-   "berlin_cells_clear_only_north": 249,
-   "berlin_cells_clear_only_south": 2269,
+   "berlin_cells_clear_in_both": 9586,
+   "berlin_cells_clear_only_north": 270,
+   "berlin_cells_clear_only_south": 2271,
    "frame_length_km": 196.2483077988727,
    "centre_distance_km": 162.9709275428919,
    "along_track_overlap_km": 33.277380255980795,
-   "berlin_grid_share_in_both": 0.42854943684166497
+   "berlin_grid_share_in_both": 0.4274505921318145
   },
   {
    "day": "20230619",
@@ -3630,7 +3273,7 @@
    "frame_length_km": 196.23518269554478,
    "centre_distance_km": 162.9168580165301,
    "along_track_overlap_km": 33.31832467901468,
-   "berlin_grid_share_in_both": 0.4847106252600389
+   "berlin_grid_share_in_both": 0.4860318800670644
   },
   {
    "day": "20230620",
@@ -3652,7 +3295,7 @@
    "frame_length_km": 196.2751889212057,
    "centre_distance_km": 162.88640027307102,
    "along_track_overlap_km": 33.38878864813468,
-   "berlin_grid_share_in_both": 0.446146553435093
+   "berlin_grid_share_in_both": 0.4450025879134646
   },
   {
    "day": "20230627",
@@ -3663,46 +3306,24 @@
     "LC09_L2SP_193024_20230627_02_T1"
    ],
    "temperature": {
-    "n": 16897,
-    "median_abs": 0.0033923848500876375,
-    "p95_abs": 0.07666277058001425,
-    "mean_signed": -0.01133824587025566
+    "n": 12560,
+    "median_abs": 0.00262451171875,
+    "p95_abs": 0.023866271972656228,
+    "mean_signed": -0.006248306468793541
    },
    "block_residual": {
-    "n": 14600,
-    "median_abs": 0.005995634332549571,
-    "p95_abs": 0.09904601624658652,
-    "mean_signed": -1.8221041114286403e-15
+    "n": 11217,
+    "median_abs": 0.0033911094069480896,
+    "p95_abs": 0.059360551834106386,
+    "mean_signed": 1.4054941654961794e-09
    },
-   "berlin_cells_clear_in_both": 12130,
-   "berlin_cells_clear_only_north": 26113,
-   "berlin_cells_clear_only_south": 135,
+   "berlin_cells_clear_in_both": 12560,
+   "berlin_cells_clear_only_north": 25540,
+   "berlin_cells_clear_only_south": 152,
    "frame_length_km": 196.24950155552384,
    "centre_distance_km": 162.97671154503695,
    "along_track_overlap_km": 33.27279001048687,
-   "berlin_grid_share_in_both": 0.47538957599695336
-  },
-  {
-   "day": "20230628",
-   "platform": "LC08",
-   "path": "192",
-   "frames": [
-    "LC08_L2SP_192023_20230628_02_T2",
-    "LC08_L2SP_192024_20230628_02_T1"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 974,
-   "frame_length_km": 196.25661477287906,
-   "centre_distance_km": 162.9067981584488,
-   "along_track_overlap_km": 33.34981661443025,
-   "berlin_grid_share_in_both": 0.43025035518453536
+   "berlin_grid_share_in_both": 0.4767347309302945
   },
   {
    "day": "20230705",
@@ -3724,7 +3345,7 @@
    "frame_length_km": 196.26288852938916,
    "centre_distance_km": 162.99378927821164,
    "along_track_overlap_km": 33.26909925117754,
-   "berlin_grid_share_in_both": 0.47686139851085513
+   "berlin_grid_share_in_both": 0.4782027795403145
   },
   {
    "day": "20230706",
@@ -3735,24 +3356,24 @@
     "LC09_L2SP_192024_20230706_02_T1"
    ],
    "temperature": {
-    "n": 18677,
-    "median_abs": 0.011638358100015012,
-    "p95_abs": 0.1103234315399846,
-    "mean_signed": -0.01958329374061366
+    "n": 14344,
+    "median_abs": 0.01141357421875,
+    "p95_abs": 0.07655944824218741,
+    "mean_signed": -0.014223374272616163
    },
    "block_residual": {
-    "n": 15093,
-    "median_abs": 0.018224942605229444,
-    "p95_abs": 0.13191338715126893,
-    "mean_signed": 8.368520288127967e-15
+    "n": 12109,
+    "median_abs": 0.015520751476287842,
+    "p95_abs": 0.10617680549621582,
+    "mean_signed": -7.235843590969182e-10
    },
-   "berlin_cells_clear_in_both": 14163,
-   "berlin_cells_clear_only_north": 1451,
-   "berlin_cells_clear_only_south": 958,
+   "berlin_cells_clear_in_both": 14344,
+   "berlin_cells_clear_only_north": 1647,
+   "berlin_cells_clear_only_south": 817,
    "frame_length_km": 196.24028018993883,
    "centre_distance_km": 162.87754184595835,
    "along_track_overlap_km": 33.36273834398048,
-   "berlin_grid_share_in_both": 0.46561762589428807
+   "berlin_grid_share_in_both": 0.4644237345458411
   },
   {
    "day": "20230713",
@@ -3763,24 +3384,24 @@
     "LC09_L2SP_193024_20230713_02_T1"
    ],
    "temperature": {
-    "n": 9775,
-    "median_abs": 0.012672309149991179,
-    "p95_abs": 0.21788083039502337,
-    "mean_signed": -0.02480069778390883
+    "n": 7983,
+    "median_abs": 0.012603759765625,
+    "p95_abs": 0.22834472656249993,
+    "mean_signed": -0.026263669336647016
    },
    "block_residual": {
-    "n": 8264,
-    "median_abs": 0.02303282979161736,
-    "p95_abs": 0.17770436493805447,
-    "mean_signed": 3.6249372869852156e-15
+    "n": 6925,
+    "median_abs": 0.022836953401565552,
+    "p95_abs": 0.18068652153015086,
+    "mean_signed": -9.123599098437296e-10
    },
-   "berlin_cells_clear_in_both": 7772,
-   "berlin_cells_clear_only_north": 13885,
-   "berlin_cells_clear_only_south": 298,
+   "berlin_cells_clear_in_both": 7983,
+   "berlin_cells_clear_only_north": 13600,
+   "berlin_cells_clear_only_south": 325,
    "frame_length_km": 196.27182169406768,
    "centre_distance_km": 162.99006977747177,
    "along_track_overlap_km": 33.28175191659591,
-   "berlin_grid_share_in_both": 0.4665296457636297
+   "berlin_grid_share_in_both": 0.4678975184667999
   },
   {
    "day": "20230714",
@@ -3791,24 +3412,24 @@
     "LC08_L2SP_192024_20230714_02_T1"
    ],
    "temperature": {
-    "n": 17232,
-    "median_abs": 0.01644067619994871,
-    "p95_abs": 0.1895804792999911,
-    "mean_signed": -0.040978067237150695
+    "n": 10601,
+    "median_abs": 0.013275146484375,
+    "p95_abs": 0.133209228515625,
+    "mean_signed": -0.030490658978405635
    },
    "block_residual": {
-    "n": 12644,
-    "median_abs": 0.024976299393472345,
-    "p95_abs": 0.15800343051438956,
-    "mean_signed": 9.117245606589581e-15
+    "n": 7205,
+    "median_abs": 0.016831154003739357,
+    "p95_abs": 0.129313588142395,
+    "mean_signed": 5.890146592690826e-09
    },
-   "berlin_cells_clear_in_both": 10345,
-   "berlin_cells_clear_only_north": 1648,
-   "berlin_cells_clear_only_south": 8480,
+   "berlin_cells_clear_in_both": 10601,
+   "berlin_cells_clear_only_north": 1828,
+   "berlin_cells_clear_only_south": 8292,
    "frame_length_km": 196.28544880447117,
    "centre_distance_km": 162.97277219459275,
    "along_track_overlap_km": 33.31267660987843,
-   "berlin_grid_share_in_both": 0.4328991219062619
+   "berlin_grid_share_in_both": 0.4317891241577843
   },
   {
    "day": "20230721",
@@ -3830,7 +3451,7 @@
    "frame_length_km": 196.2736836042409,
    "centre_distance_km": 162.97987483269623,
    "along_track_overlap_km": 33.29380877154466,
-   "berlin_grid_share_in_both": 0.48495442619432333
+   "berlin_grid_share_in_both": 0.48627505587074815
   },
   {
    "day": "20230722",
@@ -3852,7 +3473,7 @@
    "frame_length_km": 196.28128171967018,
    "centre_distance_km": 162.98123611687797,
    "along_track_overlap_km": 33.3000456027922,
-   "berlin_grid_share_in_both": 0.43613586496391105
+   "berlin_grid_share_in_both": 0.43501756787426
   },
   {
    "day": "20230729",
@@ -3874,7 +3495,7 @@
    "frame_length_km": 196.25396350227248,
    "centre_distance_km": 162.98142026830703,
    "along_track_overlap_km": 33.272543233965465,
-   "berlin_grid_share_in_both": 0.47549039936104937
+   "berlin_grid_share_in_both": 0.47683529577294415
   },
   {
    "day": "20230730",
@@ -3885,68 +3506,24 @@
     "LC08_L2SP_192024_20230730_02_T1"
    ],
    "temperature": {
-    "n": 18052,
-    "median_abs": 0.009519185700014532,
-    "p95_abs": 0.25531242192000464,
-    "mean_signed": -0.02678154576597002
+    "n": 5127,
+    "median_abs": 0.009124755859375,
+    "p95_abs": 0.09650878906249977,
+    "mean_signed": -0.011371901980705701
    },
    "block_residual": {
-    "n": 13899,
-    "median_abs": 0.027911781748287012,
-    "p95_abs": 0.19602295830456376,
-    "mean_signed": -4.187902792536687e-15
+    "n": 3364,
+    "median_abs": 0.007339224219322205,
+    "p95_abs": 0.08633632659912105,
+    "mean_signed": 6.077405689808302e-09
    },
-   "berlin_cells_clear_in_both": 4973,
-   "berlin_cells_clear_only_north": 475,
-   "berlin_cells_clear_only_south": 4565,
+   "berlin_cells_clear_in_both": 5127,
+   "berlin_cells_clear_only_north": 500,
+   "berlin_cells_clear_only_south": 4454,
    "frame_length_km": 196.2710349250133,
    "centre_distance_km": 162.91932905916312,
    "along_track_overlap_km": 33.35170586585021,
-   "berlin_grid_share_in_both": 0.43722068001600856
-  },
-  {
-   "day": "20230806",
-   "platform": "LC08",
-   "path": "193",
-   "frames": [
-    "LC08_L2SP_193023_20230806_02_T2",
-    "LC08_L2SP_193024_20230806_02_T2"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.25395688733644,
-   "centre_distance_km": 162.91838993891278,
-   "along_track_overlap_km": 33.335566948423654,
-   "berlin_grid_share_in_both": 0.47975926439677646
-  },
-  {
-   "day": "20230807",
-   "platform": "LC09",
-   "path": "192",
-   "frames": [
-    "LC09_L2SP_192023_20230807_02_T2",
-    "LC09_L2SP_192024_20230807_02_T1"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 0,
-   "frame_length_km": 196.2937602108815,
-   "centre_distance_km": 162.96632471152842,
-   "along_track_overlap_km": 33.32743549935307,
-   "berlin_grid_share_in_both": 0.4472516157297589
+   "berlin_grid_share_in_both": 0.43609960134930087
   },
   {
    "day": "20230814",
@@ -3957,24 +3534,24 @@
     "LC09_L2SP_193024_20230814_02_T1"
    ],
    "temperature": {
-    "n": 78219,
-    "median_abs": 0.014500949850003053,
-    "p95_abs": 0.1965831477749926,
-    "mean_signed": -0.04009258148036678
+    "n": 44226,
+    "median_abs": 0.01287841796875,
+    "p95_abs": 0.14080047607421875,
+    "mean_signed": -0.03198347556155987
    },
    "block_residual": {
-    "n": 76707,
-    "median_abs": 0.01540527249153456,
-    "p95_abs": 0.14707617580945656,
-    "mean_signed": -2.2624135708872316e-15
+    "n": 42248,
+    "median_abs": 0.009367048740386963,
+    "p95_abs": 0.11887458786368374,
+    "mean_signed": 9.367895348333377e-10
    },
-   "berlin_cells_clear_in_both": 43412,
-   "berlin_cells_clear_only_north": 42818,
-   "berlin_cells_clear_only_south": 106,
+   "berlin_cells_clear_in_both": 44226,
+   "berlin_cells_clear_only_north": 41694,
+   "berlin_cells_clear_only_south": 112,
    "frame_length_km": 196.2880055588102,
    "centre_distance_km": 162.95663444252799,
    "along_track_overlap_km": 33.33137111628221,
-   "berlin_grid_share_in_both": 0.47881156995908086
+   "berlin_grid_share_in_both": 0.4801479505489294
   },
   {
    "day": "20230815",
@@ -3985,24 +3562,21 @@
     "LC08_L2SP_192024_20230815_02_T1"
    ],
    "temperature": {
-    "n": 681,
-    "median_abs": 0.016491946499968435,
-    "p95_abs": 0.27916678349998847,
-    "mean_signed": -0.05511133134449314
+    "n": 20,
+    "median_abs": 0.0587310791015625,
+    "p95_abs": 0.08356323242187501,
+    "mean_signed": -0.0415924072265625
    },
    "block_residual": {
-    "n": 322,
-    "median_abs": 0.026794372600022598,
-    "p95_abs": 0.19035538926048898,
-    "mean_signed": -4.7663736311857655e-15
+    "n": 0
    },
-   "berlin_cells_clear_in_both": 12,
-   "berlin_cells_clear_only_north": 175,
-   "berlin_cells_clear_only_south": 693,
+   "berlin_cells_clear_in_both": 20,
+   "berlin_cells_clear_only_north": 269,
+   "berlin_cells_clear_only_south": 685,
    "frame_length_km": 196.223634537654,
    "centre_distance_km": 162.94251933658458,
    "along_track_overlap_km": 33.28111520106942,
-   "berlin_grid_share_in_both": 0.43293031574840085
+   "berlin_grid_share_in_both": 0.4318202380157126
   },
   {
    "day": "20230822",
@@ -4013,24 +3587,21 @@
     "LC08_L2SP_193024_20230822_02_T1"
    ],
    "temperature": {
-    "n": 486,
-    "median_abs": 0.05063796630003026,
-    "p95_abs": 0.12899607480001407,
-    "mean_signed": -0.06132747220185209
+    "n": 16,
+    "median_abs": 0.016845703125,
+    "p95_abs": 0.15132904052734375,
+    "mean_signed": -0.035732269287109375
    },
    "block_residual": {
-    "n": 190,
-    "median_abs": 0.029933917518775388,
-    "p95_abs": 0.06335855498249997,
-    "mean_signed": -2.6925829986698534e-15
+    "n": 0
    },
    "berlin_cells_clear_in_both": 16,
-   "berlin_cells_clear_only_north": 1313,
+   "berlin_cells_clear_only_north": 1309,
    "berlin_cells_clear_only_south": 40,
    "frame_length_km": 196.235182149122,
    "centre_distance_km": 162.94136614484253,
    "along_track_overlap_km": 33.29381600427948,
-   "berlin_grid_share_in_both": 0.4745274770029899
+   "berlin_grid_share_in_both": 0.475874842446572
   },
   {
    "day": "20230823",
@@ -4041,46 +3612,21 @@
     "LC09_L2SP_192024_20230823_02_T1"
    ],
    "temperature": {
-    "n": 671,
-    "median_abs": 0.019739065500004926,
-    "p95_abs": 0.11338854097502349,
-    "mean_signed": -0.021622567713261282
+    "n": 65,
+    "median_abs": 0.02410888671875,
+    "p95_abs": 0.06929321289062498,
+    "mean_signed": -0.004169640174278846
    },
    "block_residual": {
-    "n": 235,
-    "median_abs": 0.02234416640993686,
-    "p95_abs": 0.1489761904637645,
-    "mean_signed": -1.4029439548624957e-14
+    "n": 0
    },
    "berlin_cells_clear_in_both": 65,
-   "berlin_cells_clear_only_north": 1205,
+   "berlin_cells_clear_only_north": 1261,
    "berlin_cells_clear_only_south": 64,
    "frame_length_km": 196.2854441450811,
    "centre_distance_km": 162.94214821833464,
    "along_track_overlap_km": 33.34329592674648,
-   "berlin_grid_share_in_both": 0.440959526513472
-  },
-  {
-   "day": "20230830",
-   "platform": "LC09",
-   "path": "193",
-   "frames": [
-    "LC09_L2SP_193023_20230830_02_T2",
-    "LC09_L2SP_193024_20230830_02_T1"
-   ],
-   "temperature": {
-    "n": 0
-   },
-   "block_residual": {
-    "n": 0
-   },
-   "berlin_cells_clear_in_both": 0,
-   "berlin_cells_clear_only_north": 0,
-   "berlin_cells_clear_only_south": 85,
-   "frame_length_km": 196.28260750744863,
-   "centre_distance_km": 162.98588329446847,
-   "along_track_overlap_km": 33.29672421298019,
-   "berlin_grid_share_in_both": 0.4709009780029343
+   "berlin_grid_share_in_both": 0.4398288610608733
   },
   {
    "day": "20230831",
@@ -4091,24 +3637,24 @@
     "LC08_L2SP_192024_20230831_02_T1"
    ],
    "temperature": {
-    "n": 11021,
-    "median_abs": 0.008527959900050064,
-    "p95_abs": 0.21219068160002053,
-    "mean_signed": -0.03874231491775987
+    "n": 7459,
+    "median_abs": 0.00689697265625,
+    "p95_abs": 0.13266296386718732,
+    "mean_signed": -0.02681893684826007
    },
    "block_residual": {
-    "n": 8430,
-    "median_abs": 0.019270175350925456,
-    "p95_abs": 0.1816532990787294,
-    "mean_signed": -5.394393248949753e-16
+    "n": 5530,
+    "median_abs": 0.013200312852859497,
+    "p95_abs": 0.15790624618530275,
+    "mean_signed": -2.2095754115269983e-09
    },
-   "berlin_cells_clear_in_both": 7345,
-   "berlin_cells_clear_only_north": 1486,
-   "berlin_cells_clear_only_south": 1984,
+   "berlin_cells_clear_in_both": 7459,
+   "berlin_cells_clear_only_north": 1562,
+   "berlin_cells_clear_only_south": 2003,
    "frame_length_km": 196.26686804058264,
    "centre_distance_km": 162.91436261163503,
    "along_track_overlap_km": 33.352505428947595,
-   "berlin_grid_share_in_both": 0.42921513318679355
+   "berlin_grid_share_in_both": 0.4281145815632377
   },
   {
    "day": "20230907",
@@ -4119,24 +3665,24 @@
     "LC08_L2SP_193024_20230907_02_T1"
    ],
    "temperature": {
-    "n": 74067,
-    "median_abs": 0.0033325695000030464,
-    "p95_abs": 0.19124334602998921,
-    "mean_signed": -0.024371936319514016
+    "n": 42075,
+    "median_abs": 0.002960205078125,
+    "p95_abs": 0.14288940429687447,
+    "mean_signed": -0.01934668447457108
    },
    "block_residual": {
-    "n": 71484,
-    "median_abs": 0.01579487847340033,
-    "p95_abs": 0.15849535933266734,
-    "mean_signed": -1.1426891738428335e-15
+    "n": 39335,
+    "median_abs": 0.00820833444595337,
+    "p95_abs": 0.13458544015884397,
+    "mean_signed": 2.1699211316672518e-09
    },
-   "berlin_cells_clear_in_both": 41324,
-   "berlin_cells_clear_only_north": 42106,
-   "berlin_cells_clear_only_south": 343,
+   "berlin_cells_clear_in_both": 42075,
+   "berlin_cells_clear_only_north": 41068,
+   "berlin_cells_clear_only_south": 352,
    "frame_length_km": 196.23166123010125,
    "centre_distance_km": 162.9775818416532,
    "along_track_overlap_km": 33.254079388448034,
-   "berlin_grid_share_in_both": 0.48602501794008734
+   "berlin_grid_share_in_both": 0.4873429025094717
   },
   {
    "day": "20230908",
@@ -4147,24 +3693,24 @@
     "LC09_L2SP_192024_20230908_02_T1"
    ],
    "temperature": {
-    "n": 79037,
-    "median_abs": 0.0051184849500032215,
-    "p95_abs": 0.20211264963005512,
-    "mean_signed": -0.024889734611613364
+    "n": 42942,
+    "median_abs": 0.0045166015625,
+    "p95_abs": 0.08086853027343732,
+    "mean_signed": -0.0142311258579432
    },
    "block_residual": {
-    "n": 77848,
-    "median_abs": 0.016182188437511513,
-    "p95_abs": 0.1712377347852964,
-    "mean_signed": -2.380402136037331e-16
+    "n": 41299,
+    "median_abs": 0.006968259811401367,
+    "p95_abs": 0.1244094640016555,
+    "mean_signed": 8.486290559162057e-10
    },
-   "berlin_cells_clear_in_both": 41977,
-   "berlin_cells_clear_only_north": 993,
-   "berlin_cells_clear_only_south": 16385,
+   "berlin_cells_clear_in_both": 42942,
+   "berlin_cells_clear_only_north": 1013,
+   "berlin_cells_clear_only_south": 15808,
    "frame_length_km": 196.27934326918236,
    "centre_distance_km": 162.89097943389731,
    "along_track_overlap_km": 33.38836383528507,
-   "berlin_grid_share_in_both": 0.463263505470196
+   "berlin_grid_share_in_both": 0.46207565032796477
   },
   {
    "day": "20230915",
@@ -4175,24 +3721,24 @@
     "LC09_L2SP_193024_20230915_02_T1"
    ],
    "temperature": {
-    "n": 71830,
-    "median_abs": 0.00239261400002988,
-    "p95_abs": 0.17781479995497027,
-    "mean_signed": -0.02300800414777602
+    "n": 40712,
+    "median_abs": 0.002105712890625,
+    "p95_abs": 0.12466125488281232,
+    "mean_signed": -0.017596613051357707
    },
    "block_residual": {
-    "n": 69503,
-    "median_abs": 0.013397523828245994,
-    "p95_abs": 0.149435605482557,
-    "mean_signed": 2.774166248591583e-15
+    "n": 38659,
+    "median_abs": 0.006516411900520325,
+    "p95_abs": 0.12393770813941955,
+    "mean_signed": -1.8563334203136606e-09
    },
-   "berlin_cells_clear_in_both": 39906,
-   "berlin_cells_clear_only_north": 44866,
-   "berlin_cells_clear_only_south": 45,
+   "berlin_cells_clear_in_both": 40712,
+   "berlin_cells_clear_only_north": 43762,
+   "berlin_cells_clear_only_south": 47,
    "frame_length_km": 196.25842873608414,
    "centre_distance_km": 162.98561773793966,
    "along_track_overlap_km": 33.27281099814447,
-   "berlin_grid_share_in_both": 0.46440183855557293
+   "berlin_grid_share_in_both": 0.4657751671746612
   },
   {
    "day": "20230916",
@@ -4203,24 +3749,24 @@
     "LC08_L2SP_192024_20230916_02_T1"
    ],
    "temperature": {
-    "n": 16147,
-    "median_abs": 0.00863904555001227,
-    "p95_abs": 0.24480628294503973,
-    "mean_signed": -0.03982961103571424
+    "n": 4999,
+    "median_abs": 0.011810302734375,
+    "p95_abs": 0.16529846191406225,
+    "mean_signed": -0.033952041873218396
    },
    "block_residual": {
-    "n": 13891,
-    "median_abs": 0.025046262216960713,
-    "p95_abs": 0.1872504631319032,
-    "mean_signed": 3.3964464512612953e-16
+    "n": 3858,
+    "median_abs": 0.013395383954048157,
+    "p95_abs": 0.1260466694831847,
+    "mean_signed": 1.2359697709740658e-09
    },
-   "berlin_cells_clear_in_both": 4838,
-   "berlin_cells_clear_only_north": 2323,
-   "berlin_cells_clear_only_south": 4740,
+   "berlin_cells_clear_in_both": 4999,
+   "berlin_cells_clear_only_north": 2408,
+   "berlin_cells_clear_only_south": 4536,
    "frame_length_km": 196.24830371846912,
    "centre_distance_km": 162.93334204191947,
    "along_track_overlap_km": 33.31496167654963,
-   "berlin_grid_share_in_both": 0.4372204564620234
+   "berlin_grid_share_in_both": 0.436099378368531
   },
   {
    "day": "20230923",
@@ -4231,16 +3777,16 @@
     "LC08_L2SP_193024_20230923_02_T1"
    ],
    "temperature": {
-    "n": 1491,
-    "median_abs": 0.04712595075000081,
-    "p95_abs": 0.4552759914749629,
-    "mean_signed": -0.08933759223832999
+    "n": 148,
+    "median_abs": 0.010467529296875,
+    "p95_abs": 0.4261306762695313,
+    "mean_signed": -0.07109935863597973
    },
    "block_residual": {
-    "n": 1207,
-    "median_abs": 0.05597957199989878,
-    "p95_abs": 0.3416693740778613,
-    "mean_signed": -1.2291741775203722e-14
+    "n": 64,
+    "median_abs": 0.10476160049438477,
+    "p95_abs": 0.42888708114624,
+    "mean_signed": 0.0
    },
    "berlin_cells_clear_in_both": 148,
    "berlin_cells_clear_only_north": 24,
@@ -4248,7 +3794,7 @@
    "frame_length_km": 196.2593612528718,
    "centre_distance_km": 162.92478843121714,
    "along_track_overlap_km": 33.33457282165467,
-   "berlin_grid_share_in_both": 0.4796045584932142
+   "berlin_grid_share_in_both": 0.480938905779129
   },
   {
    "day": "20230924",
@@ -4259,24 +3805,24 @@
     "LC09_L2SP_192024_20230924_02_T1"
    ],
    "temperature": {
-    "n": 45694,
-    "median_abs": 0.005229570599965427,
-    "p95_abs": 0.16826698833749554,
-    "mean_signed": -0.02083679900653807
+    "n": 24087,
+    "median_abs": 0.004119873046875,
+    "p95_abs": 0.03658142089843752,
+    "mean_signed": -0.009474750809727497
    },
    "block_residual": {
-    "n": 38856,
-    "median_abs": 0.014694666133408418,
-    "p95_abs": 0.14072021261269185,
-    "mean_signed": 3.072142773514948e-17
+    "n": 19568,
+    "median_abs": 0.0049353837966918945,
+    "p95_abs": 0.07373979985713953,
+    "mean_signed": 2.0103774200919133e-10
    },
-   "berlin_cells_clear_in_both": 23595,
-   "berlin_cells_clear_only_north": 118,
-   "berlin_cells_clear_only_south": 11040,
+   "berlin_cells_clear_in_both": 24087,
+   "berlin_cells_clear_only_north": 208,
+   "berlin_cells_clear_only_south": 10819,
    "frame_length_km": 196.26272053080845,
    "centre_distance_km": 162.88267826583248,
    "along_track_overlap_km": 33.380042264975955,
-   "berlin_grid_share_in_both": 0.44240242353342035
+   "berlin_grid_share_in_both": 0.44126805834487315
   }
  ]
 }
