@@ -21,7 +21,7 @@ from rasterio.transform import array_bounds
 from rasterio.warp import transform, transform_bounds
 from rasterio.windows import Window as RasterWindow
 
-from blst import grid, inputs, landsat, select, sentinel2, weather
+from blst import consistency, grid, inputs, landsat, select, sentinel2, weather
 from blst.channels import channels
 from blst.maps import checks, infer
 from blst.maps.reference.compare import area_mean, window_pixels
@@ -243,12 +243,15 @@ def reference_methods(
     fields = {"coarse": at(cfg.training.smooth_coarse).coarse}
     fit = tsharp_fit(cfg, case, base, window)
     fields["tsharp"] = tsharp.apply(cfg, fit, window[0], window[1], channel(base, "ndvi"))
+    # The window covers whole 1 km blocks (footprint).
+    blocks, passes = grid.block_mean(at(False).coarse, 100), cfg.correction.passes
     for variant in cfg.reference.forest.variants:
         name = f"forest-{variant}-fold{FOREST_FOLD}"
         w = at(forest.network_run(cfg, name).training.smooth_coarse)
         own = [inputs.ALL.index(c) for c in channels(variant)]
         w = dataclasses.replace(w, channels=w.channels[own])
-        fields[f"forest-{variant}"] = forest.fields(cfg, name, [w])[0]
+        field = forest.fields(cfg, name, [w])[0]
+        fields[f"forest-{variant}"] = consistency.match(field, w.valid, blocks, passes)
     pixels = checks.expand(base.valid)
     return {k: np.where(pixels, v, np.nan) for k, v in fields.items()}, base
 

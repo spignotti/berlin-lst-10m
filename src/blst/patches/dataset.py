@@ -43,6 +43,20 @@ def checking(cfg: "Settings", run: "Run") -> pd.DataFrame:
     return table.assign(known=known).reset_index(drop=True)
 
 
+def patch_cells(
+    cfg: "Settings", overpass: str, patches: pd.DataFrame, valid: np.ndarray, pred: np.ndarray
+) -> pd.DataFrame:
+    """overpass, row, col, lst, pred of the patches' valid cells (valid, pred: 100 m, area)."""
+    n, (r0, c0) = cfg.patches.cells, grid.offset(cfg, 100)
+    inside = np.zeros(valid.shape, bool)
+    for row, col in patches[["row", "col"]].itertuples(index=False):
+        inside[row - r0 : row - r0 + n, col - c0 : col - c0 + n] = True
+    r, c = np.nonzero(inside & valid)
+    lst = inputs.landsat(cfg, overpass)[r, c]
+    part = {"overpass": overpass, "row": r + r0, "col": c + c0, "lst": lst, "pred": pred[r, c]}
+    return pd.DataFrame(part)
+
+
 class Windows(Dataset):
     """Composed, scaled windows: (inputs, coarse K, target K, valid) as float32 tensors.
 

@@ -105,6 +105,11 @@ training:
   shifted_windows: true           # candidate 2: windows shifted off the fixed positions, never into held-out blocks
   ema: false                      # candidate 7: moving average of the weights, library default; the run keeps both
 
+# Correction of every network and forest prediction to the 1 km values it refines
+# (blst.consistency), the last candidate of the development (results/development_correction.csv).
+correction:
+  passes: 3                       # 0: none
+
 stages:
   development: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023], check_years: [2024]}
   comparison: {train_years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], check_years: [2025], test_years: [2026]}

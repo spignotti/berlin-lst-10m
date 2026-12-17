@@ -6,7 +6,7 @@ import pytest
 import yaml
 from synthetic import make_tree
 
-from blst import grid, inputs, patches
+from blst import consistency, grid, inputs, patches
 from blst.patches import folds
 from blst.reference import forest, tsharp
 from blst.settings import load
@@ -62,3 +62,19 @@ def test_forest_never_sees_a_cell_of_a_held_out_position(cfg):
         at = cells.assign(row=cells.row // n * n, col=cells.col // n * n)
         fold = at.merge(positions, on=["row", "col"], how="left").fold
         assert fold.notna().all() and not fold.isin([k, folds.NO_FOLD]).any()
+
+
+def test_correction_draws_the_block_means_to_the_coarse_values():
+    rng = np.random.default_rng(0)
+    valid = rng.random((60, 60)) > 0.1
+    cells = np.where(valid, 300 + rng.normal(size=(60, 60)), np.nan)
+    blocks = 300 + rng.normal(size=(6, 6))
+    before, after = (
+        np.abs(blocks - grid.block_mean(np.where(valid, v, np.nan), 10, skipna=True)).mean()
+        for v in (cells, consistency.match(cells, valid, blocks, 10))
+    )
+    assert after < 0.2 * before
+    # The 100 m cells of the corrected 10 m field are the corrected 100 m cells.
+    field = np.kron(cells, np.ones((10, 10)))
+    at_10m = grid.block_mean(consistency.match(field, valid, blocks, 3), 10)
+    assert np.allclose(at_10m[valid], consistency.match(cells, valid, blocks, 3)[valid], atol=1e-3)

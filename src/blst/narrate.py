@@ -150,18 +150,16 @@ STAGES = {
     ),
     "predict": Stage(
         "the network on a year it did not train on",
-        "applies a trained run to the patches of a check or test year",
+        "applies a trained run to the overpasses of a check or test year and corrects the "
+        "result to the 1 km input",
         "runs/<run>/model.ckpt and the patches of the year",
-        (
-            "error against Landsat {mae_pred:.2f} K (coarse input {mae_coarse:.2f} K) on "
-            "{cells} cells of {overpasses} overpasses",
-        ),
+        ("error against Landsat {mae_pred:.2f} K on {cells} cells of {overpasses} overpasses",),
         (),
     ),
     "evaluate-development": Stage(
         "which training settings to keep",
-        "compares the development runs on their check year; a candidate setting is adopted "
-        "only if it passes its rule for both variants",
+        "compares the development runs on their check year; a candidate setting, and last the "
+        "correction to the 1 km input, is adopted only if it passes its rule for both variants",
         "predictions of the development runs",
         ("{runs} runs compared; candidate settings adopted: {adopted}",),
         (),

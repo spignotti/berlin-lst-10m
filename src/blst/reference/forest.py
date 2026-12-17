@@ -2,7 +2,8 @@
 
 Inputs are the variant's channels and the coarse input, target is the deviation of the
 measured LST from the coarse input (as the network). Fitted on 100 m cell means, applied to
-each 10 m pixel and averaged back to 100 m (thesis chapter 3, reference methods). A forest of
+each 10 m pixel and averaged back to 100 m (thesis chapter 3, reference methods), then
+corrected to the 1 km values by the caller (blst.consistency). A forest of
 reference.forest.trees is too large to hold (about 46 MB per fully grown tree at 500 000
 cells), so it is grown CHUNK trees at a time, each chunk with a fixed seed: every call grows
 the same trees, uses each chunk and drops it. Only runs/<name>/config.yaml is written.
@@ -38,7 +39,8 @@ def method(cfg: "Settings", name: str, force: bool = False) -> Method:
         return [grid.block_mean(f, 10) for f in _fields(cfg, run, choice, source)]
 
     summary = {k: choice[k] for k in ("max_features", "oob_mae_k")}
-    return Method(channels(run.variant), run.training.smooth_coarse, predict, lambda: summary)
+    smooth = run.training.smooth_coarse
+    return Method(channels(run.variant), smooth, predict, lambda: summary, corrected=True)
 
 
 def fields(cfg: "Settings", name: str, windows: list[inputs.Window]) -> list[np.ndarray]:

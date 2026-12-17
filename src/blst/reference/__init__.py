@@ -1,8 +1,9 @@
 """3.10 Reference methods: the coarse input, TsHARP and a random forest, scored like a run.
 
-Each writes predictions/<name>/<year>.parquet in the form of blst.evaluate.predict: the
-year's patches at every position with a fold, one row per valid 100 m cell, prediction =
-the method's 10 m result averaged exactly to 100 m.
+Each predicts whole overpasses and writes predictions/<name>/<year>.parquet in the form of
+blst.evaluate.predict: one row per valid 100 m cell of the year's patches, prediction = the
+method's 10 m result averaged exactly to 100 m. The forest is corrected to the 1 km values
+like the network (blst.consistency); TsHARP adds its own residual back, the coarse value has none.
 """
 
 import time
@@ -13,7 +14,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import pandas as pd
 
-from blst import grid, inputs, report
+from blst import consistency, grid, inputs, report
 from blst.narrate import step
 from blst.patches import dataset, folds
 from blst.paths import PREDICTION_COLUMNS
@@ -21,7 +22,7 @@ from blst.paths import PREDICTION_COLUMNS
 if TYPE_CHECKING:
     from blst.settings import Settings
 
-# Each call composes the year's patches anew: (overpass, row, col, window), in table order.
+# Each call composes the year's tiles anew: (overpass, row, col, window), in table order.
 Source = Callable[[], Iterator[tuple[str, int, int, inputs.Window]]]
 # (overpass, row, col, window) -> LST (K) at 10 m; only pixels of valid cells are read.
 Field = Callable[[str, int, int, inputs.Window], np.ndarray]
@@ -31,8 +32,9 @@ Field = Callable[[str, int, int, inputs.Window], np.ndarray]
 class Method:
     channels: list[str]  # channels composed per window
     smooth: bool  # coarse input as the smooth field (training.smooth_coarse)
-    predict: Callable[[Source], list[np.ndarray]]  # 100 m LST (K) per patch, in source order
+    predict: Callable[[Source], list[np.ndarray]]  # 100 m LST (K) per tile, in source order
     summary: Callable[[], dict] = field(default=dict)  # extra counts for the report
+    corrected: bool = False  # to the 1 km values, as the network
 
 
 def per_window(field_of: Field) -> Callable[[Source], list[np.ndarray]]:
@@ -42,6 +44,7 @@ def per_window(field_of: Field) -> Callable[[Source], list[np.ndarray]]:
 
 def run(cfg: "Settings", name: str, year: int, force: bool = False) -> None:
     """One reference method for one year: `blst reference <name> <year>`."""
+    from blst.maps import infer
     from blst.reference import coarse, forest, tsharp
 
     if name not in cfg.reference_names:
@@ -57,22 +60,32 @@ def run(cfg: "Settings", name: str, year: int, force: bool = False) -> None:
     table = table[table.fold != folds.NO_FOLD]  # as blst.evaluate.predict
     if table.empty:
         raise ValueError(f"no patch in {year}")
-    patches = list(table[["overpass", "row", "col"]].itertuples(index=False))
-    kept: dict[int, tuple[np.ndarray, np.ndarray]] = {}  # target, valid of each patch (first pass)
+    valid = {op: infer.read_valid(cfg, op) for op in table.overpass.unique()}
+    lattice, n = infer.lattice(cfg, 0), cfg.patches.cells
+    tiles = [(op, *at) for op, v in valid.items() for at in infer.with_cells(cfg, lattice, v)]
 
     def source() -> Iterator[tuple[str, int, int, inputs.Window]]:
-        for i, (op, row, col) in enumerate(patches):
-            n = cfg.patches.cells
-            w = inputs.compose(cfg, op, row, col, n, method.channels, smooth=method.smooth)
-            kept.setdefault(i, (w.target, w.valid))
-            yield op, row, col, w
+        for op, row, col in tiles:
+            yield (
+                op,
+                row,
+                col,
+                inputs.compose(cfg, op, row, col, n, method.channels, smooth=method.smooth),
+            )
 
+    # The tiles laid out on the area, n cells wider on each side for those beyond its border.
+    (r0, c0), shape = grid.offset(cfg, 100), grid.shape(cfg, 100)
+    wide = {op: np.full([s + 2 * n for s in shape], np.nan, np.float32) for op in valid}
+    for (op, row, col), pred in zip(tiles, method.predict(source), strict=True):
+        r, c = row - r0 + n, col - c0 + n
+        wide[op][r : r + n, c : c + n] = pred
     parts = []
-    for i, ((op, row, col), pred) in enumerate(zip(patches, method.predict(source), strict=True)):
-        target, valid = kept[i]
-        r, c = np.nonzero(valid)
-        part = {"overpass": op, "row": r + row, "col": c + col, "lst": target[r, c]}
-        parts.append(pd.DataFrame(part | {"pred": pred[r, c]}))
+    for op, patches in table.groupby("overpass", observed=True):
+        cells = wide[op][n:-n, n:-n]
+        if method.corrected:
+            means, _ = inputs.coarse_blocks(cfg, op)
+            cells = consistency.match(cells, valid[op], means, cfg.correction.passes)
+        parts.append(dataset.patch_cells(cfg, op, patches, valid[op], cells))
     out = pd.concat(parts, ignore_index=True)[list(PREDICTION_COLUMNS)]
     if not np.isfinite(out.pred).all():
         raise ValueError(f"{name} {year}: prediction missing in a valid cell")

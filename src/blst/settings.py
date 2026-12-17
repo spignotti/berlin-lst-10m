@@ -171,6 +171,10 @@ class Evaluate(Section):
     jump_max_excess: float
 
 
+class Correction(Section):
+    passes: int
+
+
 class Maps(Section):
     min_valid_share: float
     min_days: int
@@ -206,6 +210,7 @@ class Settings(Section):
     stages: Stages
     runs: dict[str, Run]
     reference: Reference
+    correction: Correction
     evaluate: Evaluate
     maps: Maps
     reference_check: ReferenceCheck

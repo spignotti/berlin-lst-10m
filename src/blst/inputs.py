@@ -73,7 +73,7 @@ def compose(
         return _pad(part, top - row, left - col, rows, cols)
     r0, c0 = grid.offset(cfg, 100)
     r, c = row - r0, col - c0
-    image = _landsat(cfg, overpass) if coarse is None else coarse.astype(np.float32)
+    image = landsat(cfg, overpass) if coarse is None else coarse.astype(np.float32)
     when = acquired or _overpass(cfg, overpass)["datetime_utc"]
     planes = _planes(
         cfg, overpass, when, acquired is not None, r * 10, c * 10, rows * 10, cols * 10
@@ -81,8 +81,9 @@ def compose(
     target = image[r : r + rows, c : c + cols].copy()  # a copy: never a view of the cache
     pixel_ok = np.all([np.isfinite(planes[name]) for name in ALL], axis=0)
     inputs_ok = grid.block_count(pixel_ok, 10) == 100
-    means, counts = coarse_blocks(cfg, overpass) if coarse is None else _blocks(image)
-    field = (_smooth if smooth else _tiles)(means, counts, r * 10, c * 10, rows * 10, cols * 10)
+    means, counts = coarse_blocks(cfg, overpass) if coarse is None else blocks(image)
+    at_10m = (r * 10, c * 10, rows * 10, cols * 10)
+    field = (smooth_field if smooth else _tiles)(means, counts, *at_10m)
     # C order throughout: torch on MPS misreads strided arrays.
     return Window(
         channels=np.ascontiguousarray(np.stack([planes[name] for name in channels]), np.float32),
@@ -96,11 +97,12 @@ def coarse_blocks(cfg: "Settings", overpass: str) -> tuple[np.ndarray, np.ndarra
     """Mean LST and number of valid 100 m cells per 1 km block of the area (cached)."""
     key = ("blocks", overpass)
     if key not in _CACHE:
-        _CACHE[key] = _blocks(_landsat(cfg, overpass))
+        _CACHE[key] = blocks(landsat(cfg, overpass))
     return _CACHE[key]
 
 
-def _blocks(image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def blocks(image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Mean and number of the valid 100 m cells per 1 km block of an image of the area."""
     return grid.block_mean(image, 10, skipna=True), grid.block_count(np.isfinite(image), 10)
 
 
@@ -111,7 +113,9 @@ def _tiles(means: np.ndarray, counts: np.ndarray, y: int, x: int, h: int, w: int
     return means[np.ix_(rows, cols)]
 
 
-def _smooth(means: np.ndarray, counts: np.ndarray, y: int, x: int, h: int, w: int) -> np.ndarray:
+def smooth_field(
+    means: np.ndarray, counts: np.ndarray, y: int, x: int, h: int, w: int
+) -> np.ndarray:
     """Bilinear between block centres, each block weighted by its number of valid cells.
 
     Beyond the outermost block centres of the area the nearest centres are held constant.
@@ -229,7 +233,8 @@ def _read(path: Path, window: RasterWindow) -> np.ndarray:
     return _FILES[key].read(window=window)
 
 
-def _landsat(cfg: "Settings", overpass: str) -> np.ndarray:
+def landsat(cfg: "Settings", overpass: str) -> np.ndarray:
+    """The measured 100 m LST of the area (K, NaN invalid), kept in memory."""
     key = ("landsat", overpass)
     if key not in _CACHE:
         with rasterio.open(cfg.paths.landsat(overpass)) as src:

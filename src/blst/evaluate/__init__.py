@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 import pandas as pd
 
 from blst import report
-from blst.evaluate import development, groups, merge, rule, spatial
+from blst.evaluate import correction, development, groups, merge, rule, spatial
 from blst.narrate import step
 from blst.patches import dataset
 
@@ -93,6 +93,7 @@ def run_development(cfg: "Settings", force: bool = False) -> None:
     if report.done(cfg, "evaluate-development", force):
         return
     tables = development.evaluate(cfg, pd.read_parquet(cfg.paths.positions))
+    tables["development_correction"] = correction.evaluate(cfg)
     save(cfg.paths.results, tables)
     adopt = tables["development_adoption"]
     adopted = dict(zip(adopt["step"], adopt["adopted"], strict=True))

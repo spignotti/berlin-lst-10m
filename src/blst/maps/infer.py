@@ -8,7 +8,8 @@ training block, the lattice shifted by half a tile in both directions is predict
 every pixel is the mean of its two tiles, each weighted by the pixel's distance to the edge
 of that tile: at a border of one lattice the other lattice carries the pixel. A pixel is
 written only where its 100 m cell is valid (valid/<overpass>.tif: measurement and all
-inputs valid). Tiles go through the network in batches of maps.batch_size.
+inputs valid). Every seed's map is corrected to the 1 km values it refines (blst.consistency).
+Tiles go through the network in batches of maps.batch_size.
 
 Map check 2 (stability over the seeds) needs the per-seed maps, so it is computed here while
 they are in memory and written per overpass to results/maps/stability_overpasses.csv.
@@ -23,7 +24,7 @@ import numpy as np
 import pandas as pd
 import rasterio
 
-from blst import grid, inputs, model, report
+from blst import consistency, grid, inputs, model, report
 from blst.channels import channels
 from blst.maps import checks
 from blst.narrate import step
@@ -64,6 +65,20 @@ def tiles(cfg: "Settings", shifted: bool) -> list[tuple[int, int]]:
     """The fixed lattice, and with shifted windows the lattice shifted by half a tile."""
     n = cfg.patches.cells
     return lattice(cfg, 0) + (lattice(cfg, n // 2) if shifted else [])
+
+
+def with_cells(
+    cfg: "Settings", tiles: list[tuple[int, int]], valid: np.ndarray
+) -> list[tuple[int, int]]:
+    """The tiles that hold a valid cell of the area."""
+    n = cfg.patches.cells
+    r0, c0 = grid.offset(cfg, 100)
+    padded = np.pad(valid, n)  # tiles at the border reach up to n cells beyond the area
+    return [
+        (row, col)
+        for row, col in tiles
+        if padded[row - r0 + n : row - r0 + 2 * n, col - c0 + n : col - c0 + 2 * n].any()
+    ]
 
 
 def taper(size: int) -> np.ndarray:
@@ -117,22 +132,18 @@ def predict_overpass(
     valid: np.ndarray,
     acquired: datetime | None = None,
     coarse: np.ndarray | None = None,
+    passes: int | None = None,
 ) -> np.ndarray:
     """(seeds, H, W) LST at 10 m of the area in K, NaN outside valid cells.
 
+    Each seed's field is corrected to the 1 km values (passes: default correction.passes).
     acquired and coarse as in inputs.compose (reference check: a reference scene's pseudo-overpass).
 
     Tiles without a valid cell are skipped. That never thins out a written pixel: a pixel of
     a valid cell lies in one tile of each lattice, and both hold that cell.
     """
     n = cfg.patches.cells
-    r0, c0 = grid.offset(cfg, 100)
-    padded = np.pad(valid, n)  # tiles at the border reach up to n cells beyond the area
-    todo = [
-        (row, col)
-        for row, col in tiles(cfg, train.shifted_windows)
-        if padded[row - r0 + n : row - r0 + 2 * n, col - c0 + n : col - c0 + 2 * n].any()
-    ]
+    todo = with_cells(cfg, tiles(cfg, train.shifted_windows), valid)
 
     def predicted() -> Iterator[tuple[int, int, np.ndarray]]:
         for i in range(0, len(todo), cfg.maps.batch_size):
@@ -148,6 +159,10 @@ def predict_overpass(
 
     seeds = mosaic(cfg, predicted(), weighted=train.shifted_windows)
     seeds[:, ~np.repeat(np.repeat(valid, 10, 0), 10, 1)] = np.nan
+    means, _ = inputs.coarse_blocks(cfg, overpass) if coarse is None else inputs.blocks(coarse)
+    passes = cfg.correction.passes if passes is None else passes
+    for i, field in enumerate(seeds):
+        seeds[i] = consistency.match(field, valid, means, passes)
     return seeds
 
 
