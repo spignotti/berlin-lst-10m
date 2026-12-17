@@ -6,8 +6,8 @@ import pytest
 import yaml
 from synthetic import make_tree
 
-from blst import consistency, grid, inputs, patches
-from blst.patches import folds
+from blst import consistency, grid, inputs, patches, reference
+from blst.patches import dataset, folds
 from blst.reference import forest, tsharp
 from blst.settings import load
 
@@ -78,3 +78,15 @@ def test_correction_draws_the_block_means_to_the_coarse_values():
     field = np.kron(cells, np.ones((10, 10)))
     at_10m = grid.block_mean(consistency.match(field, valid, blocks, 3), 10)
     assert np.allclose(at_10m[valid], consistency.match(cells, valid, blocks, 3)[valid], atol=1e-3)
+
+
+def test_every_reference_method_writes_the_valid_cells_of_the_patches(cfg):
+    year = cfg.stages.comparison.check_years[0]
+    for name in ("coarse", "tsharp"):
+        reference.run(cfg, name, year)
+    tables = [pd.read_parquet(cfg.paths.predictions(n, year)) for n in ("coarse", "tsharp")]
+    table = dataset.patches(cfg, [year])
+    assert len(tables[0]) == table[table.fold != folds.NO_FOLD].valid_cells.sum()
+    assert tables[0][["overpass", "row", "col", "lst"]].equals(
+        tables[1][["overpass", "row", "col", "lst"]]
+    )

@@ -50,8 +50,9 @@ def apply(
     a0, a1, residual = fitted
     r0, c0 = grid.offset(cfg, 100)
     h, w = ndvi.shape
-    ry = ((row - r0) * 10 + np.arange(h)) // 100  # 1 km block of each 10 m pixel
-    rx = ((col - c0) * 10 + np.arange(w)) // 100
+    # 1 km block of each 10 m pixel; beyond the area, where NDVI is NaN, the nearest one.
+    ry = np.clip(((row - r0) * 10 + np.arange(h)) // 100, 0, residual.shape[0] - 1)
+    rx = np.clip(((col - c0) * 10 + np.arange(w)) // 100, 0, residual.shape[1] - 1)
     return a0 - a1 * basis(ndvi) + residual[np.ix_(ry, rx)]
 
 
