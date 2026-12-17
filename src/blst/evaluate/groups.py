@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 
+from blst.evaluate import bootstrap
 from blst.static.vintage import pick
 from blst.urban_structure import GROUPS
 
@@ -31,11 +32,11 @@ def load_shares(cfg, years: list[int]) -> dict[int, tuple[np.ndarray, np.ndarray
 
 
 def by_group(cells: pd.DataFrame, ae: np.ndarray, shares: dict, counted: set[str]):
-    """Weighted MAE per group: per counting day sum(w |e|) / sum(w), then the mean over days.
+    """Weighted MAE per group and counting day, sum(w |e|) / sum(w).
 
-    `weight` is the summed share over the days (area in units of one 100 m cell).
+    `weight` is the summed share of the day (area in units of one 100 m cell).
     """
-    sums = []
+    days = []
     for (year, overpass), idx in cells.groupby(["year", "overpass"], observed=True).indices.items():
         if overpass not in counted:
             continue
@@ -44,14 +45,29 @@ def by_group(cells: pd.DataFrame, ae: np.ndarray, shares: dict, counted: set[str
         c = np.minimum(cells["col"].to_numpy()[idx], grid.shape[1] - 1)
         row = grid[r, c]
         w = s[row[row >= 0]]
-        sums.append((w.sum(axis=0), w.T @ ae[idx][row >= 0]))
-    if not sums:
+        day = pd.DataFrame({"group": GROUPS, "weight": w.sum(axis=0)})
+        day["mae"] = w.T @ ae[idx][row >= 0] / day["weight"].where(day["weight"] > 0)
+        days.append(day.assign(year=year, overpass=overpass))
+    if not days:
         raise ValueError("no counting day for the urban structure groups")
-    weight = np.array([w for w, _ in sums])  # days x groups
-    has = weight > 0
-    with np.errstate(invalid="ignore", divide="ignore"):
-        day_mae = np.where(has, np.array([e for _, e in sums]) / weight, 0.0)
-        mae = day_mae.sum(axis=0) / has.sum(axis=0)
-    return pd.DataFrame(
-        {"group": GROUPS, "n_days": has.sum(axis=0), "weight": weight.sum(axis=0), "mae": mae}
-    )
+    return pd.concat(days, ignore_index=True).dropna()
+
+
+def summarise(days: pd.DataFrame) -> pd.DataFrame:
+    """Mean over the days per method, area and group."""
+    g = days.groupby(["method", "area", "group"], sort=False)
+    return g.agg(
+        n_days=("mae", "size"), weight=("weight", "sum"), mae=("mae", "mean")
+    ).reset_index()
+
+
+def differences(days: pd.DataFrame, pairs: list[tuple[str, str]], ev) -> pd.DataFrame:
+    """MAE(a) - MAE(b) per group and area, with intervals over the days; descriptive, no rule."""
+    wide = days.pivot(index=["area", "group", "year", "overpass"], columns="method", values="mae")
+    rows = []
+    for a, b in pairs:
+        for (area, group), part in (wide[a] - wide[b]).groupby(["area", "group"], sort=False):
+            year = part.index.get_level_values("year").to_series(index=part.index)
+            stats = bootstrap.summary(part, year, ev.bootstrap_draws, ev.intervals, ev.seed)
+            rows.append({"a": a, "b": b, "area": area, "group": group} | stats)
+    return pd.DataFrame(rows)

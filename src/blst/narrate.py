@@ -116,6 +116,7 @@ STAGES = {
         (
             "{overpasses} overpasses described, {groups_reported} groups",
             "rank correlation with temperature over all cells: {spearman_median}",
+            "share of each layer already explained by Sentinel-2: {overlap_100m}",
         ),
     ),
     "train": Stage(

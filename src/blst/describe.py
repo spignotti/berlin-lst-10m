@@ -5,7 +5,7 @@ the mean of the overpass's valid cells, its mean per urban structure group (weig
 group's area share), the spread within and between overpasses, and Spearman's rank
 correlation with surface features averaged to 100 m, over all cells and within each group
 (there a cell belongs to the group with its largest area share). Plus the group composition of
-the folds.
+the folds, and what the structure and shadow channels add to Sentinel-2 (blst.overlap).
 """
 
 from typing import TYPE_CHECKING
@@ -15,7 +15,7 @@ import pandas as pd
 import rasterio
 from scipy.stats import spearmanr
 
-from blst import grid, landsat, report
+from blst import grid, landsat, overlap, report
 from blst.channels import BANDS, spectral_indices
 from blst.inputs import S2_NODATA, SOURCE
 from blst.narrate import step
@@ -207,6 +207,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
     if cfg.paths.positions.exists():
         fold_composition(cfg, max(vintages)).to_csv(paths["folds"], index=False)
         counts["folds"] = "written"
+        counts |= overlap.run(cfg)
     else:
         counts["folds"] = f"skipped: {cfg.paths.positions} missing"
         step(counts["folds"])

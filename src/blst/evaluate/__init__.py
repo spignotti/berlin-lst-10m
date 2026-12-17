@@ -83,7 +83,7 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
 
 def save(out, tables: dict[str, pd.DataFrame]) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    names = {"distance": "error_by_distance", "groups": "error_by_group", "moran": "morans_i"}
+    names = {"distance": "error_by_distance", "moran": "morans_i"}
     for key, table in tables.items():
         table.to_csv(out / f"{names.get(key, key)}.csv", index=False, float_format="%.5g")
 
@@ -122,7 +122,7 @@ def run(cfg: "Settings", test: bool = False, force: bool = False) -> None:
         for m, names in methods(cfg).items()
     ]
     tables = {key: pd.concat([t[key] for t in per_method]) for key in per_method[0]}
-    days = tables.pop("days")
+    days, group_days = tables.pop("days"), tables.pop("groups")
     variants = [m for m in methods(cfg) if m in {r.variant for r in cfg.runs.values()}]
     references = [m for m in methods(cfg) if m not in variants]
     pairs = [(a, b) for a, b in rule.COMPARISONS if a in variants and b in variants]
@@ -133,6 +133,8 @@ def run(cfg: "Settings", test: bool = False, force: bool = False) -> None:
     tables |= {
         "day_errors": days,
         "mae": summarise(days),
+        "error_by_group": groups.summarise(group_days),
+        "error_by_group_comparisons": groups.differences(group_days, pairs, cfg.evaluate),
         "comparisons": pd.concat([rows, ref_rows]),
         "comparison_parts": pd.concat([parts, ref_parts]),
         "transfer": rule.transfer(days, variants, pairs, cfg),

@@ -91,6 +91,7 @@ class Describe(Section):
     min_cells: int
     correlation: Literal["spearman"]
     features: list[str]
+    overlap_patches: int
 
 
 class Patches(Section):

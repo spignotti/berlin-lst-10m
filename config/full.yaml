@@ -78,6 +78,7 @@ describe:                         # thermal structure on the Landsat target of s
   min_cells: 30                   # valid cells per group and overpass
   correlation: spearman           # per overpass, median over overpasses
   features: [building_height, building_cover, vegetation_height, canopy_cover, imperviousness, svf, ndvi]
+  overlap_patches: 220            # per fold, sample for what the channels add to Sentinel-2 (blst.overlap)
 
 patches:
   cells: 16                       # 1.6 km, 160 x 160 pixels at 10 m, on multiples of 16 cells from the origin
