@@ -69,7 +69,9 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
         cells, area["unseen"][1], context["distance"], cfg.evaluate.distance_classes_m, on["unseen"]
     )
     by_group = [
-        groups.by_group(cells, area[a][1], context["shares"], on[a]).assign(area=a)
+        groups.by_group(
+            cells, area[a][1], context["shares"], on[a], cfg.evaluate.group_min_cells
+        ).assign(area=a)
         for a in rule.AREAS
     ]
     step(f"  {method}: {len(names)} runs, {len(cells)} cells, {len(on['unseen'])} days count")

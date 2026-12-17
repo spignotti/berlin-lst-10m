@@ -31,10 +31,13 @@ def load_shares(cfg, years: list[int]) -> dict[int, tuple[np.ndarray, np.ndarray
     return out
 
 
-def by_group(cells: pd.DataFrame, ae: np.ndarray, shares: dict, counted: set[str]):
+def by_group(
+    cells: pd.DataFrame, ae: np.ndarray, shares: dict, counted: set[str], min_cells: float
+) -> pd.DataFrame:
     """Weighted MAE per group and counting day, sum(w |e|) / sum(w).
 
-    `weight` is the summed share of the day (area in units of one 100 m cell).
+    `weight` is the summed share of the day (area in units of one 100 m cell); a day counts for
+    a group from min_cells on.
     """
     days = []
     for (year, overpass), idx in cells.groupby(["year", "overpass"], observed=True).indices.items():
@@ -50,7 +53,8 @@ def by_group(cells: pd.DataFrame, ae: np.ndarray, shares: dict, counted: set[str
         days.append(day.assign(year=year, overpass=overpass))
     if not days:
         raise ValueError("no counting day for the urban structure groups")
-    return pd.concat(days, ignore_index=True).dropna()
+    table = pd.concat(days, ignore_index=True)
+    return table[table["weight"] >= min_cells]
 
 
 def summarise(days: pd.DataFrame) -> pd.DataFrame:
@@ -62,11 +66,14 @@ def summarise(days: pd.DataFrame) -> pd.DataFrame:
 
 
 def differences(days: pd.DataFrame, pairs: list[tuple[str, str]], ev) -> pd.DataFrame:
-    """MAE(a) - MAE(b) per group and area, with intervals over the days; descriptive, no rule."""
+    """MAE(a) - MAE(b) per group and area, with intervals over the days; descriptive, no rule.
+    Groups with fewer than group_min_days counting days are left out."""
     wide = days.pivot(index=["area", "group", "year", "overpass"], columns="method", values="mae")
     rows = []
     for a, b in pairs:
         for (area, group), part in (wide[a] - wide[b]).groupby(["area", "group"], sort=False):
+            if len(part) < ev.group_min_days:
+                continue
             year = part.index.get_level_values("year").to_series(index=part.index)
             stats = bootstrap.summary(part, year, ev.bootstrap_draws, ev.intervals, ev.seed)
             rows.append({"a": a, "b": b, "area": area, "group": group} | stats)

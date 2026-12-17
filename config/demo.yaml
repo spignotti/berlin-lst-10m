@@ -50,6 +50,7 @@ reference:
 evaluate:
   min_cells: 500
   bootstrap_draws: 1000
+  group_min_days: 2
 
 reference_check:
   synthetic: true                 # a synthetic reference on two demo days, results apart

@@ -163,6 +163,8 @@ evaluate:
   distance_classes_m: [500, 1600]  # distance to trained area: up to 500, up to 1600, beyond
   seed: 0
   jump_max_excess: 0.25           # candidate 1: steps at the 1 km lines at most 25 % above other cell borders
+  group_min_cells: 50             # summed share for a day to count for an urban structure group
+  group_min_days: 10              # such days for an interval
 
 maps:
   min_valid_share: 0.55           # of the city for a day to count in the series; decisions/series_min_coverage
