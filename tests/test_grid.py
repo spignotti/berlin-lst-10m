@@ -23,3 +23,13 @@ def test_block_mean_exact():
     assert np.isnan(grid.block_mean(a, 10)[0, 0])
     assert grid.block_mean(a, 10, skipna=True)[0, 0] == np.nanmean(a[:10, :10])
     assert np.isnan(grid.block_mean(np.full((10, 10), np.nan), 10, skipna=True)[0, 0])
+
+
+def test_even_slope_of_a_plane_and_of_noise():
+    r, c = np.mgrid[0:10, 0:10] - 4.5
+    noise = np.random.default_rng(0).normal(size=(200, 10, 10))
+    noise -= noise.mean((1, 2), keepdims=True)
+    plane, whole = grid.even_slope(np.stack([0.3 * r - 0.1 * c]))
+    assert np.allclose(plane, whole)
+    plane, whole = grid.even_slope(noise)
+    assert plane.sum() / whole.sum() < 0.05

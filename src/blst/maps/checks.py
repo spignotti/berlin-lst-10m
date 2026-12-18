@@ -7,7 +7,10 @@ maps/, landsat/, inputs -> results/maps/*.csv (per model and year) and maps/diff
 3 steps between neighbouring 10 m pixels across tile borders, 1 km lines and other borders;
 4 plausibility: percentiles of the deviation of a pixel from its 100 m cell mean, and the
   sign of its relation within the cell to NDVI, imperviousness and building shadow;
-5 the difference of the two map models (L4 - L1) per overpass and its mean as a raster.
+5 the difference of the two map models (L4 - L1) per overpass and its mean as a raster;
+6 detail: how much the map varies within blocks of 20, 50 and 100 m, and the share of the
+  variation within a 100 m cell that is one even slope across it, beside the same share for
+  the NDVI of the overpass as a field with content at 10 m.
 """
 
 from itertools import combinations
@@ -34,6 +37,8 @@ MIN_FEATURE_STD = 0.1
 # Check 4: percentiles of the deviation from a histogram pooled over a year's maps.
 HIST_STEP_K, HIST_LIMIT_K = 0.01, 30.0
 PERCENTILES = (1, 50, 99)
+# Check 6: blocks of this many 10 m pixels a side.
+DETAIL_BLOCKS = (2, 5, 10)
 
 
 def folder(cfg: "Settings") -> Path:
@@ -197,8 +202,30 @@ def slopes(dev: np.ndarray, features: np.ndarray, factor: int = 10) -> dict[str,
     return out
 
 
+def detail(image: np.ndarray, ndvi: np.ndarray) -> dict[str, list[float]]:
+    """Check 6 for one map: [sum, number] per measure, to be pooled over a year's maps.
+
+    rms_<f>0m: squared deviation of a pixel from the mean of its block of f x f pixels;
+    slope and slope_ndvi: per 100 m cell complete in the map, the squared deviation from the
+    cell mean explained by a plane fitted in the cell, and the whole of it.
+    """
+    out = {}
+    for factor in DETAIL_BLOCKS:
+        square = deviation(image, factor).astype(np.float64) ** 2
+        ok = np.isfinite(square)
+        out[f"rms_{factor}0m"] = [float(square[ok].sum()), int(ok.sum())]
+    fields = {"slope": deviation(image), "slope_ndvi": deviation(ndvi)}
+    complete = np.isfinite(grid.block_mean(fields["slope"] + fields["slope_ndvi"], 10))
+    for name, dev in fields.items():
+        h, w = dev.shape
+        cells = dev.astype(np.float64).reshape(h // 10, 10, w // 10, 10).swapaxes(1, 2)[complete]
+        plane, whole = grid.even_slope(cells)
+        out[name] = [float(plane.sum()), float(whole.sum())]
+    return out
+
+
 def run(cfg: "Settings", force: bool = False) -> None:
-    """All five checks over the maps of every overpass, one overpass at a time."""
+    """All six checks over the maps of every overpass, one overpass at a time."""
     from blst.maps.infer import models, training, write  # infer imports this module
 
     if report.done(cfg, "map-checks", force):
@@ -208,7 +235,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         raise ValueError(f"the difference needs two map models, got {list(runs)}")
     train = {m: training(r) for m, r in runs.items()}
     overpasses = pd.read_parquet(cfg.paths.overpasses, columns=["overpass", "year"])
-    agree, diffs, steps, hist, plaus = [], [], {}, {}, {}
+    agree, diffs, steps, hist, plaus, fine = [], [], {}, {}, {}, {}
     a, b = runs
     diff_sum = diff_count = None
     for op, year in overpasses.itertuples(index=False):
@@ -231,6 +258,9 @@ def run(cfg: "Settings", force: bool = False) -> None:
             for name, (k, e) in slopes(dev, d["features"]).items():
                 total = plaus.setdefault((m, year, name), [0, 0])
                 total[0], total[1] = total[0] + k, total[1] + e
+            for name, (s, k) in detail(image, d["features"][0]).items():
+                total = fine.setdefault((m, year, name), [0.0, 0.0])
+                total[0], total[1] = total[0] + s, total[1] + k
         if len(maps) == 2:
             d = (maps[a] - maps[b]).astype(np.float64)
             ok = np.isfinite(d)
@@ -253,6 +283,7 @@ def run(cfg: "Settings", force: bool = False) -> None:
         "edges": _edges_table(steps),
         "plausibility": _plausibility_table(hist, plaus),
         "difference": pd.DataFrame(diffs).assign(models=f"{a}-{b}"),
+        "detail": _detail_table(fine),
     }
     out = folder(cfg)
     for name, table in tables.items():
@@ -321,6 +352,15 @@ def _plausibility_table(hist: dict, plaus: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _detail_table(fine: dict) -> pd.DataFrame:
+    """Variation within blocks (K) and the share of an even slope, per model and year."""
+    table = pd.Series({k: s / n for k, (s, n) in fine.items()}).unstack()
+    rms = [c for c in table.columns if c.startswith("rms_")]
+    table[rms] = np.sqrt(table[rms])
+    names = {"slope": "slope_share", "slope_ndvi": "slope_share_ndvi"}
+    return table.rename(columns=names).rename_axis(["model", "year"]).reset_index()
+
+
 def _counts(tables: dict, out: Path) -> dict:
     """Headline numbers per model, over all years."""
     agree, edges, plaus = tables["agreement"], tables["edges"], tables["plausibility"]
@@ -338,6 +378,10 @@ def _counts(tables: dict, out: Path) -> dict:
         counts[f"{m} expected sign share"] = {
             n: round(float(p[f"{n}_expected_share"].mean()), 3) for n in EXPECTED_SIGN
         }
+        f = tables["detail"][tables["detail"].model == m]
+        counts[f"{m} share of an even slope within a cell, map / ndvi"] = (
+            f"{f.slope_share.mean():.3f} / {f.slope_share_ndvi.mean():.3f}"
+        )
     d = tables["difference"]
     if len(d):
         counts["difference mean over overpasses"] = round(float(d["mean"].mean()), 3)

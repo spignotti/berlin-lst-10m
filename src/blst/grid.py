@@ -53,6 +53,15 @@ def block_mean(a: np.ndarray, factor: int, skipna: bool = False) -> np.ndarray:
         return np.where(count > 0, total / count, np.nan)
 
 
+def even_slope(blocks: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per block (n, s, s) of deviations from the block mean: the squared deviation that a
+    plane fitted in the block explains, and the whole of it."""
+    side = blocks.shape[-1]
+    x = np.arange(side) - (side - 1) / 2
+    along = (blocks.sum(2) @ x) ** 2 + (blocks.sum(1) @ x) ** 2
+    return along / (side * (x @ x)), (blocks**2).sum((1, 2))
+
+
 def block_count(valid: np.ndarray, factor: int) -> np.ndarray:
     """Number of valid entries per factor x factor block of the last two axes."""
     *lead, h, w = valid.shape

@@ -1,9 +1,10 @@
-"""Error by distance to trained area and Moran's I of the residuals."""
+"""Error by distance to trained area, Moran's I of the residuals, detail within 1 km."""
 
 import numpy as np
 import pandas as pd
 from scipy.ndimage import distance_transform_edt
 
+from blst import grid
 from blst.evaluate.merge import errors
 from blst.patches.folds import NO_FOLD
 
@@ -53,6 +54,39 @@ def by_distance(cells, ae, dist_grid, edges, counted: set[str]) -> pd.DataFrame:
     )
     out.index = [class_labels(edges)[i] for i in out.index]
     return out.rename_axis("distance").reset_index()
+
+
+def detail(cells: pd.DataFrame, unseen: np.ndarray, counted: set[str], block: int) -> dict:
+    """How much of the measured pattern within a 1 km block the prediction of the unseen area
+    shows, over the blocks whose cells are all predicted, per counting day, then the day mean.
+
+    pattern_std_ratio: spread of the predicted deviation from the block mean over the measured
+    one; pattern_corr: their correlation; slope_share: share of the predicted deviation that
+    is one even slope across the block, slope_share_landsat: the same of the measurement.
+    """
+    frame = cells[["overpass", "row", "col", "lst"]].assign(pred=cells["lst"] + unseen)
+    frame = frame[frame["overpass"].isin(counted)]
+    keys = [frame["overpass"].astype(str), frame["row"] // block, frame["col"] // block]
+    frame = frame[frame.groupby(keys)["lst"].transform("size") == block**2]
+    rows = []
+    for _, day in frame.groupby(frame["overpass"].astype(str)):
+        order = np.lexsort((day["col"], day["row"], day["col"] // block, day["row"] // block))
+        dev = {}
+        for name in ("pred", "lst"):
+            v = day[name].to_numpy(np.float64)[order].reshape(-1, block, block)
+            dev[name] = v - v.mean((1, 2), keepdims=True)
+        share = {n: [x.sum() for x in grid.even_slope(d)] for n, d in dev.items()}
+        rows.append(
+            {"blocks": len(dev["lst"])}
+            | {"pattern_std_ratio": dev["pred"].std() / dev["lst"].std()}
+            | {"pattern_corr": pd.Series(dev["pred"].ravel()).corr(pd.Series(dev["lst"].ravel()))}
+            | {"slope_share": share["pred"][0] / share["pred"][1] if share["pred"][1] else np.nan}
+            | {"slope_share_landsat": share["lst"][0] / share["lst"][1]}
+        )
+    days = pd.DataFrame(rows)
+    return {"n_days": len(days), "blocks": int(days["blocks"].sum())} | days.drop(
+        columns="blocks"
+    ).mean().to_dict()
 
 
 def morans_i(rows: np.ndarray, cols: np.ndarray, values: np.ndarray) -> float:

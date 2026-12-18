@@ -205,12 +205,15 @@ STAGES = {
     "map-checks": Stage(
         "can the maps be trusted",
         "checks the maps without a fine reference: averaged back to 100 m against Landsat, "
-        "agreement between seeds, steps at tile and cell borders, expected signs",
+        "agreement between seeds, steps at tile and cell borders, expected signs, detail below "
+        "100 m",
         "the maps",
         (
             "variation between seeds relative to the pattern: l1 {l1 stability ratio}, "
             "l4 {l4 stability ratio}",
             "share of pixels with the expected sign, l4: {l4 expected sign share}",
+            "share of an even slope within a 100 m cell, map / NDVI, l4: "
+            "{l4 share of an even slope within a cell, map / ndvi}",
         ),
         (),
     ),

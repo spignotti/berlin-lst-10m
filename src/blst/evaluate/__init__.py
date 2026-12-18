@@ -65,6 +65,7 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
     on = {area: counting(area, "all") for area in rule.AREAS}
     folds = {k: counting("unseen", f"fold{k}") for k in range(cfg.patches.folds)}
     area = merge.area_errors(cells)
+    block = cfg.grid.block_m // cfg.grid.cell_m
     distance = spatial.by_distance(
         cells, area["unseen"][1], context["distance"], cfg.evaluate.distance_classes_m, on["unseen"]
     )
@@ -80,6 +81,9 @@ def evaluate_method(cfg, method, names, years, positions, context) -> dict[str, 
         "distance": distance.assign(method=method),
         "groups": pd.concat(by_group).assign(method=method),
         "moran": spatial.moran_table(cells, folds).assign(method=method),
+        "detail": pd.DataFrame(
+            [{"method": method} | spatial.detail(cells, area["unseen"][0], on["unseen"], block)]
+        ),
     }
 
 
