@@ -1,4 +1,4 @@
-# Draft. Fill every <PLACEHOLDER> (ORCID, repository URL, release date) before the first release. Schema: CFF 1.2.0.
+# Draft. Fill every <PLACEHOLDER> (ORCID, release date) before the first release. Schema: CFF 1.2.0.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 type: software
@@ -9,7 +9,7 @@ authors:
     given-names: "Silas"
     orcid: "https://orcid.org/<ORCID>"
     affiliation: "Berliner Hochschule für Technik"
-repository-code: "https://github.com/spignotti/<REPO>"
+repository-code: "https://github.com/spignotti/berlin-lst-10m"
 license: MIT
 version: 1.0.0
 date-released: "<YYYY-MM-DD>"
